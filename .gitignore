@@ -20,6 +20,9 @@
 # production
 /build
 
+build.log
+build.txt
+
 # misc
 .DS_Store
 *.pem
