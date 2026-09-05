@@ -1,9 +1,9 @@
 import { LoadingScreen } from "@/components/LoadingScreen";
 import { Navbar } from "@/components/Navbar";
-// import { AboutSection } from "@/components/sections/AboutSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { SkillsSection } from "@/components/sections/SkillsSection";
+import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { MarqueeSection } from "@/components/sections/MarqueeSection";
 import { ScrollToTop } from "@/components/ScrollToTop";
 
@@ -13,22 +13,16 @@ export default function Home() {
       {/* <LoadingScreen /> */}
       <main className="bg-[#09090b] text-white">
         <Navbar />
+
         <div id="home">
           <HeroSection />
-        </div>
-        <div id="skills">
-          <SkillsSection />
-        </div>
-        <MarqueeSection />
-        <div id="contact">
-          <ContactSection />
         </div>
 
         <section
           id="about"
-          className="relative min-h-screen bg-[#121315] px-6 py-24 md:px-10"
+          className="relative min-h-screen bg-[#121315] px-6 py-24 md:px-10 flex items-center"
         >
-          <div className="mx-auto max-w-[1200px]">
+          <div className="mx-auto max-w-[1200px] w-full">
             <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <div>
                 <p className="mb-3 text-xs font-medium uppercase tracking-[0.32em] text-[#f4d1a0]">
@@ -62,7 +56,7 @@ export default function Home() {
               ].map(([title, text]) => (
                 <article
                   key={title}
-                  className="rounded-[28px] border border-white/10 bg-white/[0.02] p-7"
+                  className="rounded-[28px] border border-white/10 bg-white/[0.02] p-7 transition-all duration-300 hover:border-white/20 hover:bg-white/[0.04]"
                 >
                   <div className="mb-5 h-12 w-12 rounded-full bg-[#f4d1a0]" />
                   <h3 className="mb-3 text-2xl font-medium text-white">
@@ -75,11 +69,20 @@ export default function Home() {
           </div>
         </section>
 
-        {/* <AboutSection />
-      <SkillsSection />
-      <ContactSection /> */}
+        <div id="skills">
+          <SkillsSection />
+        </div>
+
+        <ProjectsSection />
+
+        <MarqueeSection />
+
+        <div id="contact">
+          <ContactSection />
+        </div>
       </main>
       <ScrollToTop />
     </>
   );
 }
+

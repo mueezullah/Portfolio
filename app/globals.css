@@ -49,3 +49,83 @@ img {
 a {
   text-decoration: none;
 }
+
+/* Light Theme Overrides */
+[data-theme="light"] {
+  --background: #f8f7f3;
+  --foreground: #171818;
+  --muted: #6b7280;
+}
+
+[data-theme="light"] .project-card {
+  background-color: #ffffff !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.08) !important;
+}
+
+[data-theme="light"] .project-card h4 {
+  color: #171818 !important;
+}
+
+[data-theme="light"] .project-card p {
+  color: #4b5563 !important;
+}
+
+[data-theme="light"] .project-filter-bar {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06) !important;
+}
+
+[data-theme="light"] .project-tech-pill {
+  background-color: rgba(0, 0, 0, 0.04) !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  color: #374151 !important;
+}
+
+[data-theme="light"] .project-action-demo {
+  background-color: #171818 !important;
+  color: #ffffff !important;
+}
+
+[data-theme="light"] .project-action-github {
+  background-color: rgba(0, 0, 0, 0.05) !important;
+  border-color: rgba(0, 0, 0, 0.12) !important;
+  color: #171818 !important;
+}
+
+/* Animations for Projects Section */
+@keyframes projectCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-project-in {
+  animation: projectCardIn 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.animate-cursor-blink {
+  animation: cursorBlink 0.9s infinite;
+}
+
+@keyframes pulseSubtle {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.08); }
+}
+
+.animate-pulse-subtle {
+  animation: pulseSubtle 4s ease-in-out infinite;
+}
+
+

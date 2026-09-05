@@ -16,29 +16,35 @@ export const GlowBox = ({ color, icon, title }: TGlowBox) => {
         </div>
       )}
 
+      {/* Subtle Ambient Outer Glow */}
+      <div
+        className="absolute inset-0 rounded-lg blur-sm opacity-10 group-hover:opacity-35 transition-opacity duration-300 pointer-events-none"
+        style={{ backgroundColor: color }}
+      />
+
       {/* The Glow Box */}
       <div
         style={{ "--clr": color } as React.CSSProperties}
-        className="relative h-16 w-16 flex items-center justify-center rounded-lg overflow-hidden bg-[#0a0a0a] border border-[#1a1a1e] transition-all duration-300
-                   shadow-[inset_0px_0px_4px_0px_var(--clr),0_0_15px_rgba(0,0,0,0.5)]
-                   hover:shadow-[inset_0px_0px_8px_0px_var(--clr),0_0_25px_var(--clr)]
-                   hover:border-[color:var(--clr)]
+        className="relative h-16 w-16 flex items-center justify-center rounded-lg overflow-hidden bg-[#0a0a0a] border border-[#222328] transition-all duration-300
+                   shadow-[inset_0px_0px_5px_0px_var(--clr),0_0_12px_rgba(0,0,0,0.6)]
+                   hover:shadow-[inset_0px_0px_10px_0px_var(--clr),0_0_20px_var(--clr)]
+                   hover:border-[color:var(--clr)]/60
                    hover:-translate-y-1 cursor-pointer"
       >
         {/* Bottom Glow */}
         <div
-          className="absolute -bottom-1/2 h-3/4 w-3/4 rounded-full blur-xl transition-all duration-300 group-hover:-bottom-1/3 opacity-0 group-hover:opacity-50"
+          className="absolute -bottom-1/2 h-3/4 w-3/4 rounded-full blur-lg transition-all duration-300 opacity-15 group-hover:-bottom-1/3 group-hover:opacity-55"
           style={{ backgroundColor: "var(--clr)" }}
         />
 
         {/* Center Glow */}
         <div
-          className="absolute h-1/2 w-1/2 rounded-full blur-lg opacity-40 group-hover:opacity-60 transition-opacity duration-300"
+          className="absolute h-1/2 w-1/2 rounded-full blur-md opacity-45 group-hover:opacity-65 transition-opacity duration-300"
           style={{ backgroundColor: "var(--clr)" }}
         />
 
         {/* Icon */}
-        <div className="relative z-10 flex items-center justify-center text-white transition-transform duration-300 group-hover:scale-110 [&>svg]:w-7 [&>svg]:h-7">
+        <div className="relative z-10 flex items-center justify-center text-white transition-transform duration-300 group-hover:scale-110 [&>svg]:w-7 [&>svg]:h-7 group-hover:drop-shadow-[0_0_6px_var(--clr)]">
           {icon}
         </div>
       </div>
