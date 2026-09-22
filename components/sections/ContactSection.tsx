@@ -9,6 +9,10 @@ interface FormData {
   message: string;
 }
 
+const contactEmail = "your.email@example.com";
+const whatsappNumber = "1234567890";
+const telegramUsername = "yourusername";
+
 export function ContactSection() {
   const [formData, setFormData] = useState<FormData>({
     name: "",
@@ -34,12 +38,21 @@ export function ContactSection() {
     setLoading(true);
 
     try {
-      // Simulate form submission
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      setStatus("Message sent successfully! I'll get back to you soon.");
+      const subject = encodeURIComponent(
+        `Portfolio inquiry from ${formData.name}`,
+      );
+      const body = encodeURIComponent(
+        `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`,
+      );
+
+      window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
+
+      setStatus(
+        "Your email client has opened with the message. Update the address in the component to send directly.",
+      );
       setFormData({ name: "", email: "", message: "" });
-      setTimeout(() => setStatus(""), 5000);
-    } catch (error) {
+      setTimeout(() => setStatus(""), 6000);
+    } catch {
       setStatus("Error sending message. Please try again.");
     } finally {
       setLoading(false);
@@ -71,7 +84,7 @@ export function ContactSection() {
               <div>
                 <p className="text-zinc-500 text-sm mb-2">Email</p>
                 <p className="text-white text-base font-semibold">
-                  contactme@gmail.com
+                  {contactEmail}
                 </p>
               </div>
 
@@ -79,10 +92,10 @@ export function ContactSection() {
               <div>
                 <p className="text-zinc-500 text-sm mb-2">WhatsApp</p>
                 <p className="text-white text-base font-semibold mb-3">
-                  +xxxxxxxxxx
+                  +{whatsappNumber}
                 </p>
                 <a
-                  href="https://wa.me/"
+                  href={`https://wa.me/${whatsappNumber}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-white text-sm font-medium hover:text-[#f4d1a0] transition-colors duration-300 inline-flex items-center gap-2 group"
@@ -98,10 +111,10 @@ export function ContactSection() {
               <div>
                 <p className="text-zinc-500 text-sm mb-2">Telegram</p>
                 <p className="text-white text-base font-semibold mb-3">
-                  https://t.me/contactme
+                  @{telegramUsername}
                 </p>
                 <a
-                  href="https://t.me/"
+                  href={`https://t.me/${telegramUsername}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-white text-sm font-medium hover:text-[#f4d1a0] transition-colors duration-300 inline-flex items-center gap-2 group"
