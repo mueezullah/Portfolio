@@ -135,9 +135,7 @@ export function HeroSection() {
               About Me
             </h3>
             <p className="mt-2 text-[0.7rem] leading-5 text-zinc-200 sm:text-sm sm:leading-6 md:mt-4 md:text-base md:leading-7">
-              Hello, my name&apos;s Nikolas, I&apos;m a web designer and
-              developer. Duis dolor in reprehenderit velit in esse cillum fugiat
-              nulla pariatur.
+              Full-Stack Developer & CS student at Qurtuba University. CGPA 3.89.
             </p>
           </div>
 
@@ -146,8 +144,7 @@ export function HeroSection() {
               What I Do
             </h3>
             <p className="mt-2 text-[0.7rem] leading-5 text-zinc-200 sm:text-sm sm:leading-6 md:mt-4 md:text-base md:leading-7">
-              Website Design &amp; Logo / Mobile Application Design / UI/UX
-              Mobile Design / Web Developments / Brand identity
+              Full-Stack Web Dev / UI/UX Design / Cloud & DevOps / DSA
             </p>
           </div>
 
@@ -156,25 +153,44 @@ export function HeroSection() {
               Contact Me
             </h3>
             <div className="mt-2 space-y-1 text-right text-[0.68rem] leading-5 text-zinc-200 sm:mt-3 sm:space-y-2 sm:text-sm sm:leading-6 md:mt-4 md:text-base md:leading-7">
-              <p>Address: 45 Kofi Annan St, Ghana</p>
-              <p>Email: contact@example.com</p>
-              <p>nikolasraio@gmail.com</p>
-              <p>Telephone number: 004-400-45</p>
+              <p>Peshawar, Pakistan</p>
+              <p>mueezullahip8@gmail.com</p>
+              <p>Ezitech Intern</p>
             </div>
           </div>
 
           <div className="hero-corner absolute bottom-[10%] right-[3%] max-w-[160px] text-left opacity-0 sm:bottom-[3%] sm:max-w-[220px] md:max-w-[260px]">
             <h3 className="text-right text-[1.1rem] font-semibold leading-none tracking-[-0.04em] text-white sm:text-[1.5rem] md:text-[2rem]">
-              Find With Me
+              Find Me On
             </h3>
             <div className="mt-2 flex justify-end gap-2 sm:mt-3 sm:gap-3 md:mt-4">
-              {["f", "x", "o", "in", "Be"].map((item) => (
-                <span
-                  key={item}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-white text-[0.65rem] font-bold text-[#111214] sm:h-9 sm:w-9 sm:text-xs md:h-11 md:w-11 md:text-sm"
+              {[
+                {
+                  label: "GH",
+                  href: "https://github.com/mueezullah",
+                  title: "GitHub",
+                },
+                {
+                  label: "in",
+                  href: "https://linkedin.com/in/mueezullah",
+                  title: "LinkedIn",
+                },
+                {
+                  label: "@",
+                  href: "mailto:mueezullah@gmail.com",
+                  title: "Email",
+                },
+              ].map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target={item.href.startsWith("mailto") ? "_self" : "_blank"}
+                  rel="noopener noreferrer"
+                  title={item.title}
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-white text-[0.65rem] font-bold text-[#111214] transition-all duration-200 hover:bg-[#f4d1a0] hover:scale-110 sm:h-9 sm:w-9 sm:text-xs md:h-11 md:w-11 md:text-sm"
                 >
-                  {item}
-                </span>
+                  {item.label}
+                </a>
               ))}
             </div>
           </div>
@@ -183,3 +199,4 @@ export function HeroSection() {
     </section>
   );
 }
+
