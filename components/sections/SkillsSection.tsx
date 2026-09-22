@@ -28,6 +28,8 @@ import {
   SiPostman,
   SiThealgorithms,
   SiGithubactions,
+  SiPrisma,
+  SiNginx,
 } from "react-icons/si";
 import { TbBrandNextjs, TbBrandCpp } from "react-icons/tb";
 import { GlowBox } from "@/components/GlowBox";
@@ -82,6 +84,11 @@ const techs = [
         color: "#CC2927",
         title: "SQL Server",
       },
+      {
+        icon: <SiPrisma size={24} />,
+        color: "#5A67D8",
+        title: "Prisma ORM",
+      },
     ],
   },
   {
@@ -97,6 +104,11 @@ const techs = [
         icon: <FaAws size={24} />,
         color: "#FF9900",
         title: "AWS (Serverless)",
+      },
+      {
+        icon: <SiNginx size={24} />,
+        color: "#009900",
+        title: "Nginx",
       },
     ],
   },
@@ -134,13 +146,12 @@ export function SkillsSection() {
   return (
     <section className="relative min-h-screen bg-[#121315] px-6 py-24 md:px-10">
       <div className="mx-auto max-w-7xl">
-        <div className="mb-16">
-          <p className="mb-3 text-xs font-medium uppercase tracking-[0.32em] text-[#f4d1a0]">
-            Skills
-          </p>
-          <h2 className="text-4xl font-semibold tracking-[-0.06em] text-white md:text-6xl">
-            Technologies & Tools
-          </h2>
+        <div className="mb-16 flex w-full select-none flex-col items-center justify-center">
+          <div className="projects-name-container">
+            <h1 className="text-center font-outfit text-[12vw] font-black uppercase leading-none tracking-[-0.05em] text-white sm:text-[13vw] md:text-[14vw]">
+              MY SKILLS
+            </h1>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
