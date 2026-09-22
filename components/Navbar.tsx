@@ -9,6 +9,8 @@ import {
   FiCode,
   FiBriefcase,
   FiMail,
+  FiBook,
+  FiTrendingUp,
 } from "react-icons/fi";
 
 const navItems = [
@@ -16,6 +18,8 @@ const navItems = [
   { label: "About", href: "#about", icon: FiUser },
   { label: "Skills", href: "#skills", icon: FiCode },
   { label: "Work", href: "#work", icon: FiBriefcase },
+  { label: "Experience", href: "#experience", icon: FiTrendingUp },
+  { label: "Education", href: "#education", icon: FiBook },
   { label: "Contact", href: "#contact", icon: FiMail },
 ];
 
