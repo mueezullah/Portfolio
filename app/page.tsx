@@ -5,6 +5,7 @@ import { SkillsSection } from "@/components/sections/SkillsSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { MarqueeSection } from "@/components/sections/MarqueeSection";
 import { ExperienceSection } from "@/components/sections/ExperienceSection";
+import { ActivitySection } from "@/components/sections/ActivitySection";
 import { EducationSection } from "@/components/sections/EducationSection";
 import { ScrollToTop } from "@/components/ScrollToTop";
 
@@ -82,6 +83,8 @@ export default function Home() {
 
         <ExperienceSection />
 
+        <ActivitySection />
+
         <EducationSection />
 
         <div id="contact">
@@ -111,6 +114,12 @@ export default function Home() {
                   className="transition-colors hover:text-[#f4d1a0]"
                 >
                   Experience
+                </a>
+                <a
+                  href="#activity"
+                  className="transition-colors hover:text-[#f4d1a0]"
+                >
+                  Activity
                 </a>
                 <a
                   href="#education"

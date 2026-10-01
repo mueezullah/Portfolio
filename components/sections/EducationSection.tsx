@@ -83,22 +83,16 @@ export function EducationSection() {
 
     const loadGithubStats = async () => {
       try {
-        const response = await fetch("https://api.github.com/mueezullah");
+        const response = await fetch("/api/contributions/github");
         if (!response.ok) throw new Error("GitHub request failed");
 
         const data = await response.json();
-        const repoCount = Number(data.public_repos ?? 0);
-        const followerCount = Number(data.followers ?? 0);
-
         if (!mounted) return;
 
-        const points = Array.from({ length: 60 }, (_, index) => {
-          const base = (repoCount + followerCount) % 5;
-          const pattern = (index * 3 + base) % 5;
-          return Math.min(4, Math.max(0, pattern));
-        });
-
-        setGithubActivity(points);
+        if (Array.isArray(data.contributions) && data.contributions.length > 0) {
+          const recentDays = data.contributions.slice(-60).map((c: any) => c.level);
+          setGithubActivity(recentDays);
+        }
       } catch {
         if (mounted) setGithubActivity(githubContributionGrid);
       }
@@ -106,55 +100,31 @@ export function EducationSection() {
 
     const loadLeetcodeStats = async () => {
       try {
-        const response = await fetch("https://leetcode.com/graphql", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify({
-            query: `
-              query {
-                matchedUser(username: "MueezX") {
-                  submitStatsGlobal {
-                    acSubmissionNum {
-                      difficulty
-                      count
-                      submissions
-                    }
-                  }
-                }
-              }
-            `,
-          }),
-        });
-
+        const response = await fetch("/api/contributions/leetcode");
         if (!response.ok) throw new Error("LeetCode request failed");
 
-        const json = await response.json();
-        const stats =
-          json?.data?.matchedUser?.submitStatsGlobal?.acSubmissionNum ?? [];
-
-        const easy = getValueFromStats(stats, "Easy");
-        const medium = getValueFromStats(stats, "Medium");
-        const hard = getValueFromStats(stats, "Hard");
-
+        const data = await response.json();
         if (!mounted) return;
 
         setLeetcodeStats([
           {
             label: "Easy",
-            value: easy || 130,
+            value: data.easy || 130,
             max: 180,
             color: "bg-emerald-400",
           },
           {
             label: "Medium",
-            value: medium || 88,
+            value: data.medium || 88,
             max: 120,
             color: "bg-amber-400",
           },
-          { label: "Hard", value: hard || 32, max: 60, color: "bg-rose-400" },
+          {
+            label: "Hard",
+            value: data.hard || 32,
+            max: 60,
+            color: "bg-rose-400",
+          },
         ]);
       } catch {
         if (mounted) setLeetcodeStats(fallbackLeetcodeStats);
@@ -181,7 +151,7 @@ export function EducationSection() {
         <div className="absolute right-1/4 bottom-0 h-[300px] w-[300px] rounded-full bg-amber-500/5 blur-[100px]" />
       </div>
 
-      <div className="relative mx-auto max-w-[1200px]">
+      <div className="relative mx-auto max-w-7xl">
         {/* Header */}
         <div className="mb-16 flex flex-col gap-3">
           <p className="text-xs font-medium uppercase tracking-[0.32em] text-[#f4d1a0]">
@@ -297,105 +267,6 @@ export function EducationSection() {
                     <p className="mt-1 text-xs text-zinc-500">{stat.label}</p>
                   </div>
                 ))}
-              </div>
-
-              <div className="mt-6 grid gap-4 md:grid-cols-2">
-                <div className="rounded-[20px] border border-white/10 bg-white/[0.02] p-5">
-                  <div className="mb-4 flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <FiGithub className="text-[#f4d1a0]" size={16} />
-                      <h4 className="text-sm font-semibold text-white">
-                        GitHub
-                      </h4>
-                    </div>
-                    <a
-                      href={githubProfile}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-[10px] uppercase tracking-[0.18em] text-[#f4d1a0] transition-colors hover:text-white"
-                    >
-                      View
-                    </a>
-                  </div>
-
-                  <div className="overflow-hidden rounded-[14px] border border-white/10 bg-[#0d1117] p-2">
-                    <div
-                      className="grid gap-1.5"
-                      style={{
-                        gridTemplateColumns: `repeat(${Math.min(githubActivity.length, 53)}, minmax(0, 1fr))`,
-                      }}
-                    >
-                      {githubActivity.map((value, idx) => (
-                        <div
-                          key={idx}
-                          className={[
-                            "h-3 w-3 rounded-[2px] shadow-inner shadow-black/10",
-                            value === 0 && "bg-[#161b22]",
-                            value === 1 && "bg-[#0e4429]",
-                            value === 2 && "bg-[#006d32]",
-                            value === 3 && "bg-[#26a641]",
-                            value === 4 && "bg-[#39d353]",
-                          ].join(" ")}
-                          title={`Contribution level ${value}`}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="rounded-[20px] border border-white/10 bg-white/[0.02] p-5">
-                  <div className="mb-4 flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <SiLeetcode className="text-[#f4d1a0]" size={16} />
-                      <h4 className="text-sm font-semibold text-white">
-                        LeetCode
-                      </h4>
-                    </div>
-                    <a
-                      href={leetcodeProfile}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-[10px] uppercase tracking-[0.18em] text-[#f4d1a0] transition-colors hover:text-white"
-                    >
-                      View
-                    </a>
-                  </div>
-
-                  <div className="space-y-4">
-                    <div className="flex h-20 items-end gap-2">
-                      {leetcodeTrend.map((value, idx) => (
-                        <div
-                          key={idx}
-                          className="flex flex-1 flex-col items-center justify-end gap-2"
-                        >
-                          <div
-                            className="w-full rounded-t-md bg-gradient-to-t from-[#f4d1a0] via-orange-400 to-amber-300"
-                            style={{ height: `${Math.max(18, value)}%` }}
-                          />
-                        </div>
-                      ))}
-                    </div>
-
-                    <div className="space-y-3">
-                      {leetcodeStats.map((item) => (
-                        <div key={item.label}>
-                          <div className="mb-1 flex items-center justify-between text-[10px] text-zinc-400">
-                            <span>{item.label}</span>
-                            <span>{item.value}</span>
-                          </div>
-                          <div className="h-2.5 rounded-full bg-white/5">
-                            <div
-                              className={`h-2.5 rounded-full ${item.color}`}
-                              style={{
-                                width: `${(item.value / item.max) * 100}%`,
-                              }}
-                            />
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
