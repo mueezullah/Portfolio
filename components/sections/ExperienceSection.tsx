@@ -5,6 +5,22 @@ import { FiBriefcase, FiCalendar, FiMapPin } from "react-icons/fi";
 
 const experiences = [
   {
+    role: "Frontend Engineer",
+    type: "Freelance",
+    company: "DevPulse Labs",
+    period: "Dec 2025 – Present",
+    location: "Remote",
+    description:
+      "Engineered high-performance web applications and design systems for clients using Next.js and TypeScript. Focused on scalable component architectures, smooth interactive animations, and Core Web Vitals optimization.",
+    highlights: [
+      "Architected responsive, accessible UI modules with Next.js App Router and Tailwind CSS",
+      "Created dynamic micro-interactions and scroll animations using GSAP and Framer Motion",
+      "Integrated RESTful APIs and modern state management for seamless end-to-end user workflows",
+      "Optimized assets and client-side rendering performance, reaching 95+ Google Lighthouse scores",
+    ],
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "GSAP", "REST APIs", "Git"],
+  },
+  {
     role: "Full-Stack Developer",
     type: "Internship",
     company: "Ezitech Organization",
@@ -37,7 +53,7 @@ export function ExperienceSection() {
         <div className="absolute -right-32 bottom-1/4 h-[400px] w-[400px] rounded-full bg-amber-500/5 blur-[100px]" />
       </div>
 
-      <div className="relative mx-auto max-w-[1200px]">
+      <div className="relative mx-auto max-w-7xl">
         {/* Section Header */}
         <div className="mb-16 flex flex-col gap-3">
           <p className="text-xs font-medium uppercase tracking-[0.32em] text-[#f4d1a0]">

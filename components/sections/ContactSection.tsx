@@ -61,7 +61,7 @@ export function ContactSection() {
 
   return (
     <section className="relative min-h-screen bg-[#0a0a0a] px-6 py-24 md:px-10">
-      <div className="mx-auto max-w-[1440px]">
+      <div className="mx-auto max-w-7xl">
         {/* Section Header */}
         <div className="mb-24 text-center">
           <h2 className="text-5xl md:text-7xl font-bold text-white mb-4">
