@@ -100,7 +100,7 @@ export function HeroSection() {
       id="home"
       className="relative isolate flex h-screen items-end justify-center overflow-hidden bg-[#0a0a0a]"
     >
-      <div className="container relative z-30 mx-auto w-full max-w-[1440px] px-4 sm:px-6 md:px-8">
+      <div className="container relative z-30 mx-auto w-full max-w-7xl px-4 sm:px-6 md:px-8">
         <div className="hero-content pb-[10vh] text-center sm:pb-[12vh]">
           <h1
             ref={titleRef}

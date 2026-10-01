@@ -38,7 +38,7 @@ export function MarqueeSection() {
         }
       `}</style>
 
-      <div className="mx-auto max-w-[1440px]">
+      <div className="mx-auto max-w-7xl">
         <div className="overflow-hidden">
           <div className="marquee-content flex items-center gap-12 whitespace-nowrap">
             {repeatedStats.map((stat, idx) => (
