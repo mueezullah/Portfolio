@@ -11,6 +11,7 @@ import {
   FiMail,
   FiBook,
   FiTrendingUp,
+  FiActivity,
 } from "react-icons/fi";
 
 const navItems = [
@@ -19,6 +20,7 @@ const navItems = [
   { label: "Skills", href: "#skills", icon: FiCode },
   { label: "Work", href: "#work", icon: FiBriefcase },
   { label: "Experience", href: "#experience", icon: FiTrendingUp },
+  { label: "Activity", href: "#activity", icon: FiActivity },
   { label: "Education", href: "#education", icon: FiBook },
   { label: "Contact", href: "#contact", icon: FiMail },
 ];
@@ -41,12 +43,12 @@ export function Navbar() {
 
       if (dark) {
         // Dark mode colors
-        if (sectionId === "about") {
+        if (sectionId === "about" || sectionId === "skills") {
           section.style.backgroundColor = "#121315";
+        } else if (sectionId === "activity") {
+          section.style.backgroundColor = "#09090b";
         } else if (sectionId === "contact") {
           section.style.backgroundColor = "#0a0a0a";
-        } else if (sectionId === "skills") {
-          section.style.backgroundColor = "#121315";
         } else {
           section.style.backgroundColor = "#0a0a0a";
         }
@@ -55,6 +57,8 @@ export function Navbar() {
         // Light mode colors
         if (sectionId === "about") {
           section.style.backgroundColor = "#f3f1eb";
+        } else if (sectionId === "activity") {
+          section.style.backgroundColor = "#f4f3ed";
         } else {
           section.style.backgroundColor = "#f8f7f3";
         }
