@@ -308,14 +308,14 @@ export function ProjectsSection() {
         <div className="absolute bottom-10 left-10 h-[500px] w-[500px] rounded-full bg-blue-950/25 blur-[180px]" />
       </div>
 
-      <div className="flex flex-col w-full lg:max-w-[1440px] relative z-10">
+      <div className="flex flex-col w-full max-w-7xl relative z-10">
         {/* ============================================================ */}
         {/* 1. HERO TITLE & TAGLINE (Matching parthh.in/projects)        */}
         {/* ============================================================ */}
         <div className="flex flex-col items-center justify-center w-full mb-12 sm:mb-16 lg:mb-20 select-none">
           <div className="projects-name-container">
             <h1 className="text-[12vw] sm:text-[13vw] md:text-[14vw] font-black leading-none text-white tracking-[-0.05em] uppercase text-center font-outfit">
-              MY WORKS
+              MY WORK
             </h1>
           </div>
 
