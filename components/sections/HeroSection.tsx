@@ -129,7 +129,7 @@ export function HeroSection() {
           className="h-full w-full scale-[1.05] object-cover object-top"
         />
 
-        <div className="pointer-events-none absolute inset-0 z-20 m-auto max-w-7xl py-3 text-white sm:py-5 md:py-5">
+        <div className="pointer-events-none mt-10 mb-10 absolute inset-0 z-20 m-auto max-w-7xl py-3 text-white sm:py-5 md:py-5">
           <div className="hero-corner absolute left-[3%] top-[10%] max-w-[160px] opacity-0 sm:top-[3%] sm:max-w-[220px] md:max-w-[260px]">
             <h3 className="text-[1.1rem] font-semibold leading-none tracking-[-0.04em] text-white sm:text-[1.5rem] md:text-[2rem]">
               About Me
