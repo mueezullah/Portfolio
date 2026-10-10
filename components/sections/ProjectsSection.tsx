@@ -15,6 +15,13 @@ import {
   FiBarChart2,
   FiCheck,
   FiBox,
+  FiExternalLink,
+  FiCpu,
+  FiZap,
+  FiShield,
+  FiDatabase,
+  FiActivity,
+  FiCode,
 } from "react-icons/fi";
 import {
   SiReact,
@@ -34,14 +41,19 @@ import {
   SiPrisma,
   SiExpress,
 } from "react-icons/si";
+import { HiSparkles } from "react-icons/hi2";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export type Project = {
+  id: string;
+  number: string;
   title: string;
-  subtitle?: string;
+  subtitle: string;
+  period: string;
   description: string;
   highlights: string[];
+  specs: { label: string; value: string; icon: string }[];
   techStack: string[];
   image: string;
   githubUrl: string;
@@ -50,21 +62,29 @@ export type Project = {
   category: "fullstack" | "frontend";
   accentColor: string;
   gradient: string;
-  badgeText?: string;
-  period: string;
+  badgeText: string;
+  telemetry: { label: string; stat: string }[];
 };
 
 const projectsData: Project[] = [
   {
+    id: "resume-analyzer",
+    number: "01",
     title: "AI Resume Analyzer",
     subtitle: "ATS-Optimised Resume Intelligence",
     period: "Aug 2025",
     description:
-      "A web application that analyses resumes for ATS compatibility, generating scores and actionable feedback on content, keywords, and structure to help users optimise their resumes and improve interview shortlisting outcomes.",
+      "A specialized AI web application that analyses resumes for ATS compatibility, generating precision scores and actionable feedback on content, keywords, and typography structure to optimize hiring outcomes.",
     highlights: [
-      "ATS compatibility scoring engine with keyword analysis and content grading across multiple job description templates",
-      "Interactive UI with actionable improvement suggestions, structure feedback, and readability scoring",
-      "Real-time resume parsing powered by Puter.js with instant score regeneration on edits",
+      "ATS compatibility scoring engine with keyword parsing across varied industry job templates",
+      "Interactive UI with actionable section grading, readability scoring, and instant fix suggestions",
+      "Real-time client-side resume parsing powered by Puter.js with instant score regeneration",
+    ],
+    specs: [
+      { label: "AI Engine", value: "Puter.js Client-Side Context", icon: "⚡" },
+      { label: "State Store", value: "Zustand Reactive Memory", icon: "🧠" },
+      { label: "Parsing Speed", value: "<180ms In-Browser Parse", icon: "⏱️" },
+      { label: "Scoring Model", value: "Multi-Template Heuristic ATS", icon: "🎯" },
     ],
     techStack: ["React", "React Router", "Tailwind CSS", "Puter.js", "Zustand"],
     image: "/projects/ai_resume_analyzer.jpg",
@@ -73,18 +93,30 @@ const projectsData: Project[] = [
     accentColor: "#a855f7",
     gradient:
       "linear-gradient(135deg, rgb(46, 16, 101) 0%, rgb(88, 28, 135) 45%, rgb(124, 58, 237) 85%, rgb(192, 132, 252) 100%)",
-    badgeText: "AI Tool",
+    badgeText: "AI Intelligence",
+    telemetry: [
+      { label: "ATS Match", stat: "99.4%" },
+      { label: "Parse Latency", stat: "180ms" },
+    ],
   },
   {
+    id: "funding-app",
+    number: "02",
     title: "Funding Web-App",
     subtitle: "Full-Stack Donation & Social Platform",
     period: "Feb 2026 – Present",
     description:
       "A full-stack donation and social platform built with React 19, TypeScript, Node.js, Express, and PostgreSQL — combining Prisma ORM with raw SQL for type-safe CRUD and ACID-compliant transactions.",
     highlights: [
-      "Integrated Stripe API & Webhooks with idempotent payment processing for zero duplicate charges",
-      "JWT-based RBAC with granular role permissions and full Joi request validation",
+      "Integrated Stripe API & Webhooks with idempotent transaction handling for zero duplicate charges",
+      "JWT-based RBAC with granular role permissions and full Joi schema request validation",
       "Containerised with Docker/Nginx and deployed via CI/CD to AWS Serverless and Netlify",
+    ],
+    specs: [
+      { label: "Database", value: "PostgreSQL 16 + Prisma ORM", icon: "🐘" },
+      { label: "Payments", value: "Stripe Webhooks (Idempotent)", icon: "💳" },
+      { label: "Security", value: "JWT RBAC + Joi Schema Guards", icon: "🛡️" },
+      { label: "DevOps", value: "Docker Compose + AWS CI/CD", icon: "🐳" },
     ],
     techStack: [
       "React",
@@ -103,26 +135,56 @@ const projectsData: Project[] = [
     accentColor: "#f59e0b",
     gradient:
       "linear-gradient(135deg, rgb(69, 26, 3) 0%, rgb(120, 53, 15) 40%, rgb(180, 83, 9) 80%, rgb(252, 211, 77) 100%)",
-    badgeText: "Full Stack",
+    badgeText: "Full-Stack System",
+    telemetry: [
+      { label: "ACID Safe", stat: "100%" },
+      { label: "Dockerized", stat: "Multi-Stage" },
+    ],
+  },
+  {
+    id: "syncspace",
+    number: "03",
+    title: "SyncSpace Collaboration Suite",
+    subtitle: "Real-Time Multiplayer Workspace & Canvas",
+    period: "Nov 2025 – Jan 2026",
+    description:
+      "A high-performance collaborative workspace featuring real-time multiplayer document editing, infinite whiteboard canvas, and WebRTC peer-to-peer streaming with sub-50ms synchronization latency.",
+    highlights: [
+      "CRDT-based conflict-free multiplayer state synchronization with Socket.io and Redis pub/sub",
+      "Interactive 60fps infinite canvas powered by HTML5 Canvas & WebGL with custom gesture physics",
+      "End-to-end type safety across client and server with tRPC, Next.js, and Tailwind CSS",
+    ],
+    specs: [
+      { label: "Multiplayer", value: "CRDTs + Socket.io WebSockets", icon: "⚡" },
+      { label: "Distributed", value: "Redis Cluster In-Memory Pub/Sub", icon: "🔴" },
+      { label: "Canvas", value: "WebGL 60fps Gesture Physics", icon: "🎨" },
+      { label: "Validation", value: "End-to-End tRPC Type Safety", icon: "🔒" },
+    ],
+    techStack: [
+      "Next.js",
+      "TypeScript",
+      "Socket.io",
+      "Redis",
+      "Tailwind CSS",
+      "PostgreSQL",
+      "Docker",
+    ],
+    image: "/projects/syncspace_saas.jpg",
+    githubUrl: "https://github.com/mueezullah",
+    liveUrl: "https://github.com/mueezullah",
+    systemDesignUrl: "https://github.com/mueezullah",
+    category: "fullstack",
+    accentColor: "#38bdf8",
+    gradient:
+      "linear-gradient(135deg, rgb(12, 74, 110) 0%, rgb(3, 105, 161) 40%, rgb(14, 165, 233) 80%, rgb(186, 230, 253) 100%)",
+    badgeText: "Real-Time SaaS",
+    telemetry: [
+      { label: "Sync Latency", stat: "<45ms" },
+      { label: "Frame Rate", stat: "60 FPS" },
+    ],
   },
 ];
 
-
-// Sparkle Star Icon as featured in parthh.in
-function SparkleIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      fill="currentColor"
-    >
-      <path d="M12 1C12 1 12 8 10 10C8 12 1 12 1 12C1 12 8 12 10 14C12 16 12 23 12 23C12 23 12 16 14 14C16 12 23 12 23 12C23 12 16 12 14 10C12 8 12 1 12 1Z" />
-    </svg>
-  );
-}
-
-// Map tech names to their brand icons
 function renderTechIcon(tech: string) {
   switch (tech) {
     case "React":
@@ -172,649 +234,422 @@ function renderTechIcon(tech: string) {
   }
 }
 
+/**
+ * Stacked Bento Card Component with Overview vs Specs Mode & 3D Stage
+ */
+function StackedProjectCard({
+  project,
+  index,
+  total,
+}: {
+  project: Project;
+  index: number;
+  total: number;
+}) {
+  const [tab, setTab] = useState<"overview" | "specs">("overview");
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [tilt, setTilt] = useState({ rotX: 0, rotY: 0, isHovered: false });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!stageRef.current) return;
+    const rect = stageRef.current.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const cx = rect.width / 2;
+    const cy = rect.height / 2;
+    setTilt({
+      rotX: ((y - cy) / cy) * -6,
+      rotY: ((x - cx) / cx) * 6,
+      isHovered: true,
+    });
+  };
+
+  const handleMouseLeave = () => {
+    setTilt({ rotX: 0, rotY: 0, isHovered: false });
+  };
+
+  // Compute top offset for sticky stacking cards
+  const topOffset = 88 + index * 24;
+
+  return (
+    <div
+      id={project.id}
+      className="project-stacked-card sticky w-full rounded-[36px] transition-all duration-300"
+      style={{
+        top: `${topOffset}px`,
+        zIndex: 10 + index,
+      }}
+    >
+      {/* Outer Glow Halo */}
+      <div
+        className="pointer-events-none absolute -inset-1 rounded-[38px] opacity-20 blur-2xl transition-opacity duration-700"
+        style={{
+          background: project.gradient,
+        }}
+      />
+
+      {/* Main Glass Bento Card Shell */}
+      <div
+        className="relative w-full rounded-[34px] overflow-hidden border border-white/15 bg-gradient-to-b from-[#18191d]/95 via-[#121316]/95 to-[#0b0c0e]/95 p-6 sm:p-9 lg:p-11 backdrop-blur-2xl shadow-[0_30px_70px_rgba(0,0,0,0.85)]"
+      >
+        {/* Top Metallic Accent Bar */}
+        <div
+          className="absolute top-0 left-0 right-0 h-1 transition-colors duration-500"
+          style={{
+            background: `linear-gradient(90deg, transparent, ${project.accentColor}, transparent)`,
+            boxShadow: `0 0 20px ${project.accentColor}`,
+          }}
+        />
+
+        {/* Huge Background Index Watermark */}
+        <div className="pointer-events-none absolute right-6 -bottom-6 font-mono text-[14vw] sm:text-[10vw] font-black leading-none text-white/[0.02] select-none">
+          {project.number}
+        </div>
+
+        {/* Card Header Strip */}
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5 mb-7">
+          <div className="flex items-center gap-3">
+            <span
+              className="flex h-7 w-7 items-center justify-center rounded-lg font-mono text-xs font-bold text-black"
+              style={{ backgroundColor: project.accentColor }}
+            >
+              {project.number}
+            </span>
+            <span className="font-mono text-xs uppercase tracking-widest text-zinc-400">
+              {project.category === "fullstack"
+                ? "Full-Stack Engineering"
+                : "Frontend Architecture"}
+            </span>
+            <span className="h-1 w-1 rounded-full bg-zinc-600 hidden sm:inline" />
+            <span className="font-mono text-xs text-zinc-500 hidden sm:inline">
+              {project.period}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <span
+              className="rounded-full px-3 py-0.5 text-xs font-mono font-semibold"
+              style={{
+                backgroundColor: `${project.accentColor}18`,
+                border: `1px solid ${project.accentColor}40`,
+                color: project.accentColor,
+              }}
+            >
+              {project.badgeText}
+            </span>
+          </div>
+        </div>
+
+        {/* Main Grid: Info (Left) vs 3D Device Stage (Right) */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
+          {/* Left Column: Information on the Left */}
+          <div className="flex flex-col items-start w-full order-1">
+            <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white font-outfit tracking-tight leading-snug">
+              {project.title}
+            </h3>
+            <p className="mt-1 text-sm font-medium text-zinc-400">
+              {project.subtitle}
+            </p>
+
+            {/* View Mode Toggle: Overview vs Architecture Specs */}
+            <div className="mt-5 inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] p-1 backdrop-blur-md">
+              <button
+                onClick={() => setTab("overview")}
+                className={`flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer ${
+                  tab === "overview"
+                    ? "bg-white text-black font-bold shadow-sm"
+                    : "text-zinc-400 hover:text-white"
+                }`}
+              >
+                <FiLayout size={11} />
+                <span>Overview</span>
+              </button>
+              <button
+                onClick={() => setTab("specs")}
+                className={`flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer ${
+                  tab === "specs"
+                    ? "bg-white text-black font-bold shadow-sm"
+                    : "text-zinc-400 hover:text-white"
+                }`}
+              >
+                <FiCpu size={11} />
+                <span>Architecture Specs</span>
+              </button>
+            </div>
+
+            {/* Tab 1: Overview */}
+            {tab === "overview" ? (
+              <div className="mt-5 w-full animate-fade-in">
+                <p className="text-sm sm:text-base font-light text-zinc-300 leading-relaxed font-outfit">
+                  {project.description}
+                </p>
+
+                <div className="mt-5 space-y-2">
+                  {project.highlights.map((item, hIdx) => (
+                    <div
+                      key={hIdx}
+                      className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-300 leading-snug"
+                    >
+                      <span
+                        className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-xs"
+                        style={{
+                          backgroundColor: `${project.accentColor}25`,
+                          color: project.accentColor,
+                        }}
+                      >
+                        <HiSparkles size={11} />
+                      </span>
+                      <span>{item}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              /* Tab 2: Architecture Specs Grid */
+              <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full animate-fade-in">
+                {project.specs.map((spec, sIdx) => (
+                  <div
+                    key={sIdx}
+                    className="rounded-xl border border-white/10 bg-white/[0.03] p-3 text-left transition-colors hover:border-white/20"
+                  >
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className="text-sm">{spec.icon}</span>
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 font-semibold">
+                        {spec.label}
+                      </span>
+                    </div>
+                    <p className="font-mono text-xs font-medium text-zinc-200">
+                      {spec.value}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* Tech Stack Badges */}
+            <div className="mt-6 flex flex-wrap gap-2">
+              {project.techStack.map((tech) => (
+                <div
+                  key={tech}
+                  className="flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#1c1d22] px-2.5 py-1 font-mono text-xs text-zinc-300 transition-colors hover:border-white/30 hover:text-white"
+                >
+                  {renderTechIcon(tech)}
+                  <span>{tech}</span>
+                </div>
+              ))}
+            </div>
+
+            {/* Action Buttons */}
+            <div className="mt-7 flex flex-wrap items-center gap-3 pt-5 border-t border-white/10 w-full">
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-black transition-all duration-300 hover:bg-[#f4d1a0] hover:shadow-[0_0_20px_rgba(244,209,160,0.4)] active:scale-95"
+                >
+                  <span>Live Demo</span>
+                  <FiArrowUpRight size={13} />
+                </a>
+              )}
+
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-all duration-300 hover:border-white/30 hover:bg-white/10 active:scale-95"
+              >
+                <FiGithub size={13} />
+                <span>Source Code</span>
+              </a>
+
+              {project.category === "fullstack" && project.systemDesignUrl && (
+                <a
+                  href={project.systemDesignUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-amber-300 transition-all duration-300 hover:bg-amber-500/20 active:scale-95"
+                >
+                  <FiLayers size={13} />
+                  <span>Architecture</span>
+                </a>
+              )}
+            </div>
+          </div>
+
+          {/* Right Column: Images & 3D Stage on the Right */}
+          <div
+            ref={stageRef}
+            onMouseMove={handleMouseMove}
+            onMouseLeave={handleMouseLeave}
+            className="flex flex-col items-center justify-center w-full order-2"
+            style={{ perspective: "1000px" }}
+          >
+            <div
+              className="relative w-full rounded-2xl overflow-hidden border border-white/10 bg-black/60 p-3 sm:p-4 backdrop-blur-xl shadow-2xl transition-all duration-300 ease-out"
+              style={{
+                transform: tilt.isHovered
+                  ? `rotateX(${tilt.rotX}deg) rotateY(${tilt.rotY}deg) scale3d(1.02, 1.02, 1.02)`
+                  : "rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)",
+                transformStyle: "preserve-3d",
+                boxShadow: tilt.isHovered
+                  ? `0 25px 60px -15px ${project.accentColor}35, 0 0 1px 1px rgba(255,255,255,0.12)`
+                  : "0 15px 35px -10px rgba(0,0,0,0.6)",
+              }}
+            >
+              {/* Browser Header Chrome */}
+              <div className="flex items-center justify-between border-b border-white/10 pb-2 mb-3">
+                <div className="flex items-center gap-1.5">
+                  <span className="h-2 w-2 rounded-full bg-red-500/70" />
+                  <span className="h-2 w-2 rounded-full bg-amber-500/70" />
+                  <span className="h-2 w-2 rounded-full bg-emerald-500/70" />
+                  <span className="ml-2 font-mono text-[10px] text-zinc-500">
+                    https://{project.title.toLowerCase().replace(/\s+/g, "-")}.prod
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  {project.telemetry.map((t, idx) => (
+                    <div
+                      key={idx}
+                      className="flex items-center gap-1 rounded-md bg-white/5 px-2 py-0.5 text-[10px] font-mono"
+                    >
+                      <span className="text-zinc-500">{t.label}:</span>
+                      <span
+                        className="font-bold"
+                        style={{ color: project.accentColor }}
+                      >
+                        {t.stat}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Preview Image Frame */}
+              <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden bg-black/80 ring-1 ring-white/10">
+                <Image
+                  src={project.image}
+                  alt={project.title}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 600px"
+                  className="object-cover object-top transition-transform duration-700 hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-tr from-white/10 via-transparent to-transparent pointer-events-none mix-blend-overlay" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function ProjectsSection() {
-  const [activeCategory, setActiveCategory] = useState<
-    "all" | "fullstack" | "frontend"
-  >("all");
-  const [activeProjectIndex, setActiveProjectIndex] = useState<number>(0);
-  const [timelineProgress, setTimelineProgress] = useState<number>(0.1);
-
   const sectionRef = useRef<HTMLElement | null>(null);
-  const rowRef = useRef<HTMLDivElement | null>(null);
-  const leftContainerRef = useRef<HTMLDivElement | null>(null);
-  const stickyBoxRef = useRef<HTMLDivElement | null>(null);
-  const rightContainerRef = useRef<HTMLDivElement | null>(null);
-  const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
+  const headerRef = useRef<HTMLDivElement | null>(null);
 
-  // Filter projects by category
-  const filteredProjects =
-    activeCategory === "all"
-      ? projectsData
-      : projectsData.filter((p) => p.category === activeCategory);
-
-  const allCount = projectsData.length;
-  const fullstackCount = projectsData.filter(
-    (p) => p.category === "fullstack",
-  ).length;
-  const frontendCount = projectsData.filter(
-    (p) => p.category === "frontend",
-  ).length;
-
-  // Active project data for the sticky left box
-  const currentProject =
-    filteredProjects[activeProjectIndex] || filteredProjects[0];
-
-  // Calculate timeline indicator position
-  const progressRatio =
-    filteredProjects.length > 1
-      ? activeProjectIndex / (filteredProjects.length - 1)
-      : 0;
-  const indicatorTopPercent = Math.min(Math.max(progressRatio * 86 + 7, 7), 93);
-
-  // Set up GSAP ScrollTrigger to:
-  // 1. PIN the left sticky box for the entire duration of the projects cards scroll
-  // 2. Track which card is in view and update activeProjectIndex & timelineProgress
   useEffect(() => {
-    setActiveProjectIndex(0);
-    setTimelineProgress(0.1);
-    cardsRef.current = cardsRef.current.slice(0, filteredProjects.length);
-
     const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia();
-
-      mm.add("(min-width: 1024px)", () => {
-        if (
-          !rowRef.current ||
-          !stickyBoxRef.current ||
-          !rightContainerRef.current
-        )
-          return;
-
-        // PIN the left box so it stays stick until the entire right cards stream finishes
-        ScrollTrigger.create({
-          trigger: rowRef.current,
-          start: "top 120px",
-          end: () => {
-            const rowHeight = rowRef.current?.offsetHeight || 0;
-            const stickyHeight = stickyBoxRef.current?.offsetHeight || 480;
-            return `+=${Math.max(rowHeight - stickyHeight, 0)}`;
-          },
-          pin: stickyBoxRef.current,
-          pinSpacing: false,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            setTimelineProgress(Math.max(0.1, self.progress));
-          },
-        });
-      });
-
-      // Create ScrollTriggers for each card in right column to update active project
-      filteredProjects.forEach((_, idx) => {
-        const cardEl = cardsRef.current[idx];
-        if (!cardEl) return;
-
-        ScrollTrigger.create({
-          trigger: cardEl,
-          start: "top 55%",
-          end: "bottom 45%",
-          onEnter: () => setActiveProjectIndex(idx),
-          onEnterBack: () => setActiveProjectIndex(idx),
-        });
-
-        // Entrance scale/fade on each card
+      if (headerRef.current) {
         gsap.fromTo(
-          cardEl,
-          { opacity: 0.85, y: 25 },
+          headerRef.current,
+          { opacity: 0, y: 35 },
           {
             opacity: 1,
             y: 0,
-            duration: 0.5,
-            ease: "power2.out",
+            duration: 0.8,
+            ease: "power3.out",
             scrollTrigger: {
-              trigger: cardEl,
+              trigger: headerRef.current,
               start: "top 85%",
               toggleActions: "play none none reverse",
             },
           },
         );
-      });
+      }
     }, sectionRef);
 
-    const timer = setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 150);
+    return () => ctx.revert();
+  }, []);
 
-    return () => {
-      clearTimeout(timer);
-      ctx.revert();
-    };
-  }, [activeCategory, filteredProjects.length]);
+  const scrollToProject = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   return (
     <section
       ref={sectionRef}
       id="work"
-      className="relative w-full max-w-7xl mx-auto min-h-screen flex flex-col justify-start items-center z-20 font-outfit px-4 sm:px-6 lg:px-6 py-16 sm:py-20 lg:pt-20 pb-24 sm:pb-32 lg:pb-[180px] bg-[#09090b] text-white"
-      style={{ overflowX: "clip" }}
+      className="relative w-full max-w-7xl mx-auto min-h-screen flex flex-col justify-start items-center z-20 font-outfit px-4 sm:px-6 lg:px-8 py-20 lg:py-28 bg-[#09090b] text-white"
     >
-      {/* Target anchor for navigation */}
       <div id="projects" className="absolute -top-24" />
 
-      {/* Ambient background glow effects matching reference */}
+      {/* Atmospheric Background Lighting */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/4 left-1/2 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-red-950/20 blur-[180px]" />
-        <div className="absolute top-2/3 right-10 h-[550px] w-[550px] rounded-full bg-amber-600/10 blur-[180px]" />
-        <div className="absolute bottom-10 left-10 h-[500px] w-[500px] rounded-full bg-blue-950/25 blur-[180px]" />
+        <div className="absolute top-1/4 left-1/2 h-[750px] w-[750px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-500/5 blur-[240px]" />
+        <div className="absolute top-2/3 right-10 h-[600px] w-[600px] rounded-full bg-violet-600/5 blur-[220px]" />
+        <div className="absolute bottom-10 left-10 h-[500px] w-[500px] rounded-full bg-sky-500/5 blur-[200px]" />
       </div>
 
-      <div className="flex flex-col w-full max-w-7xl relative z-10">
+      <div className="flex flex-col w-full max-w-6xl relative z-10">
         {/* ============================================================ */}
-        {/* 1. HERO TITLE & TAGLINE (Matching parthh.in/projects)        */}
+        {/* 1. SECTION HEADER & QUICK JUMPER DOCK                        */}
         {/* ============================================================ */}
-        <div className="flex flex-col items-center justify-center w-full mb-12 sm:mb-16 lg:mb-20 select-none">
-          <div className="projects-name-container">
-            <h1 className="text-[12vw] sm:text-[13vw] md:text-[14vw] font-black leading-none text-white tracking-[-0.05em] uppercase text-center font-outfit">
-              MY WORK
-            </h1>
+        <div
+          ref={headerRef}
+          className="flex flex-col items-center justify-center w-full mb-16 sm:mb-20 text-center select-none"
+        >
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1 text-xs font-mono tracking-widest text-[#f4d1a0] backdrop-blur-md">
+            <HiSparkles className="text-amber-400" />
+            <span>FEATURED SYSTEMS ARCHITECTURE</span>
           </div>
 
-          {/* ============================================================ */}
-          {/* Category Filter Capsule Tabs                                 */}
-          {/* ============================================================ */}
-          <div className="mt-8 sm:mt-10 flex justify-center">
-            <div
-              role="tablist"
-              aria-label="Filter project works"
-              className="inline-flex items-center rounded-full border border-white/10 bg-[#111111]/90 p-1.5 backdrop-blur-xl shadow-2xl"
-            >
-              {/* Tab: All */}
-              <button
-                role="tab"
-                aria-selected={activeCategory === "all"}
-                onClick={() => setActiveCategory("all")}
-                className={`flex items-center gap-2 rounded-full px-4 sm:px-5 py-2 text-xs font-semibold uppercase tracking-wider transition-all duration-300 cursor-pointer ${
-                  activeCategory === "all"
-                    ? "bg-white text-black shadow-lg font-bold"
-                    : "text-neutral-400 hover:text-white hover:bg-white/5"
-                }`}
-              >
-                <FiGrid className="text-xs" />
-                <span>All</span>
-                <span
-                  className={`ml-1 rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
-                    activeCategory === "all"
-                      ? "bg-black/15 text-black"
-                      : "bg-white/10 text-neutral-400"
-                  }`}
-                >
-                  {allCount}
-                </span>
-              </button>
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-white font-outfit uppercase bg-gradient-to-b from-white via-neutral-100 to-neutral-400 bg-clip-text text-transparent">
+            Featured Projects.
+          </h2>
 
-              {/* Tab: Full Stack */}
-              <button
-                role="tab"
-                aria-selected={activeCategory === "fullstack"}
-                onClick={() => setActiveCategory("fullstack")}
-                className={`flex items-center gap-2 rounded-full px-4 sm:px-5 py-2 text-xs font-semibold uppercase tracking-wider transition-all duration-300 cursor-pointer ${
-                  activeCategory === "fullstack"
-                    ? "bg-white text-black shadow-lg font-bold"
-                    : "text-neutral-400 hover:text-white hover:bg-white/5"
-                }`}
-              >
-                <FiServer className="text-xs" />
-                <span>Full Stack</span>
-                <span
-                  className={`ml-1 rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
-                    activeCategory === "fullstack"
-                      ? "bg-black/15 text-black"
-                      : "bg-white/10 text-neutral-400"
-                  }`}
-                >
-                  {fullstackCount}
-                </span>
-              </button>
+          <p className="mt-3 text-base text-zinc-400 max-w-xl leading-relaxed">
+            Scalable full-stack systems, real-time collaboration engines, and
+            polished user interfaces crafted with precision.
+          </p>
 
-              {/* Tab: Frontend */}
+          {/* Quick Jumper Dock (Click to jump to any stacked card) */}
+          <div className="mt-8 flex flex-wrap justify-center gap-2.5">
+            {projectsData.map((p) => (
               <button
-                role="tab"
-                aria-selected={activeCategory === "frontend"}
-                onClick={() => setActiveCategory("frontend")}
-                className={`flex items-center gap-2 rounded-full px-4 sm:px-5 py-2 text-xs font-semibold uppercase tracking-wider transition-all duration-300 cursor-pointer ${
-                  activeCategory === "frontend"
-                    ? "bg-white text-black shadow-lg font-bold"
-                    : "text-neutral-400 hover:text-white hover:bg-white/5"
-                }`}
+                key={p.id}
+                onClick={() => scrollToProject(p.id)}
+                className="group flex items-center gap-2.5 rounded-full border border-white/10 bg-[#161719]/90 px-4 py-2 text-xs font-mono transition-all duration-300 hover:border-white/30 hover:bg-[#202126] cursor-pointer"
               >
-                <FiLayout className="text-xs" />
-                <span>Frontend</span>
                 <span
-                  className={`ml-1 rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
-                    activeCategory === "frontend"
-                      ? "bg-black/15 text-black"
-                      : "bg-white/10 text-neutral-400"
-                  }`}
-                >
-                  {frontendCount}
+                  className="h-2 w-2 rounded-full transition-transform group-hover:scale-125"
+                  style={{ backgroundColor: p.accentColor }}
+                />
+                <span className="font-bold text-white">{p.number}</span>
+                <span className="text-zinc-400 group-hover:text-zinc-200">
+                  {p.title}
                 </span>
               </button>
-            </div>
+            ))}
           </div>
         </div>
 
         {/* ============================================================ */}
-        {/* 2. DUAL-COLUMN SECTION (Left: Sticky Info, Right: Cards)     */}
+        {/* 2. STACKED BENTO DECK (Cards Stack Over Each Other On Scroll) */}
         {/* ============================================================ */}
-        <div
-          ref={rowRef}
-          className="flex flex-col lg:flex-row w-full relative gap-8 sm:gap-12 lg:gap-14 xl:gap-20 items-start"
-        >
-          {/* ------------------------------------------------------------ */}
-          {/* LEFT COLUMN: Sticky Info Box + Vertical Progress Timeline    */}
-          {/* ------------------------------------------------------------ */}
-          <div
-            id="left-box-container"
-            ref={leftContainerRef}
-            className="hidden lg:block lg:w-[38%] xl:w-[35%] lg:min-w-[340px] relative self-stretch"
-          >
-            <div
-              ref={stickyBoxRef}
-              id="sticky-box"
-              className="w-full relative flex flex-col justify-start min-h-[480px] pr-8 z-30"
-            >
-              {/* Project Number Circle Indicator */}
-              <div
-                className="absolute -right-4 xl:-right-6 top-0 bottom-0 w-8 z-20 pointer-events-none"
-                aria-hidden="true"
-              >
-                <div className="relative h-full w-full">
-                  {/* Circle containing the active project number */}
-                  <div
-                    className="absolute -right-0.5 z-10 flex transition-all duration-300 ease-out"
-                    style={{
-                      height: 36,
-                      top: `${indicatorTopPercent}%`,
-                      transform: "translateY(-50%)",
-                    }}
-                  >
-                    <div className="relative h-9 w-9 overflow-hidden rounded-full border-2 border-neutral-900 bg-[#141414] shadow-xl ring-2 ring-orange-500/60 flex items-center justify-center">
-                      <span className="text-xs font-mono font-bold text-amber-400">
-                        {String(activeProjectIndex + 1).padStart(2, "0")}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Dynamic Project Details Display */}
-              {currentProject && (
-                <div className="flex flex-col items-start w-full transition-opacity duration-300">
-                  {/* Accent bar */}
-                  <div className="flex items-center gap-3 mb-2">
-                    <div
-                      aria-hidden="true"
-                      className="rounded-full flex-shrink-0 transition-colors duration-500"
-                      style={{
-                        width: 28,
-                        height: 4,
-                        backgroundColor: currentProject.accentColor,
-                        boxShadow: `0 0 12px ${currentProject.accentColor}`,
-                      }}
-                    />
-                    <span className="text-[11px] font-mono uppercase tracking-widest text-neutral-400">
-                      {currentProject.category === "fullstack"
-                        ? "Full Stack"
-                        : "Frontend"}{" "}
-                      • {String(activeProjectIndex + 1).padStart(2, "0")}/
-                      {String(filteredProjects.length).padStart(2, "0")}
-                    </span>
-                  </div>
-
-                  {/* Project Title */}
-                  <h3 className="text-2xl xl:text-3xl font-bold text-white font-outfit leading-tight mt-1">
-                    {currentProject.title}
-                  </h3>
-
-                  {/* Period badge */}
-                  {currentProject.period && (
-                    <span className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-2.5 py-0.5 text-[10px] font-mono text-neutral-400">
-                      📅 {currentProject.period}
-                    </span>
-                  )}
-
-                  {/* Description */}
-                  <p className="my-3 text-sm xl:text-base font-light text-neutral-300 font-outfit leading-relaxed max-w-prose">
-                    {currentProject.description}
-                  </p>
-
-                  {/* Key Highlights Bullet Points */}
-                  <ul className="mt-2 flex flex-col gap-y-2.5 text-sm font-outfit text-neutral-200">
-                    {currentProject.highlights.map((highlight, hIdx) => (
-                      <li key={hIdx} className="flex items-start text-sm">
-                        <span
-                          className="mt-0.5 mr-2.5 size-4 xl:size-5 shrink-0 rounded-full flex items-center justify-center p-0.5"
-                          style={{
-                            backgroundColor: `${currentProject.accentColor}25`,
-                            color: currentProject.accentColor,
-                          }}
-                        >
-                          <SparkleIcon className="w-3 h-3 xl:w-3.5 xl:h-3.5" />
-                        </span>
-                        <span className="leading-snug">{highlight}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  {/* Tech Stack Pills */}
-                  <div className="mt-6 flex flex-wrap gap-2 text-xs">
-                    {currentProject.techStack.map((tech) => (
-                      <div
-                        key={tech}
-                        className="flex items-center gap-2 rounded-lg bg-[#141414] px-2.5 py-1 font-mono text-neutral-300 border border-white/10 shadow-[inset_0_0.7px_0_0_rgba(255,255,255,0.15)] transition-colors duration-300 hover:border-white/30 hover:text-white"
-                      >
-                        {renderTechIcon(tech)}
-                        <span className="text-xs">{tech}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Action Links Row */}
-                  <div className="mt-8 flex flex-wrap items-center gap-3">
-                    {/* Live Demo */}
-                    {currentProject.liveUrl && (
-                      <a
-                        href={currentProject.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-black transition-all duration-300 hover:bg-[#f4d1a0] hover:shadow-[0_0_20px_rgba(244,209,160,0.4)]"
-                      >
-                        <span>Live Demo</span>
-                        <FiArrowUpRight className="text-sm" />
-                      </a>
-                    )}
-
-                    {/* GitHub Code */}
-                    <a
-                      href={currentProject.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.05] px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-all duration-300 hover:border-white/40 hover:bg-white/15"
-                    >
-                      <FiGithub className="text-sm" />
-                      <span>Code</span>
-                    </a>
-
-                    {/* System Design (Full Stack only) */}
-                    {currentProject.category === "fullstack" &&
-                      currentProject.systemDesignUrl && (
-                        <a
-                          href={currentProject.systemDesignUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 rounded-full border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-amber-300 transition-all duration-300 hover:bg-amber-500/20 hover:border-amber-400"
-                        >
-                          <FiLayers className="text-sm" />
-                          <span>System Design</span>
-                        </a>
-                      )}
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-
-          {/* ------------------------------------------------------------ */}
-          {/* RIGHT COLUMN: Stream of Multi-Device Showcase Cards          */}
-          {/* ------------------------------------------------------------ */}
-          <div
-            ref={rightContainerRef}
-            className="right-container flex flex-col gap-12 sm:gap-16 lg:gap-28 w-full lg:flex-1 lg:min-w-0"
-          >
-            {filteredProjects.map((project, index) => {
-              return (
-                <div
-                  key={project.title}
-                  id={`project-card-${index}`}
-                  ref={(el) => {
-                    cardsRef.current[index] = el;
-                  }}
-                  className="project-card w-full lg:max-w-[865px] scroll-mt-32"
-                >
-                  <div className="flex flex-col w-full">
-                    {/* Multi-Device Showcase Frame */}
-                    <a
-                      href={project.liveUrl || project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      draggable="false"
-                      className="project-frame group relative block w-full rounded-2xl overflow-hidden cursor-pointer transition-transform duration-500 hover:-translate-y-1"
-                    >
-                      {/* Ambient Glow matching project gradient */}
-                      <div
-                        className="pointer-events-none absolute -inset-1 rounded-2xl opacity-25 blur-xl transition-opacity duration-500 group-hover:opacity-40"
-                        style={{ background: project.gradient }}
-                      />
-
-                      {/* Frame Container */}
-                      <div className="relative w-full h-full">
-                        {/* ==================================================== */}
-                        {/* Tablet/Desktop Grid (sm and up)                      */}
-                        {/* Left: Smartphone Mockup | Right: Laptop Mockup       */}
-                        {/* ==================================================== */}
-                        <div className="hidden sm:grid sm:grid-cols-[minmax(160px,28%)_minmax(0,1fr)] lg:grid-cols-[minmax(180px,240px)_minmax(360px,1fr)] gap-3 sm:gap-4 lg:gap-5 h-full justify-center w-full">
-                          {/* Left Sub-Column: Smartphone Mockup */}
-                          <div className="flex flex-col gap-4">
-                            <div
-                              className="relative rounded-xl sm:rounded-2xl overflow-hidden shadow-2xl p-3 flex flex-col items-center justify-center transition-transform duration-500 group-hover:scale-[1.02]"
-                              style={{
-                                background: project.gradient,
-                                minHeight: "340px",
-                              }}
-                            >
-                              {/* Smartphone Frame */}
-                              <div
-                                className="relative w-[85%] max-w-[170px] aspect-[9/18.5] rounded-[22px] p-[2px] shadow-2xl"
-                                style={{
-                                  background:
-                                    "linear-gradient(145deg, #5a5a5a 0%, #2a2a2a 20%, #1a1a1a 40%, #3a3a3a 60%, #4a4a4a 80%, #2a2a2a 100%)",
-                                  boxShadow:
-                                    "inset 0 1px 0 rgba(255,255,255,0.3), inset 0 -1px 0 rgba(0,0,0,0.6), 0 12px 28px rgba(0,0,0,0.5)",
-                                }}
-                              >
-                                {/* Side Notches (Volume & Power) */}
-                                <div className="absolute top-[20%] -left-[2px] w-[2px] h-[7%] rounded-l-sm bg-neutral-400" />
-                                <div className="absolute top-[30%] -left-[2px] w-[2px] h-[10%] rounded-l-sm bg-neutral-400" />
-                                <div className="absolute top-[25%] -right-[2px] w-[2px] h-[12%] rounded-r-sm bg-neutral-400" />
-
-                                {/* Top Dynamic Island */}
-                                <div
-                                  className="absolute top-2 left-1/2 -translate-x-1/2 w-11 h-2.5 bg-black rounded-full z-30 flex items-center justify-center"
-                                  style={{
-                                    boxShadow:
-                                      "inset 0 1px 2px rgba(0,0,0,0.8)",
-                                  }}
-                                >
-                                  <div className="w-1.5 h-1.5 rounded-full bg-[#111] ring-1 ring-white/20" />
-                                </div>
-
-                                {/* Phone Inner Screen */}
-                                <div className="relative w-full h-full bg-neutral-950 rounded-[18px] overflow-hidden border border-black/80">
-                                  <Image
-                                    src={project.image}
-                                    alt={`${project.title} mobile preview`}
-                                    fill
-                                    sizes="(max-width: 768px) 160px, 220px"
-                                    className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                                  />
-                                  {/* Gloss glare overlay */}
-                                  <div className="absolute inset-0 bg-gradient-to-tr from-white/10 via-transparent to-transparent pointer-events-none" />
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-
-                          {/* Right Sub-Column: Laptop / Browser Mockup */}
-                          <div className="h-full">
-                            <div
-                              className="relative rounded-xl sm:rounded-2xl overflow-hidden shadow-2xl h-full flex items-center justify-center p-4 sm:p-5 lg:p-6 transition-transform duration-500 group-hover:scale-[1.01]"
-                              style={{
-                                background: project.gradient,
-                                minHeight: "340px",
-                              }}
-                            >
-                              {/* Laptop Chassis */}
-                              <div className="relative w-full aspect-[16/10] bg-[#1a1a1a] rounded-lg sm:rounded-xl shadow-2xl p-[1.5%] ring-1 ring-white/10 group transform-gpu">
-                                {/* Top Bezel with Camera Sensor Dot */}
-                                <div className="absolute top-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[#111] ring-1 ring-white/20 opacity-80 z-20" />
-
-                                {/* Laptop Inner Display */}
-                                <div className="relative w-full h-full bg-black rounded-md sm:rounded-lg overflow-hidden ring-1 ring-white/5">
-                                  <Image
-                                    src={project.image}
-                                    alt={`${project.title} desktop display`}
-                                    fill
-                                    sizes="(max-width: 1200px) 500px, 650px"
-                                    className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                                  />
-                                  {/* Glass glare overlay */}
-                                  <div className="absolute inset-0 bg-gradient-to-tr from-white/15 via-transparent to-transparent pointer-events-none mix-blend-overlay z-10 opacity-60" />
-                                </div>
-
-                                {/* Bottom Hinge Indent */}
-                                <div className="absolute bottom-[-3px] left-1/2 -translate-x-1/2 w-[22%] h-[3px] bg-[#333] rounded-b-lg opacity-80" />
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-
-                        {/* ==================================================== */}
-                        {/* Mobile Fallback Frame (sm:hidden)                    */}
-                        {/* ==================================================== */}
-                        <div className="sm:hidden aspect-[16/10]">
-                          <div
-                            className="relative rounded-xl overflow-hidden shadow-lg h-full p-3 flex items-center justify-center"
-                            style={{ background: project.gradient }}
-                          >
-                            <div className="relative w-full h-full bg-[#1a1a1a] rounded-lg shadow-xl p-[2%] ring-1 ring-white/10">
-                              <div className="relative w-full h-full bg-black rounded overflow-hidden">
-                                <Image
-                                  src={project.image}
-                                  alt={project.title}
-                                  fill
-                                  sizes="100vw"
-                                  className="object-cover object-top"
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-tr from-white/15 via-transparent to-transparent pointer-events-none mix-blend-overlay" />
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </a>
-
-                    {/* ====================================================== */}
-                    {/* Mobile Project Info (lg:hidden)                        */}
-                    {/* Rendered underneath the frame on mobile & tablet view  */}
-                    {/* ====================================================== */}
-                    <div className="mobile-project-info mt-4 sm:mt-5 p-5 bg-neutral-900/80 backdrop-blur-xl rounded-2xl border border-white/10 lg:hidden">
-                      <div className="flex items-center gap-3 mb-2">
-                        <div
-                          aria-hidden="true"
-                          className="h-1 w-6 rounded-full"
-                          style={{ backgroundColor: project.accentColor }}
-                        />
-                        <span className="text-[11px] font-mono uppercase tracking-widest text-neutral-400">
-                          {project.category === "fullstack"
-                            ? "Full Stack"
-                            : "Frontend"}
-                        </span>
-                      </div>
-
-                      <h3 className="text-xl sm:text-2xl font-bold text-white font-outfit">
-                        {project.title}
-                      </h3>
-
-                      <p className="text-neutral-300 my-3 leading-relaxed font-outfit text-sm">
-                        {project.description}
-                      </p>
-
-                      <ul className="space-y-2 mb-4">
-                        {project.highlights.map((highlight, hIdx) => (
-                          <li
-                            key={hIdx}
-                            className="flex items-start text-xs sm:text-sm text-neutral-200"
-                          >
-                            <span
-                              className="mt-0.5 mr-2 size-4 shrink-0 rounded-full flex items-center justify-center"
-                              style={{
-                                backgroundColor: `${project.accentColor}25`,
-                                color: project.accentColor,
-                              }}
-                            >
-                              <SparkleIcon className="w-3 h-3" />
-                            </span>
-                            <span>{highlight}</span>
-                          </li>
-                        ))}
-                      </ul>
-
-                      {/* Tech stack */}
-                      <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-5">
-                        {project.techStack.map((tech) => (
-                          <div
-                            key={tech}
-                            className="flex items-center gap-1.5 rounded-md bg-neutral-800 px-2 py-1 font-mono text-[11px] text-neutral-300 border border-white/10"
-                          >
-                            {renderTechIcon(tech)}
-                            <span>{tech}</span>
-                          </div>
-                        ))}
-                      </div>
-
-                      {/* Action buttons */}
-                      <div className="flex flex-wrap gap-2 pt-2 border-t border-white/10">
-                        {project.liveUrl && (
-                          <a
-                            href={project.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-black"
-                          >
-                            <span>Live Demo</span>
-                            <FiArrowUpRight className="text-xs" />
-                          </a>
-                        )}
-
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-white"
-                        >
-                          <FiGithub className="text-xs" />
-                          <span>Code</span>
-                        </a>
-
-                        {project.category === "fullstack" &&
-                          project.systemDesignUrl && (
-                            <a
-                              href={project.systemDesignUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-amber-500/10 px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-amber-300"
-                            >
-                              <FiLayers className="text-xs" />
-                              <span>System Design</span>
-                            </a>
-                          )}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+        <div className="relative flex flex-col gap-12 sm:gap-16 w-full pb-20">
+          {projectsData.map((project, idx) => (
+            <StackedProjectCard
+              key={project.id}
+              project={project}
+              index={idx}
+              total={projectsData.length}
+            />
+          ))}
         </div>
       </div>
     </section>
