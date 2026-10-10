@@ -89,8 +89,13 @@ export function EducationSection() {
         const data = await response.json();
         if (!mounted) return;
 
-        if (Array.isArray(data.contributions) && data.contributions.length > 0) {
-          const recentDays = data.contributions.slice(-60).map((c: any) => c.level);
+        if (
+          Array.isArray(data.contributions) &&
+          data.contributions.length > 0
+        ) {
+          const recentDays = data.contributions
+            .slice(-60)
+            .map((c: any) => c.level);
           setGithubActivity(recentDays);
         }
       } catch {
@@ -180,7 +185,7 @@ export function EducationSection() {
               {educationItems.map((item, idx) => (
                 <div
                   key={idx}
-                  className="group relative rounded-[20px] border border-white/10 bg-white/[0.02] p-6 backdrop-blur-sm transition-all duration-300 hover:border-white/20 hover:bg-white/[0.04]"
+                  className="group relative rounded-[20px] border border-white/10 bg-[#282828] p-6 backdrop-blur-sm transition-all duration-300 hover:border-white/20 hover:bg-[#303030]"
                 >
                   {item.current && (
                     <span className="absolute right-4 top-4 flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-medium text-emerald-400">
@@ -227,7 +232,7 @@ export function EducationSection() {
               {achievements.map((item, idx) => (
                 <div
                   key={idx}
-                  className="group relative overflow-hidden rounded-[20px] border border-white/10 bg-white/[0.02] p-6 backdrop-blur-sm transition-all duration-300 hover:border-white/20 hover:bg-white/[0.04]"
+                  className="group relative overflow-hidden rounded-[20px] border border-white/10 bg-[#282828] p-6 backdrop-blur-sm transition-all duration-300 hover:border-white/20 hover:bg-[#303030]"
                 >
                   {/* Glow accent */}
                   <div className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[#f4d1a0]/5 blur-2xl transition-all duration-500 group-hover:bg-[#f4d1a0]/10" />
@@ -256,7 +261,7 @@ export function EducationSection() {
                 ].map((stat) => (
                   <div
                     key={stat.label}
-                    className="rounded-[20px] border border-white/10 bg-white/[0.02] p-5 text-center transition-all hover:border-[#f4d1a0]/20 hover:bg-[#f4d1a0]/[0.02]"
+                    className="rounded-[20px] border border-white/10 bg-[#282828] p-5 text-center transition-all hover:border-[#f4d1a0]/20 hover:bg-[#303030]"
                   >
                     <p className="text-3xl font-black tracking-[-0.04em] text-white">
                       {stat.value}
