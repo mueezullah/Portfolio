@@ -15,6 +15,7 @@ interface ContributionGraphProps {
   profileUrl: string;
   totalLabel?: string;
   unitLabel?: string; // e.g. "contributions" or "problems solved"
+  showStreakStats?: boolean;
 }
 
 const MONTH_NAMES = [
@@ -39,7 +40,9 @@ export function ContributionGraph({
   profileUrl,
   totalLabel = "contributions",
   unitLabel = "contributions",
+  showStreakStats = false,
 }: ContributionGraphProps) {
+  const shouldShowStreak = showStreakStats;
   const containerRef = useRef<HTMLDivElement>(null);
   const [hoveredDay, setHoveredDay] = useState<{
     date: string;
@@ -318,25 +321,31 @@ export function ContributionGraph({
       </div>
 
       {/* Footer Info & Legend */}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-white/5 pt-4 text-xs text-zinc-400">
-        <div className="flex items-center gap-4">
-          <div className="flex items-center gap-1.5">
-            <span className="text-zinc-500">Streak:</span>
-            <span className="font-semibold text-[#f4d1a0]">
-              {currentStreak} days
-            </span>
+      <div
+        className={`mt-4 flex flex-wrap items-center ${
+          shouldShowStreak ? "justify-between" : "justify-end"
+        } gap-4 border-t border-white/5 pt-4 text-xs text-zinc-400`}
+      >
+        {shouldShowStreak && (
+          <div className="flex items-center gap-4">
+            <div className="flex items-center gap-1.5">
+              <span className="text-zinc-500">Streak:</span>
+              <span className="font-semibold text-[#f4d1a0]">
+                {currentStreak} days
+              </span>
+            </div>
+            <div className="h-3 w-px bg-white/10" />
+            <div className="flex items-center gap-1.5">
+              <span className="text-zinc-500">Longest:</span>
+              <span className="font-semibold text-white">{maxStreak} days</span>
+            </div>
+            <div className="h-3 w-px bg-white/10" />
+            <div className="flex items-center gap-1.5">
+              <span className="text-zinc-500">Active Days:</span>
+              <span className="font-semibold text-white">{activeDays}</span>
+            </div>
           </div>
-          <div className="h-3 w-px bg-white/10" />
-          <div className="flex items-center gap-1.5">
-            <span className="text-zinc-500">Longest:</span>
-            <span className="font-semibold text-white">{maxStreak} days</span>
-          </div>
-          <div className="h-3 w-px bg-white/10" />
-          <div className="flex items-center gap-1.5">
-            <span className="text-zinc-500">Active Days:</span>
-            <span className="font-semibold text-white">{activeDays}</span>
-          </div>
-        </div>
+        )}
 
         {/* Legend */}
         <div className="flex items-center gap-2">
