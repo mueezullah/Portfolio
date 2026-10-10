@@ -5,6 +5,7 @@ import { SkillsSection } from "@/components/sections/SkillsSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { MarqueeSection } from "@/components/sections/MarqueeSection";
 import { ExperienceSection } from "@/components/sections/ExperienceSection";
+import { CertificatesSection } from "@/components/sections/CertificatesSection";
 import { ActivitySection } from "@/components/sections/ActivitySection";
 import { EducationSection } from "@/components/sections/EducationSection";
 import { ScrollToTop } from "@/components/ScrollToTop";
@@ -15,130 +16,127 @@ export default function Home() {
       <main className="bg-[#09090b] text-white">
         <Navbar />
 
+        {/* ─── Hero ─── */}
         <div id="home">
           <HeroSection />
         </div>
 
-        <section
-          id="about"
-          className="relative min-h-screen bg-[#121315] px-6 py-24 md:px-10 flex items-center"
-        >
-          <div className="mx-auto max-w-[1200px] w-full">
-            <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-              <div>
-                <p className="mb-3 text-xs font-medium uppercase tracking-[0.32em] text-[#f4d1a0]">
-                  About
-                </p>
-                <h2 className="text-4xl font-semibold tracking-[-0.06em] text-white md:text-6xl">
-                  Thoughtful products,{" "}
-                  <br className="hidden md:block" />
-                  built for people.
-                </h2>
-              </div>
-              <p className="max-w-xl text-base leading-7 text-zinc-300 md:text-lg">
-                I&apos;m Mueez Ullah — a Full-Stack Developer and final-year
-                Computer Science student at Qurtuba University (CGPA 3.89),
-                passionate about architecting robust backends and crafting
-                high-performance, compelling web applications.
-              </p>
-            </div>
-
-            <div className="grid gap-6 md:grid-cols-3">
-              {[
-                [
-                  "Full-Stack Web Dev",
-                  "Building scalable web apps with React, Next.js, Node.js, and PostgreSQL — from API to polished UI.",
-                ],
-                [
-                  "UI/UX & Design Systems",
-                  "Crafting elegant, accessible interfaces with Tailwind CSS, Shadcn UI, and modern design principles.",
-                ],
-                [
-                  "DevOps & Cloud",
-                  "Deploying containerised apps via Docker, CI/CD pipelines, AWS Serverless, and Nginx.",
-                ],
-              ].map(([title, text]) => (
-                <article
-                  key={title}
-                  className="rounded-[28px] border border-white/10 bg-white/[0.02] p-7 transition-all duration-300 hover:border-white/20 hover:bg-white/[0.04]"
-                >
-                  <div className="mb-5 h-12 w-12 rounded-full bg-[#f4d1a0]" />
-                  <h3 className="mb-3 text-2xl font-medium text-white">
-                    {title}
-                  </h3>
-                  <p className="text-base leading-7 text-zinc-300">{text}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
+        {/* ─── Skills ─── */}
         <div id="skills">
           <SkillsSection />
         </div>
 
+        {/* ─── Projects ─── */}
         <ProjectsSection />
 
+        {/* ─── Marquee ─── */}
         <MarqueeSection />
 
+        {/* ─── Experience ─── */}
         <ExperienceSection />
 
+        {/* ─── Certificates (NEW) ─── */}
+        <CertificatesSection />
+
+        {/* ─── Activity ─── */}
         <ActivitySection />
 
+        {/* ─── Education ─── */}
         <EducationSection />
 
-        <div id="contact">
-          <ContactSection />
-        </div>
+        {/* ─── Contact ─── */}
+        <ContactSection />
 
-        <footer className="relative overflow-hidden bg-[#09090b] px-4 pb-8 pt-16 text-white sm:px-6 md:px-8">
-          <div className="mx-auto flex min-h-[24vh] w-full max-w-360 flex-col items-start justify-end gap-8 border-t border-white/10 pt-6 md:flex-row md:items-end md:justify-between md:gap-16">
-            <h2 className="whitespace-nowrap text-left font-outfit text-[7vw] font-black uppercase leading-none tracking-[-0.05em] text-white sm:text-[8vw] md:text-[9vw]">
-              Mueez Ullah
-            </h2>
+        {/* ─── Footer ─── */}
+        <footer className="relative overflow-hidden bg-[#09090b] px-4 pb-10 pt-20 text-white sm:px-6 md:px-8">
+          {/* Top gradient line */}
+          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#f4d1a0]/30 to-transparent" />
 
-            <div className="flex w-full max-w-sm flex-col gap-8 pb-2 md:w-auto md:items-end md:text-right">
-              <p className="max-w-xs text-sm leading-6 text-zinc-400">
-                Available for thoughtful digital products and meaningful
-                collaborations.
-              </p>
-              <nav className="flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium uppercase tracking-[0.18em] text-zinc-300">
-                <a
-                  href="#home"
-                  className="transition-colors hover:text-[#f4d1a0]"
+          {/* Background glow */}
+          <div className="pointer-events-none absolute inset-0 overflow-hidden">
+            <div className="absolute bottom-0 left-1/2 h-[300px] w-[600px] -translate-x-1/2 rounded-full bg-[#f4d1a0]/3 blur-[100px]" />
+          </div>
+
+          <div className="relative mx-auto max-w-7xl">
+            {/* Main footer row */}
+            <div className="flex min-h-[22vh] w-full flex-col items-start justify-end gap-8 border-t border-white/[0.07] pt-8 md:flex-row md:items-end md:justify-between md:gap-16">
+              {/* Big name */}
+              <div>
+                <h2 className="whitespace-nowrap text-left font-outfit text-[7vw] font-black uppercase leading-none tracking-[-0.05em] text-white sm:text-[8vw] md:text-[8vw]">
+                  Mueez Ullah
+                </h2>
+                <p className="mt-2 max-w-xs text-sm leading-6 text-zinc-500">
+                  Available for thoughtful digital products and meaningful
+                  collaborations.
+                </p>
+              </div>
+
+              {/* Nav + copyright */}
+              <div className="flex w-full max-w-sm flex-col gap-6 pb-2 md:w-auto md:items-end md:text-right">
+                <nav
+                  aria-label="Footer navigation"
+                  className="flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium uppercase tracking-[0.18em] text-zinc-400"
                 >
-                  Home
-                </a>
-                <a
-                  href="#experience"
-                  className="transition-colors hover:text-[#f4d1a0]"
-                >
-                  Experience
-                </a>
-                <a
-                  href="#activity"
-                  className="transition-colors hover:text-[#f4d1a0]"
-                >
-                  Activity
-                </a>
-                <a
-                  href="#education"
-                  className="transition-colors hover:text-[#f4d1a0]"
-                >
-                  Education
-                </a>
-                <a
-                  href="#contact"
-                  className="transition-colors hover:text-[#f4d1a0]"
-                >
-                  Contact
-                </a>
-              </nav>
-              <p className="text-xs text-zinc-500">© 2026 Mueez Ullah</p>
+                  {[
+                    ["Home", "#home"],
+                    ["Work", "#work"],
+                    ["Experience", "#experience"],
+                    ["Certificates", "#certificates"],
+                    ["Activity", "#activity"],
+                    ["Education", "#education"],
+                    ["Contact", "#contact"],
+                  ].map(([label, href]) => (
+                    <a
+                      key={label}
+                      href={href}
+                      className="transition-colors hover:text-[#f4d1a0]"
+                    >
+                      {label}
+                    </a>
+                  ))}
+                </nav>
+
+                {/* Social icons */}
+                <div className="flex items-center gap-3 md:justify-end">
+                  {[
+                    {
+                      href: "https://github.com/mueezullah",
+                      label: "GitHub",
+                      icon: "GH",
+                    },
+                    {
+                      href: "https://linkedin.com/in/mueezullah",
+                      label: "LinkedIn",
+                      icon: "in",
+                    },
+                    {
+                      href: "mailto:mueezullahip8@gmail.com",
+                      label: "Email",
+                      icon: "@",
+                    },
+                  ].map(({ href, label, icon }) => (
+                    <a
+                      key={label}
+                      href={href}
+                      target={href.startsWith("mailto") ? "_self" : "_blank"}
+                      rel="noopener noreferrer"
+                      aria-label={label}
+                      className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-[11px] font-bold text-zinc-400 transition-all duration-300 hover:border-[#f4d1a0]/40 hover:bg-[#f4d1a0]/10 hover:text-[#f4d1a0] hover:scale-110"
+                    >
+                      {icon}
+                    </a>
+                  ))}
+                </div>
+
+                <p className="text-xs text-zinc-600">
+                  © {new Date().getFullYear()} Mueez Ullah. All rights reserved.
+                </p>
+              </div>
             </div>
           </div>
         </footer>
       </main>
+
       <ScrollToTop />
     </>
   );
