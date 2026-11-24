@@ -33,6 +33,7 @@ import {
 } from "react-icons/si";
 import { TbBrandNextjs, TbBrandCpp } from "react-icons/tb";
 import { GlowBox } from "@/components/GlowBox";
+import { useSpotlight, useScramble } from "@/lib/animations";
 
 const techs = [
   {
@@ -124,11 +125,6 @@ const techs = [
     heading: "CS Core Fundamentals",
     items: [
       {
-        icon: <SiThealgorithms size={24} />,
-        color: "#3178C6",
-        title: "Data Structures & Algorithms",
-      },
-      {
         icon: <FaCubes size={24} />,
         color: "#A855F7",
         title: "OOP",
@@ -138,27 +134,38 @@ const techs = [
         color: "#10B981",
         title: "System Design",
       },
+      {
+        icon: <SiThealgorithms size={24} />,
+        color: "#3178C6",
+        title: "Data Structures & Algorithms",
+      },
     ],
   },
 ];
 
 export function SkillsSection() {
+  const containerRef = useSpotlight<HTMLDivElement>(".spotlight-card");
+  const headingRef = useScramble<HTMLHeadingElement>("MY SKILLS");
+
   return (
-    <section className="relative min-h-screen bg-[#121315] px-6 py-24 md:px-10">
+    <section id="skills" className="relative min-h-screen bg-[#121315] px-6 py-24 md:px-10 scroll-mt-24">
       <div className="mx-auto max-w-7xl">
         <div className="mb-16 flex w-full select-none flex-col items-center justify-center">
           <div className="projects-name-container">
-            <h1 className="text-center font-outfit text-[12vw] font-black uppercase leading-none tracking-[-0.05em] text-white sm:text-[13vw] md:text-[14vw]">
+            <h1
+              ref={headingRef}
+              className="text-center font-outfit text-[12vw] font-black uppercase leading-none tracking-[-0.05em] text-white sm:text-[13vw] md:text-[14vw]"
+            >
               MY SKILLS
             </h1>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div ref={containerRef} className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {techs.map((category, idx) => (
             <div
               key={idx}
-              className="flex flex-col justify-between rounded-[24px] border border-white/10 bg-white/[0.02] p-6 backdrop-blur-sm hover:border-white/20 transition-all duration-300 shadow-xl"
+              className="spotlight-card flex flex-col justify-between rounded-[24px] border border-white/10 bg-white/[0.02] p-6 backdrop-blur-sm hover:border-white/20 transition-all duration-300 shadow-xl overflow-hidden"
             >
               <div>
                 <div className="mb-6 flex items-center justify-between border-b border-white/10 pb-4">
