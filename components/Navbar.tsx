@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback, useRef } from "react";
+import { useDirectionFill } from "@/lib/animations";
 import {
   FiSun,
   FiMoon,
@@ -15,14 +16,14 @@ import {
 } from "react-icons/fi";
 
 const navItems = [
-  { label: "Home", href: "#home", icon: FiHome },
-  { label: "Skills", href: "#skills", icon: FiCode },
-  { label: "Work", href: "#work", icon: FiBriefcase },
-  { label: "Experience", href: "#experience", icon: FiTrendingUp },
-  { label: "Certs", href: "#certificates", icon: FiAward },
-  { label: "Activity", href: "#activity", icon: FiActivity },
-  { label: "Education", href: "#education", icon: FiBook },
-  { label: "Contact", href: "#contact", icon: FiMail },
+  { label: "Home",       href: "#home",         icon: FiHome },
+  { label: "Skills",     href: "#skills",       icon: FiCode },
+  { label: "Work",       href: "#work",         icon: FiBriefcase },
+  { label: "Experience", href: "#experience",   icon: FiTrendingUp },
+  { label: "Certs",      href: "#certificates", icon: FiAward },
+  { label: "Education",  href: "#education",    icon: FiBook },
+  { label: "Activity",   href: "#activity",     icon: FiActivity },
+  { label: "Contact",    href: "#contact",      icon: FiMail },
 ];
 
 export function Navbar() {
@@ -30,6 +31,7 @@ export function Navbar() {
   const [activeSection, setActiveSection] = useState("home");
   const [isVisible, setIsVisible] = useState(true);
   const lastScrollY = useRef(0);
+  const ctaRef = useDirectionFill<HTMLAnchorElement>();
 
   /* ── theme ── */
   const applyTheme = useCallback((dark: boolean) => {
@@ -81,6 +83,7 @@ export function Navbar() {
   useEffect(() => {
     const saved = localStorage.getItem("theme");
     const dark = saved ? saved === "dark" : true;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsDark(dark);
     applyTheme(dark);
   }, [applyTheme]);
@@ -104,7 +107,7 @@ export function Navbar() {
         ([entry]) => {
           if (entry.isIntersecting) setActiveSection(id);
         },
-        { threshold: 0.3, rootMargin: "-80px 0px -40% 0px" }
+        { threshold: 0.15, rootMargin: "-64px 0px -50% 0px" }
       );
       obs.observe(el);
       observers.push(obs);
@@ -119,9 +122,9 @@ export function Navbar() {
       const y = window.scrollY;
       if (y < 80) {
         setIsVisible(true);
-      } else if (y > lastScrollY.current + 6) {
+      } else if (y > lastScrollY.current + 12) {
         setIsVisible(false);
-      } else if (y < lastScrollY.current - 6) {
+      } else if (y < lastScrollY.current - 8) {
         setIsVisible(true);
       }
       lastScrollY.current = y;
@@ -201,10 +204,11 @@ export function Navbar() {
               {isDark ? <FiSun size={18} /> : <FiMoon size={18} />}
             </button>
 
-            {/* CTA */}
+            {/* CTA with Direction-Aware Fill */}
             <a
+              ref={ctaRef}
               href="#contact"
-              className="inline-flex items-center rounded-full border px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.18em] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_16px_rgba(244,209,160,0.25)] sm:px-3.5 sm:py-2.5 sm:text-[9px] md:px-4 md:py-2 md:text-[10px] md:tracking-[0.2em]"
+              className="relative overflow-hidden group inline-flex items-center rounded-full border px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.18em] transition-all duration-300 sm:px-3.5 sm:py-2.5 sm:text-[9px] md:px-4 md:py-2 md:text-[10px] md:tracking-[0.2em]"
               style={{
                 backgroundColor: isDark ? "#ffffff" : "#171818",
                 color: isDark ? "#0a0a0a" : "#ffffff",
@@ -213,7 +217,13 @@ export function Navbar() {
                   : "rgba(23,24,24,0.15)",
               }}
             >
-              Let&apos;s talk
+              <span
+                className="direction-fill-layer pointer-events-none absolute inset-0 rounded-full bg-[#f4d1a0]"
+                aria-hidden="true"
+              />
+              <span className="relative z-10 transition-colors duration-200 group-hover:text-[#0a0a0a]">
+                Let&apos;s talk
+              </span>
             </a>
           </div>
         </nav>

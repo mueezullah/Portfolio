@@ -43,24 +43,14 @@ export function ScrollToTop() {
         <button
           onClick={scrollToTop}
           className={`fixed z-40 inline-flex items-center justify-center rounded-full border transition-all duration-300 hover:scale-110 active:scale-95 ${
-            isMobile ? "bottom-4 h-8 w-8 p-0" : "bottom-8 right-8 h-12 w-12 p-3"
+            isMobile ? "bottom-20 right-4 h-10 w-10 p-0 shadow-lg" : "bottom-8 right-8 h-12 w-12 p-3"
           }`}
-          style={
-            isMobile
-              ? {
-                  left: "calc(50% + 120px)",
-                  borderColor: "rgba(255, 255, 255, 0.2)",
-                  backgroundColor: "rgba(255, 255, 255, 0.05)",
-                  color: "#ffffff",
-                  backdropFilter: "blur(10px)",
-                }
-              : {
-                  borderColor: "rgba(255, 255, 255, 0.2)",
-                  backgroundColor: "rgba(255, 255, 255, 0.05)",
-                  color: "#ffffff",
-                  backdropFilter: "blur(10px)",
-                }
-          }
+          style={{
+            borderColor: "rgba(255, 255, 255, 0.2)",
+            backgroundColor: "rgba(255, 255, 255, 0.08)",
+            color: "#ffffff",
+            backdropFilter: "blur(12px)",
+          }}
           onMouseEnter={(e) => {
             e.currentTarget.style.backgroundColor = "rgba(244, 209, 160, 0.2)";
             e.currentTarget.style.borderColor = "#f4d1a0";
