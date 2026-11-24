@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { FiCalendar, FiAward, FiGithub } from "react-icons/fi";
+import { useRef } from "react";
+import { FiCalendar, FiAward } from "react-icons/fi";
 import { HiOutlineAcademicCap } from "react-icons/hi";
-import { SiLeetcode } from "react-icons/si";
+import { useScrollWords, RollingNumber } from "@/lib/animations";
 
 const educationItems = [
   {
@@ -49,106 +49,18 @@ const achievements = [
   },
 ];
 
-const githubContributionGrid = [
-  0, 1, 2, 1, 3, 0, 0, 2, 1, 4, 2, 3, 1, 0, 2, 3, 4, 2, 1, 0, 3, 2, 4, 1, 2, 3,
-  1, 0, 2, 4, 3, 1, 2, 0, 1, 3, 0, 1, 4, 2, 3, 1, 0, 2, 3, 1, 4, 2, 1, 3, 2, 0,
-  1, 2, 4, 3, 2, 1, 0, 2,
-];
-
-const leetcodeTrend = [18, 26, 29, 35, 42, 58, 74, 82, 93, 108];
-
-const fallbackLeetcodeStats = [
-  { label: "Easy", value: 130, max: 180, color: "bg-emerald-400" },
-  { label: "Medium", value: 88, max: 120, color: "bg-amber-400" },
-  { label: "Hard", value: 32, max: 60, color: "bg-rose-400" },
-];
-
-const githubProfile = "https://github.com/mueezullah";
-const leetcodeProfile = "https://leetcode.com/u/MueezX/";
-
-const getValueFromStats = (
-  stats: Array<{ difficulty: string; count: number }>,
-  difficulty: string,
-) => stats.find((item) => item.difficulty === difficulty)?.count ?? 0;
-
 export function EducationSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
-  const [githubActivity, setGithubActivity] = useState<number[]>(
-    githubContributionGrid,
-  );
-  const [leetcodeStats, setLeetcodeStats] = useState(fallbackLeetcodeStats);
+  const narrativeRef = useScrollWords<HTMLParagraphElement>();
 
-  useEffect(() => {
-    let mounted = true;
-
-    const loadGithubStats = async () => {
-      try {
-        const response = await fetch("/api/contributions/github");
-        if (!response.ok) throw new Error("GitHub request failed");
-
-        const data = await response.json();
-        if (!mounted) return;
-
-        if (
-          Array.isArray(data.contributions) &&
-          data.contributions.length > 0
-        ) {
-          const recentDays = data.contributions
-            .slice(-60)
-            .map((c: any) => c.level);
-          setGithubActivity(recentDays);
-        }
-      } catch {
-        if (mounted) setGithubActivity(githubContributionGrid);
-      }
-    };
-
-    const loadLeetcodeStats = async () => {
-      try {
-        const response = await fetch("/api/contributions/leetcode");
-        if (!response.ok) throw new Error("LeetCode request failed");
-
-        const data = await response.json();
-        if (!mounted) return;
-
-        setLeetcodeStats([
-          {
-            label: "Easy",
-            value: data.easy || 130,
-            max: 180,
-            color: "bg-emerald-400",
-          },
-          {
-            label: "Medium",
-            value: data.medium || 88,
-            max: 120,
-            color: "bg-amber-400",
-          },
-          {
-            label: "Hard",
-            value: data.hard || 32,
-            max: 60,
-            color: "bg-rose-400",
-          },
-        ]);
-      } catch {
-        if (mounted) setLeetcodeStats(fallbackLeetcodeStats);
-      }
-    };
-
-    loadGithubStats();
-    loadLeetcodeStats();
-
-    return () => {
-      mounted = false;
-    };
-  }, []);
+  const narrativeText =
+    "Strong foundations in computer science with consistent academic excellence and problem solving mastery.";
 
   return (
     <section
       ref={sectionRef}
       id="education"
-      className="relative bg-[#121315] px-6 py-24 md:px-10"
+      className="relative bg-[#121315] px-6 py-24 md:px-10 scroll-mt-24"
     >
       {/* Decorative blobs */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -165,9 +77,19 @@ export function EducationSection() {
           <h2 className="text-4xl font-semibold tracking-[-0.05em] text-white md:text-6xl">
             Academic journey.
           </h2>
-          <p className="mt-2 max-w-lg text-base leading-7 text-zinc-400">
-            Strong foundations in computer science with consistent academic
-            excellence.
+          {/* Scroll-Linked Word Highlight */}
+          <p
+            ref={narrativeRef}
+            className="mt-2 max-w-lg text-base leading-7 text-zinc-300 font-light"
+          >
+            {narrativeText.split(" ").map((word, wIdx) => (
+              <span
+                key={wIdx}
+                className="scroll-word inline-block mr-1.5 transition-opacity will-change-transform"
+              >
+                {word}
+              </span>
+            ))}
           </p>
         </div>
 
@@ -263,12 +185,14 @@ export function EducationSection() {
                     key={stat.label}
                     className="rounded-[20px] border border-white/10 bg-[#282828] p-5 text-center transition-all hover:border-[#f4d1a0]/20 hover:bg-[#303030]"
                   >
-                    <p className="text-3xl font-black tracking-[-0.04em] text-white">
-                      {stat.value}
-                      <span className="text-xl text-[#f4d1a0]">
-                        {stat.suffix}
-                      </span>
-                    </p>
+                    <div className="text-3xl font-black tracking-[-0.04em] text-white flex items-baseline justify-center">
+                      <RollingNumber value={stat.value} />
+                      {stat.suffix && (
+                        <span className="text-xl text-[#f4d1a0] ml-0.5">
+                          {stat.suffix}
+                        </span>
+                      )}
+                    </div>
                     <p className="mt-1 text-xs text-zinc-500">{stat.label}</p>
                   </div>
                 ))}

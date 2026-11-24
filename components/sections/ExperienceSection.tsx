@@ -1,45 +1,22 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import {
-  FiBriefcase,
   FiCalendar,
   FiMapPin,
   FiClock,
-  FiArrowUpRight,
 } from "react-icons/fi";
 import { HiSparkles } from "react-icons/hi2";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { experiences, Experience } from "@/lib/data/experience";
-
-gsap.registerPlugin(ScrollTrigger);
+import { useTimelineLaser, useSpotlight } from "@/lib/animations";
 
 /**
- * Individual Experience Card with mouse-following radial spotlight & 3D tilt
+ * Individual Experience Card with pure CSS-variable cursor spotlight (zero React re-renders)
  */
 function ExperienceCardItem({
   exp,
-  index,
 }: {
   exp: Experience;
-  index: number;
 }) {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const [mousePos, setMousePos] = useState({ x: 50, y: 50, isHovered: false });
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 100;
-    const y = ((e.clientY - rect.top) / rect.height) * 100;
-    setMousePos({ x, y, isHovered: true });
-  };
-
-  const handleMouseLeave = () => {
-    setMousePos((prev) => ({ ...prev, isHovered: false }));
-  };
-
   // Company avatar abbreviation
   const initials = exp.company
     .split(" ")
@@ -50,24 +27,8 @@ function ExperienceCardItem({
 
   return (
     <div
-      ref={cardRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className="exp-card group relative rounded-[28px] border border-white/10 bg-[#161719]/90 p-6 sm:p-8 backdrop-blur-xl shadow-2xl transition-all duration-300 hover:border-[#f4d1a0]/35 hover:-translate-y-1"
-      style={{
-        boxShadow: mousePos.isHovered
-          ? "0 20px 45px -12px rgba(244, 209, 160, 0.12), 0 0 1px 1px rgba(255,255,255,0.08)"
-          : "0 10px 30px -10px rgba(0,0,0,0.5)",
-      }}
+      className="exp-card spotlight-card group relative rounded-[28px] border border-white/10 bg-[#161719]/90 p-6 sm:p-8 backdrop-blur-xl shadow-2xl transition-all duration-300 hover:border-[#f4d1a0]/35 overflow-hidden"
     >
-      {/* Interactive Radial Spotlight */}
-      <div
-        className="pointer-events-none absolute -inset-px rounded-[28px] opacity-0 transition-opacity duration-300 group-hover:opacity-100 mix-blend-screen"
-        style={{
-          background: `radial-gradient(400px circle at ${mousePos.x}% ${mousePos.y}%, rgba(244, 209, 160, 0.14), transparent 70%)`,
-        }}
-      />
-
       {/* Top Header Row */}
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-5 border-b border-white/5 pb-5">
         <div className="flex items-start gap-4">
@@ -86,7 +47,7 @@ function ExperienceCardItem({
               </span>
               {exp.isCurrent && (
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-400">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                   Active
                 </span>
               )}
@@ -126,7 +87,7 @@ function ExperienceCardItem({
         {exp.description}
       </p>
 
-      {/* Highlights with elegant animated bullets */}
+      {/* Highlights with elegant bullets */}
       <div className="mb-6 space-y-2.5">
         <p className="text-xs font-mono uppercase tracking-wider text-zinc-500 mb-2">
           Key Impact & Engineering Contributions:
@@ -163,88 +124,14 @@ function ExperienceCardItem({
 }
 
 export function ExperienceSection() {
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const spineLineRef = useRef<HTMLDivElement | null>(null);
-  const itemsRef = useRef<(HTMLDivElement | null)[]>([]);
-
-  useEffect(() => {
-    itemsRef.current = itemsRef.current.slice(0, experiences.length);
-
-    const ctx = gsap.context(() => {
-      // 1. Draw timeline laser spine based on scroll position
-      if (spineLineRef.current) {
-        gsap.fromTo(
-          spineLineRef.current,
-          { scaleY: 0, transformOrigin: "top" },
-          {
-            scaleY: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: "top 65%",
-              end: "bottom 80%",
-              scrub: 0.5,
-            },
-          },
-        );
-      }
-
-      // 2. Animate each experience milestone independently
-      experiences.forEach((_, idx) => {
-        const itemEl = itemsRef.current[idx];
-        if (!itemEl) return;
-
-        const card = itemEl.querySelector(".exp-card");
-        const dateBlock = itemEl.querySelector(".timeline-date-block");
-
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: itemEl,
-            start: "top 78%",
-            toggleActions: "play none none reverse",
-          },
-        });
-
-        if (dateBlock) {
-          tl.fromTo(
-            dateBlock,
-            { opacity: 0, x: -25 },
-            { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" },
-            0,
-          );
-        }
-
-        if (card) {
-          tl.fromTo(
-            card,
-            {
-              opacity: 0,
-              y: 50,
-              scale: 0.95,
-              filter: "blur(6px)",
-            },
-            {
-              opacity: 1,
-              y: 0,
-              scale: 1,
-              filter: "blur(0px)",
-              duration: 0.7,
-              ease: "power3.out",
-            },
-            0.12,
-          );
-        }
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
+  const containerRef = useTimelineLaser<HTMLElement>();
+  const spotlightContainerRef = useSpotlight<HTMLDivElement>(".spotlight-card");
 
   return (
     <section
-      ref={sectionRef}
+      ref={containerRef}
       id="experience"
-      className="relative bg-[#09090b] px-6 py-24 md:px-10 overflow-hidden"
+      className="relative bg-[#09090b] px-6 py-24 md:px-10 overflow-hidden scroll-mt-24"
     >
       {/* Ambient background glows */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -260,12 +147,13 @@ export function ExperienceSection() {
             <span>CAREER TRAJECTORY & EXPERIENCE</span>
           </div>
 
-          <h2 className="text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl font-outfit">
-            Where I&apos;ve Worked.
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-white font-outfit uppercase bg-gradient-to-b from-white via-neutral-100 to-neutral-400 bg-clip-text text-transparent">
+            Work Experience.
           </h2>
-          <p className="mt-3 max-w-xl text-base text-zinc-400 leading-relaxed font-outfit">
-            Production engineering experience crafting high-throughput web
-            interfaces, full-stack systems, and robust client design systems.
+
+          <p className="mt-3 text-base text-zinc-400 max-w-lg leading-relaxed">
+            Proven track record designing production frontend architecture,
+            scalable APIs, and robust systems.
           </p>
 
           {/* Quick status pill */}
@@ -279,14 +167,36 @@ export function ExperienceSection() {
         </div>
 
         {/* Timeline Container */}
-        <div className="relative">
-          {/* Animated Laser Spine Track (Desktop) */}
-          <div className="absolute left-[188px] top-4 bottom-6 w-px bg-white/10 hidden md:block">
-            {/* The animated progressive beam */}
-            <div
-              ref={spineLineRef}
-              className="w-full h-full bg-gradient-to-b from-[#f4d1a0] via-amber-400 to-transparent origin-top shadow-[0_0_12px_rgba(244,209,160,0.6)]"
-            />
+        <div ref={spotlightContainerRef} className="relative">
+          {/* Scroll-Drawn SVG Timeline Spine (Desktop) */}
+          <div className="absolute left-[188px] top-6 bottom-8 w-4 -translate-x-1/2 hidden md:flex flex-col items-center pointer-events-none">
+            {/* Background guide rail */}
+            <div className="absolute inset-y-0 w-px bg-white/10" />
+
+            {/* Dynamic Drawn SVG Spine */}
+            <svg
+              className="absolute inset-0 w-4 h-full overflow-visible"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <line
+                x1="8"
+                y1="0"
+                x2="8"
+                y2="100%"
+                stroke="url(#timelineLaserGradient)"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                className="timeline-svg-path"
+              />
+              <defs>
+                <linearGradient id="timelineLaserGradient" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#f4d1a0" />
+                  <stop offset="70%" stopColor="#fbbf24" />
+                  <stop offset="100%" stopColor="#a855f7" />
+                </linearGradient>
+              </defs>
+            </svg>
           </div>
 
           {/* Experience Timeline Rows */}
@@ -294,9 +204,6 @@ export function ExperienceSection() {
             {experiences.map((exp, idx) => (
               <div
                 key={exp.company + idx}
-                ref={(el) => {
-                  itemsRef.current[idx] = el;
-                }}
                 className="relative flex flex-col md:flex-row gap-6 md:gap-14 items-start"
               >
                 {/* Desktop Date Column (left of spine) */}
@@ -314,9 +221,17 @@ export function ExperienceSection() {
                   )}
                 </div>
 
+                {/* Milestone Node on the Timeline Spine (Ignited when reached) */}
+                <div
+                  className="timeline-ignite-node absolute left-[188px] top-4 -translate-x-1/2 hidden md:flex items-center justify-center pointer-events-none z-20"
+                >
+                  <span className="node-glow absolute h-6 w-6 rounded-full bg-[#f4d1a0] blur-md opacity-0" />
+                  <span className="h-3.5 w-3.5 rounded-full border-2 border-[#f4d1a0] bg-[#09090b] shadow-[0_0_10px_rgba(244,209,160,0.8)]" />
+                </div>
+
                 {/* Right / Main Experience Card */}
                 <div className="w-full md:flex-1">
-                  <ExperienceCardItem exp={exp} index={idx} />
+                  <ExperienceCardItem exp={exp} />
                 </div>
               </div>
             ))}
