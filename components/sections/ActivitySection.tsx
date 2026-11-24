@@ -14,6 +14,7 @@ import {
   ContributionGraph,
   ContributionDay,
 } from "@/components/ContributionGraph";
+import { RollingNumber } from "@/lib/animations";
 
 interface GithubDataState {
   total: number;
@@ -191,13 +192,14 @@ export function ActivitySection() {
   };
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchData();
   }, []);
 
   return (
     <section
       id="activity"
-      className="relative bg-[#09090b] px-4 py-24 sm:px-6 md:px-10 lg:px-16 overflow-hidden"
+      className="relative bg-[#09090b] px-4 pt-16 pb-12 sm:px-6 sm:pt-20 sm:pb-14 md:px-10 lg:px-16 overflow-hidden scroll-mt-24"
     >
       {/* Background Glow Accents */}
       <div className="pointer-events-none absolute -left-40 top-1/4 h-96 w-96 rounded-full bg-emerald-500/5 blur-[120px]" />
@@ -238,9 +240,9 @@ export function ActivitySection() {
                 <FiGitCommit size={16} />
               </div>
             </div>
-            <p className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-              {githubState.total}+
-            </p>
+            <div className="text-2xl sm:text-3xl font-bold text-white tracking-tight flex items-baseline gap-0.5">
+              <RollingNumber value={`${githubState.total}+`} />
+            </div>
             <p className="mt-1 text-xs text-zinc-500">
               Contributions in past 12 mos
             </p>
@@ -255,9 +257,9 @@ export function ActivitySection() {
                 <SiLeetcode size={16} />
               </div>
             </div>
-            <p className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-              {leetcodeState.totalSolved}
-            </p>
+            <div className="text-2xl sm:text-3xl font-bold text-white tracking-tight flex items-baseline">
+              <RollingNumber value={leetcodeState.totalSolved} />
+            </div>
             <p className="mt-1 text-xs text-zinc-500">
               130 Easy • 88 Med • 32 Hard
             </p>
@@ -272,10 +274,10 @@ export function ActivitySection() {
                 <FaFire size={16} />
               </div>
             </div>
-            <p className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-              {Math.max(githubState.longestStreak, leetcodeState.longestStreak)}{" "}
-              Days
-            </p>
+            <div className="text-2xl sm:text-3xl font-bold text-white tracking-tight flex items-baseline gap-1.5">
+              <RollingNumber value={Math.max(githubState.longestStreak, leetcodeState.longestStreak)} />
+              <span className="text-lg text-zinc-400 font-normal">Days</span>
+            </div>
             <p className="mt-1 text-xs text-zinc-500">
               Unbroken daily coding streak
             </p>

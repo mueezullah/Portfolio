@@ -4,7 +4,6 @@ import { useState, useEffect, useRef } from "react";
 import {
   FiAward,
   FiExternalLink,
-  FiX,
   FiCalendar,
   FiCheckCircle,
   FiShield,
@@ -32,13 +31,6 @@ function HolographicBentoCard({
   onSelect: () => void;
 }) {
   const cardRef = useRef<HTMLButtonElement>(null);
-  const [tilt, setTilt] = useState({
-    rotX: 0,
-    rotY: 0,
-    glareX: 50,
-    glareY: 50,
-    isHovered: false,
-  });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {
     if (!cardRef.current) return;
@@ -47,18 +39,19 @@ function HolographicBentoCard({
     const y = e.clientY - rect.top;
     const cx = rect.width / 2;
     const cy = rect.height / 2;
+    const rotX = ((y - cy) / cy) * -6;
+    const rotY = ((x - cx) / cx) * 6;
+    const glareX = (x / rect.width) * 100;
+    const glareY = (y / rect.height) * 100;
 
-    setTilt({
-      rotX: ((y - cy) / cy) * -6,
-      rotY: ((x - cx) / cx) * 6,
-      glareX: (x / rect.width) * 100,
-      glareY: (y / rect.height) * 100,
-      isHovered: true,
-    });
+    cardRef.current.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale3d(1.02, 1.02, 1.02)`;
+    cardRef.current.style.setProperty("--gx", `${glareX.toFixed(2)}%`);
+    cardRef.current.style.setProperty("--gy", `${glareY.toFixed(2)}%`);
   };
 
   const handleMouseLeave = () => {
-    setTilt({ rotX: 0, rotY: 0, glareX: 50, glareY: 50, isHovered: false });
+    if (!cardRef.current) return;
+    cardRef.current.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)";
   };
 
   return (
@@ -67,22 +60,19 @@ function HolographicBentoCard({
       onClick={onSelect}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="holo-card group relative flex w-full flex-col rounded-[28px] border border-white/10 bg-[#161719]/90 p-6 sm:p-7 text-left backdrop-blur-xl shadow-2xl transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f4d1a0]"
+      className={`holo-card group relative flex w-full flex-col rounded-[28px] border border-white/10 bg-[#161719]/90 p-6 sm:p-7 text-left backdrop-blur-xl shadow-2xl transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f4d1a0] will-change-transform ${
+        cert.category === "web" ? "animated-gradient-border" : ""
+      }`}
       style={{
-        transform: tilt.isHovered
-          ? `perspective(1000px) rotateX(${tilt.rotX}deg) rotateY(${tilt.rotY}deg) scale3d(1.02, 1.02, 1.02)`
-          : "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)",
         transformStyle: "preserve-3d",
-        boxShadow: tilt.isHovered
-          ? `0 25px 45px -15px ${cert.badgeColor}35, 0 0 1px 1px rgba(255,255,255,0.12)`
-          : "0 10px 30px -10px rgba(0,0,0,0.5)",
+        boxShadow: "0 10px 30px -10px rgba(0,0,0,0.5)",
       }}
     >
       {/* Specular glare */}
       <div
         className="pointer-events-none absolute inset-0 rounded-[28px] opacity-0 transition-opacity duration-300 group-hover:opacity-100 mix-blend-screen"
         style={{
-          background: `radial-gradient(450px circle at ${tilt.glareX}% ${tilt.glareY}%, ${cert.badgeColor}25, transparent 65%)`,
+          background: `radial-gradient(450px circle at var(--gx, 50%) var(--gy, 50%), ${cert.badgeColor}25, transparent 65%)`,
         }}
       />
 
@@ -100,7 +90,6 @@ function HolographicBentoCard({
             background: `${cert.badgeColor}18`,
             border: `1px solid ${cert.badgeColor}40`,
             boxShadow: `0 0 16px ${cert.badgeColor}25`,
-            transform: tilt.isHovered ? "translateZ(20px)" : "translateZ(0)",
           }}
         >
           <FiAward size={22} style={{ color: cert.badgeColor }} />
@@ -113,19 +102,13 @@ function HolographicBentoCard({
       </div>
 
       <h3
-        className="relative z-10 mb-2 text-lg sm:text-xl font-bold leading-snug text-white font-outfit"
-        style={{
-          transform: tilt.isHovered ? "translateZ(14px)" : "translateZ(0)",
-        }}
+        className="relative z-10 mb-2 text-lg sm:text-xl font-bold leading-snug text-white font-outfit transition-transform duration-300 group-hover:translate-x-0.5"
       >
         {cert.title}
       </h3>
 
       <div
         className="relative z-10 mb-4 flex items-center gap-2 text-xs text-zinc-400 font-mono"
-        style={{
-          transform: tilt.isHovered ? "translateZ(10px)" : "translateZ(0)",
-        }}
       >
         <span className="font-semibold text-zinc-300">{cert.issuer}</span>
         <span className="text-zinc-600">•</span>
@@ -135,9 +118,6 @@ function HolographicBentoCard({
       {cert.description && (
         <p
           className="relative z-10 mb-5 text-xs sm:text-sm font-light text-zinc-400 leading-relaxed font-outfit line-clamp-2"
-          style={{
-            transform: tilt.isHovered ? "translateZ(10px)" : "translateZ(0)",
-          }}
         >
           {cert.description}
         </p>
@@ -417,7 +397,7 @@ export function CertificatesSection() {
     <section
       ref={sectionRef}
       id="certificates"
-      className="relative bg-[#09090b] px-6 py-24 md:px-10 overflow-hidden"
+      className="relative bg-[#09090b] px-6 py-24 md:px-10 overflow-hidden scroll-mt-24"
     >
       {/* Background ambient lighting */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
