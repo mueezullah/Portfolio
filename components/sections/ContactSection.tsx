@@ -10,6 +10,7 @@ import {
   FiCheck,
 } from "react-icons/fi";
 import { HiSparkles } from "react-icons/hi2";
+import { useDirectionFill, useScramble } from "@/lib/animations";
 
 /* ─── UPDATE THESE ──────────────────────────────────────────────────────── */
 const CONTACT_EMAIL = "mueezullahip8@gmail.com";
@@ -42,6 +43,9 @@ export function ContactSection() {
   const [status, setStatus] = useState<SubmitStatus>("idle");
   const [copied, setCopied] = useState(false);
   const formRef = useRef<HTMLFormElement | null>(null);
+  const submitBtnRef = useDirectionFill<HTMLButtonElement>();
+  const emailBtnRef = useDirectionFill<HTMLAnchorElement>();
+  const labelRef = useScramble<HTMLSpanElement>("Get in Touch");
 
   /* ── validation ── */
   function validate(): boolean {
@@ -122,22 +126,24 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative min-h-screen bg-[#0a0a0a] px-6 py-24 md:px-10"
+      className="relative w-full bg-[#0a0a0a] px-4 py-8 sm:px-6 sm:py-10 md:px-10 md:py-12 scroll-mt-20"
     >
       {/* Decorative glows */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute left-1/2 top-0 h-[500px] w-[600px] -translate-x-1/2 rounded-full bg-[#f4d1a0]/4 blur-[140px]" />
-        <div className="absolute bottom-0 right-0 h-[350px] w-[400px] rounded-full bg-violet-600/5 blur-[100px]" />
+        <div className="absolute left-1/2 top-0 h-[400px] w-[500px] -translate-x-1/2 rounded-full bg-[#f4d1a0]/4 blur-[120px]" />
+        <div className="absolute bottom-0 right-0 h-[300px] w-[350px] rounded-full bg-violet-600/5 blur-[90px]" />
       </div>
 
-      <div className="relative mx-auto max-w-6xl">
+      <div className="relative mx-auto max-w-5xl">
         {/* ── Header ── */}
-        <div className="mb-16 text-center">
-          <div className="mb-4 flex items-center justify-center gap-2">
-            <HiSparkles className="text-[#f4d1a0]" size={16} />
-            <span className="section-label">Get in Touch</span>
+        <div className="mb-6 sm:mb-8 text-center">
+          <div className="mb-2.5 flex items-center justify-center gap-2">
+            <HiSparkles className="text-[#f4d1a0]" size={15} />
+            <span ref={labelRef} className="section-label">
+              Get in Touch
+            </span>
           </div>
-          <h2 className="text-5xl font-bold tracking-[-0.05em] text-white md:text-7xl">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-[-0.05em] text-white">
             Let&apos;s build something{" "}
             <span
               className="font-serif-italic font-normal"
@@ -147,31 +153,38 @@ export function ContactSection() {
             </span>
             .
           </h2>
-          <p className="mx-auto mt-5 max-w-xl text-base leading-7 text-zinc-400">
+          <p className="mx-auto mt-2.5 max-w-lg text-sm sm:text-base leading-relaxed text-zinc-400">
             Whether you have a project in mind, want to collaborate, or just
             want to say hi — my inbox is always open.
           </p>
         </div>
 
         {/* ── Content Grid ── */}
-        <div className="grid gap-12 md:grid-cols-2 lg:gap-20">
+        <div className="grid gap-6 md:grid-cols-2 lg:gap-10 items-start">
           {/* LEFT: contact info */}
-          <div className="flex flex-col gap-8">
+          <div className="flex flex-col gap-4 sm:gap-5">
             {/* Email block */}
-            <div className="rounded-[24px] border border-white/10 bg-[#1e1e20] p-7 transition-all duration-300 hover:border-white/20">
-              <p className="mb-2 text-xs font-medium uppercase tracking-[0.28em] text-zinc-500">
+            <div className="rounded-[20px] border border-white/10 bg-[#1e1e20] p-5 sm:p-6 transition-all duration-300 hover:border-white/20">
+              <p className="mb-1 text-xs font-medium uppercase tracking-[0.25em] text-zinc-500">
                 Email
               </p>
-              <p className="mb-4 text-lg font-semibold text-white">
+              <p className="mb-3 text-base sm:text-lg font-semibold text-white">
                 {CONTACT_EMAIL}
               </p>
               <div className="flex items-center gap-3">
                 <a
+                  ref={emailBtnRef}
                   href={`mailto:${CONTACT_EMAIL}`}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white transition-all hover:border-[#f4d1a0]/40 hover:bg-[#f4d1a0]/5 hover:text-[#f4d1a0]"
+                  className="relative overflow-hidden group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white transition-all hover:border-[#f4d1a0]/40"
                 >
-                  <FiMail size={13} />
-                  Send email
+                  <span
+                    className="direction-fill-layer pointer-events-none absolute inset-0 rounded-full bg-[#f4d1a0]/20"
+                    aria-hidden="true"
+                  />
+                  <FiMail size={13} className="relative z-10 transition-colors group-hover:text-[#f4d1a0]" />
+                  <span className="relative z-10 transition-colors group-hover:text-[#f4d1a0]">
+                    Send email
+                  </span>
                 </a>
                 <button
                   onClick={copyEmail}
@@ -194,11 +207,11 @@ export function ContactSection() {
             </div>
 
             {/* Social links */}
-            <div className="rounded-[24px] border border-white/10 bg-[#1e1e20] p-7 transition-all duration-300 hover:border-white/20">
-              <p className="mb-5 text-xs font-medium uppercase tracking-[0.28em] text-zinc-500">
+            <div className="rounded-[20px] border border-white/10 bg-[#1e1e20] p-5 sm:p-6 transition-all duration-300 hover:border-white/20">
+              <p className="mb-3 text-xs font-medium uppercase tracking-[0.25em] text-zinc-500">
                 Find me on
               </p>
-              <div className="flex flex-col gap-4">
+              <div className="flex flex-col gap-2.5">
                 {[
                   {
                     Icon: FiGithub,
@@ -224,16 +237,16 @@ export function ContactSection() {
                     href={href}
                     target={href.startsWith("mailto") ? "_self" : "_blank"}
                     rel="noopener noreferrer"
-                    className="group flex items-center gap-4 rounded-xl border border-white/8 bg-white/[0.02] px-4 py-3 transition-all duration-300 hover:border-[#f4d1a0]/30 hover:bg-[#f4d1a0]/5"
+                    className="group flex items-center gap-3 rounded-xl border border-white/8 bg-white/[0.02] px-3.5 py-2.5 transition-all duration-300 hover:border-[#f4d1a0]/30 hover:bg-[#f4d1a0]/5"
                   >
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5 transition-all duration-300 group-hover:border-[#f4d1a0]/30 group-hover:bg-[#f4d1a0]/10">
-                      <Icon size={16} className="text-zinc-400 group-hover:text-[#f4d1a0] transition-colors" />
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5 transition-all duration-300 group-hover:border-[#f4d1a0]/30 group-hover:bg-[#f4d1a0]/10">
+                      <Icon size={14} className="text-zinc-400 group-hover:text-[#f4d1a0] transition-colors" />
                     </div>
                     <div>
-                      <p className="text-sm font-medium text-white">{label}</p>
-                      <p className="text-xs text-zinc-500">{sub}</p>
+                      <p className="text-xs sm:text-sm font-medium text-white">{label}</p>
+                      <p className="text-[11px] text-zinc-500">{sub}</p>
                     </div>
-                    <span className="ml-auto text-zinc-600 transition-transform group-hover:translate-x-0.5 group-hover:text-[#f4d1a0]">
+                    <span className="ml-auto text-xs text-zinc-600 transition-transform group-hover:translate-x-0.5 group-hover:text-[#f4d1a0]">
                       →
                     </span>
                   </a>
@@ -248,13 +261,13 @@ export function ContactSection() {
               ref={formRef}
               onSubmit={handleSubmit}
               noValidate
-              className="flex flex-col gap-5"
+              className="flex flex-col gap-3.5"
             >
               {/* Name */}
               <div>
                 <label
                   htmlFor="name"
-                  className="mb-2 block text-xs font-medium uppercase tracking-[0.2em] text-zinc-400"
+                  className="mb-1 block text-xs font-medium uppercase tracking-[0.2em] text-zinc-400"
                 >
                   Name
                 </label>
@@ -268,14 +281,14 @@ export function ContactSection() {
                   autoComplete="name"
                   aria-invalid={!!errors.name}
                   aria-describedby={errors.name ? "name-error" : undefined}
-                  className={`w-full rounded-2xl border bg-white/[0.03] px-5 py-3.5 text-sm text-white placeholder-zinc-600 outline-none transition-all duration-300 focus:bg-white/[0.05] ${
+                  className={`w-full rounded-xl border bg-white/[0.03] px-4 py-2.5 sm:py-3 text-sm text-white placeholder-zinc-600 outline-none transition-all duration-300 focus:bg-white/[0.05] ${
                     errors.name
                       ? "border-red-500/50 focus:border-red-500"
                       : "border-white/10 focus:border-[#f4d1a0]/50"
                   }`}
                 />
                 {errors.name && (
-                  <p id="name-error" className="mt-1.5 text-xs text-red-400">
+                  <p id="name-error" className="mt-1 text-xs text-red-400">
                     {errors.name}
                   </p>
                 )}
@@ -285,7 +298,7 @@ export function ContactSection() {
               <div>
                 <label
                   htmlFor="email"
-                  className="mb-2 block text-xs font-medium uppercase tracking-[0.2em] text-zinc-400"
+                  className="mb-1 block text-xs font-medium uppercase tracking-[0.2em] text-zinc-400"
                 >
                   Email
                 </label>
@@ -299,14 +312,14 @@ export function ContactSection() {
                   autoComplete="email"
                   aria-invalid={!!errors.email}
                   aria-describedby={errors.email ? "email-error" : undefined}
-                  className={`w-full rounded-2xl border bg-white/[0.03] px-5 py-3.5 text-sm text-white placeholder-zinc-600 outline-none transition-all duration-300 focus:bg-white/[0.05] ${
+                  className={`w-full rounded-xl border bg-white/[0.03] px-4 py-2.5 sm:py-3 text-sm text-white placeholder-zinc-600 outline-none transition-all duration-300 focus:bg-white/[0.05] ${
                     errors.email
                       ? "border-red-500/50 focus:border-red-500"
                       : "border-white/10 focus:border-[#f4d1a0]/50"
                   }`}
                 />
                 {errors.email && (
-                  <p id="email-error" className="mt-1.5 text-xs text-red-400">
+                  <p id="email-error" className="mt-1 text-xs text-red-400">
                     {errors.email}
                   </p>
                 )}
@@ -316,7 +329,7 @@ export function ContactSection() {
               <div>
                 <label
                   htmlFor="message"
-                  className="mb-2 block text-xs font-medium uppercase tracking-[0.2em] text-zinc-400"
+                  className="mb-1 block text-xs font-medium uppercase tracking-[0.2em] text-zinc-400"
                 >
                   Message
                 </label>
@@ -326,10 +339,10 @@ export function ContactSection() {
                   value={formData.message}
                   onChange={handleChange}
                   placeholder="Tell me about your project or just say hi…"
-                  rows={6}
+                  rows={4}
                   aria-invalid={!!errors.message}
                   aria-describedby={errors.message ? "message-error" : undefined}
-                  className={`w-full resize-none rounded-2xl border bg-white/[0.03] px-5 py-3.5 text-sm text-white placeholder-zinc-600 outline-none transition-all duration-300 focus:bg-white/[0.05] ${
+                  className={`w-full resize-none rounded-xl border bg-white/[0.03] px-4 py-2.5 sm:py-3 text-sm text-white placeholder-zinc-600 outline-none transition-all duration-300 focus:bg-white/[0.05] ${
                     errors.message
                       ? "border-red-500/50 focus:border-red-500"
                       : "border-white/10 focus:border-[#f4d1a0]/50"
@@ -338,7 +351,7 @@ export function ContactSection() {
                 {errors.message && (
                   <p
                     id="message-error"
-                    className="mt-1.5 text-xs text-red-400"
+                    className="mt-1 text-xs text-red-400"
                   >
                     {errors.message}
                   </p>
@@ -357,26 +370,33 @@ export function ContactSection() {
                 </div>
               )}
 
-              {/* Submit */}
+              {/* Submit with Direction-Aware Fill */}
               <button
+                ref={submitBtnRef}
                 type="submit"
                 disabled={status === "loading"}
-                className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-sm font-bold uppercase tracking-wider text-black transition-all duration-300 hover:bg-[#f4d1a0] hover:shadow-[0_0_24px_rgba(244,209,160,0.35)] disabled:cursor-not-allowed disabled:opacity-60"
+                className="relative overflow-hidden group inline-flex items-center justify-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-sm font-bold uppercase tracking-wider text-black transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-60 shadow-[0_0_20px_rgba(255,255,255,0.1)]"
               >
-                {status === "loading" ? (
-                  <>
-                    <span className="h-4 w-4 animate-spin rounded-full border-2 border-black/30 border-t-black" />
-                    Sending…
-                  </>
-                ) : (
-                  <>
-                    Send Message
-                    <FiSend
-                      size={14}
-                      className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    />
-                  </>
-                )}
+                <span
+                  className="direction-fill-layer pointer-events-none absolute inset-0 rounded-full bg-[#f4d1a0]"
+                  aria-hidden="true"
+                />
+                <span className="relative z-10 flex items-center gap-2.5 transition-colors duration-200">
+                  {status === "loading" ? (
+                    <>
+                      <span className="h-4 w-4 animate-spin rounded-full border-2 border-black/30 border-t-black" />
+                      Sending…
+                    </>
+                  ) : (
+                    <>
+                      Send Message
+                      <FiSend
+                        size={14}
+                        className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      />
+                    </>
+                  )}
+                </span>
               </button>
             </form>
           </div>
