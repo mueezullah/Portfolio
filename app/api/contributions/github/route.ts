@@ -111,16 +111,18 @@ export async function GET() {
     if (res.ok) {
       const data = await res.json();
       if (Array.isArray(data.contributions) && data.contributions.length > 0) {
-        const days: ContributionDay[] = data.contributions.map((c: any) => ({
-          date: c.date,
-          count: Number(c.count || 0),
-          level: Math.min(4, Math.max(0, Number(c.level || 0))) as
-            | 0
-            | 1
-            | 2
-            | 3
-            | 4,
-        }));
+        const days: ContributionDay[] = data.contributions.map(
+          (c: { date: string; count?: number; level?: number }) => ({
+            date: c.date,
+            count: Number(c.count || 0),
+            level: Math.min(4, Math.max(0, Number(c.level || 0))) as
+              | 0
+              | 1
+              | 2
+              | 3
+              | 4,
+          }),
+        );
 
         let currentStreak = 0;
         let longestStreak = 0;

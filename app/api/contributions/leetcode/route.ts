@@ -135,15 +135,16 @@ export async function GET() {
       const user = data?.data?.matchedUser;
 
       if (user) {
-        const stats = user.submitStatsGlobal?.acSubmissionNum || [];
+        const stats: Array<{ difficulty: string; count: number }> =
+          user.submitStatsGlobal?.acSubmissionNum || [];
         const easy =
-          stats.find((s: any) => s.difficulty === "Easy")?.count ?? 130;
+          stats.find((s) => s.difficulty === "Easy")?.count ?? 130;
         const medium =
-          stats.find((s: any) => s.difficulty === "Medium")?.count ?? 88;
+          stats.find((s) => s.difficulty === "Medium")?.count ?? 88;
         const hard =
-          stats.find((s: any) => s.difficulty === "Hard")?.count ?? 32;
+          stats.find((s) => s.difficulty === "Hard")?.count ?? 32;
         const total =
-          stats.find((s: any) => s.difficulty === "All")?.count ??
+          stats.find((s) => s.difficulty === "All")?.count ??
           easy + medium + hard;
 
         const subCalendarRaw = user.userCalendar?.submissionCalendar;
