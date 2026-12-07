@@ -25,6 +25,7 @@
 
   /* Aliases kept for backwards-compat */
   --background: var(--bg);
+  --dot-color: rgba(255, 255, 255, 0.16);
 }
 
 /* ── Tailwind theme tokens ── */
@@ -53,7 +54,7 @@
    GLOBAL RESETS & BASE STYLES
 ═══════════════════════════════════════════════ */
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 body {
@@ -96,6 +97,15 @@ a {
 }
 
 /* ═══════════════════════════════════════════════
+   DOT-GRID TEXTURE
+═══════════════════════════════════════════════ */
+.dot-grid-bg {
+  background-image: radial-gradient(circle, var(--dot-color) 1px, transparent 1px);
+  background-size: 38px 38px;
+  background-position: 0 0;
+}
+
+/* ═══════════════════════════════════════════════
    GRAIN / NOISE TEXTURE  (subtle overlay)
 ═══════════════════════════════════════════════ */
 body::after {
@@ -113,18 +123,19 @@ body::after {
    LIGHT THEME OVERRIDES
 ═══════════════════════════════════════════════ */
 [data-theme="light"] {
-  --bg: #f8f7f3;
-  --bg-alt: #f3f1eb;
+  --bg: #F4F4F4;
+  --bg-alt: #ececec;
   --bg-card: #ffffff;
-  --bg-card-hover: #f5f5f0;
+  --bg-card-hover: #f0f0f0;
   --foreground: #171818;
   --muted: #6b7280;
   --border: rgba(0, 0, 0, 0.08);
   --border-hover: rgba(0, 0, 0, 0.16);
+  --dot-color: rgba(23, 24, 24, 0.14);
 }
 
 [data-theme="light"] body {
-  background-color: #f8f7f3;
+  background-color: #F4F4F4;
   color: #171818;
 }
 
@@ -165,13 +176,10 @@ body::after {
   color: #171818 !important;
 }
 
-[data-theme="light"] #activity {
-  background-color: #f4f3ed !important;
-}
-
 [data-theme="light"] #activity .rounded-\[28px\],
 [data-theme="light"] #activity .rounded-\[22px\],
-[data-theme="light"] #activity .rounded-2xl {
+[data-theme="light"] #activity .rounded-2xl,
+[data-theme="light"] #activity .developer-console-card {
   background-color: #ffffff !important;
   border-color: rgba(0, 0, 0, 0.08) !important;
   box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.05);
@@ -456,4 +464,42 @@ body::after {
   .skill-marquee-right {
     animation: none !important;
   }
+}
+
+/* ═══════════════════════════════════════════════
+   PRINT STYLES (for ResumeModal Save / Print PDF)
+═══════════════════════════════════════════════ */
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #111214 !important;
+  }
+
+  body::before,
+  body::after {
+    display: none !important;
+  }
+
+  body > *:not([data-resume-modal]) {
+    display: none !important;
+  }
+
+  [data-resume-modal] {
+    position: static !important;
+    display: block !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+}
+
+html[data-project-open="true"] [data-site-navbar] {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }

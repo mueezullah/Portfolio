@@ -44,7 +44,7 @@ export const GlowBox = ({ color, icon, title }: TGlowBox) => {
         />
 
         {/* Icon */}
-        <div className="relative z-10 flex items-center justify-center text-white transition-transform duration-300 group-hover:scale-110 [&>svg]:w-7 [&>svg]:h-7 group-hover:drop-shadow-[0_0_6px_var(--clr)]">
+        <div className="relative z-10 flex items-center justify-center text-white transition-transform duration-300 group-hover:scale-110 [&>svg]:w-8 [&>svg]:h-8 group-hover:drop-shadow-[0_0_6px_var(--clr)]">
           {icon}
         </div>
       </div>
