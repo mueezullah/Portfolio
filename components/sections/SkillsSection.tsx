@@ -33,23 +33,22 @@ import {
 } from "react-icons/si";
 import { TbBrandNextjs, TbBrandCpp } from "react-icons/tb";
 import { GlowBox } from "@/components/GlowBox";
-import { useSpotlight, useScramble } from "@/lib/animations";
 
 const techs = [
   {
     heading: "Languages",
     items: [
-      { icon: <FaHtml5 size={24} />, color: "#E44D26", title: "HTML5" },
-      { icon: <FaCss3Alt size={24} />, color: "#264DE4", title: "CSS3" },
-      { icon: <FaJs size={24} />, color: "#F7DF1E", title: "JavaScript" },
+      { icon: <FaHtml5 size={24} />, color: "#ff0000", title: "HTML5333" },
+      { icon: <FaCss3Alt size={24} />, color: "#004AE1", title: "CSS3" },
+      { icon: <FaJs size={24} />, color: "#E8D44D", title: "JavaScript" },
       {
         icon: <BiLogoTypescript size={24} />,
-        color: "#3178C6",
+        color: "#0076C6",
         title: "TypeScript",
       },
-      { icon: <TbBrandCpp size={24} />, color: "#00599C", title: "C++" },
-      { icon: <FaPython size={24} />, color: "#FFD43B", title: "Python" },
-      { icon: <FaJava size={24} />, color: "#007396", title: "Java" },
+      { icon: <TbBrandCpp size={24} />, color: "#017CC7", title: "C++" },
+      { icon: <FaPython size={24} />, color: "#F7CA3F", title: "Python" },
+      { icon: <FaJava size={24} />, color: "#DF6B00", title: "Java" },
     ],
   },
   {
@@ -62,7 +61,7 @@ const techs = [
         color: "#06B6D4",
         title: "Tailwind CSS",
       },
-      { icon: <SiMui size={24} />, color: "#007BFF", title: "Material UI" },
+      { icon: <SiMui size={24} />, color: "#007FFF", title: "Material UI" },
       { icon: <SiShadcnui size={24} />, color: "#FFFFFF", title: "Shadcn UI" },
       { icon: <FaBootstrap size={24} />, color: "#7952B3", title: "Bootstrap" },
     ],
@@ -72,7 +71,7 @@ const techs = [
     items: [
       { icon: <FaNodeJs size={24} />, color: "#339933", title: "Node.js" },
       { icon: <SiExpress size={24} />, color: "#FFFFFF", title: "Express" },
-      { icon: <SiFastify size={24} />, color: "#009688", title: "Fastify" },
+      { icon: <SiFastify size={24} />, color: "#FFFFFF", title: "Fastify" },
       {
         icon: <BiLogoPostgresql size={24} />,
         color: "#336791",
@@ -108,7 +107,7 @@ const techs = [
       },
       {
         icon: <SiNginx size={24} />,
-        color: "#009900",
+        color: "#009639",
         title: "Nginx",
       },
     ],
@@ -118,7 +117,7 @@ const techs = [
     items: [
       { icon: <FaGitAlt size={24} />, color: "#F05032", title: "Git" },
       { icon: <SiPostman size={24} />, color: "#FF6C37", title: "Postman" },
-      { icon: <FaFigma size={24} />, color: "#FF4D4D", title: "Figma" },
+      { icon: <FaFigma size={24} />, color: "#F24E1E", title: "Figma" },
     ],
   },
   {
@@ -144,28 +143,24 @@ const techs = [
 ];
 
 export function SkillsSection() {
-  const containerRef = useSpotlight<HTMLDivElement>(".spotlight-card");
-  const headingRef = useScramble<HTMLHeadingElement>("MY SKILLS");
-
   return (
-    <section id="skills" className="relative min-h-screen bg-[#121315] px-6 py-24 md:px-10 scroll-mt-24">
+    <section id="skills" className="relative min-h-screen px-6 pt-12 pb-24 sm:pb-32 md:px-10 scroll-mt-24">
       <div className="mx-auto max-w-7xl">
         <div className="mb-16 flex w-full select-none flex-col items-center justify-center">
           <div className="projects-name-container">
             <h1
-              ref={headingRef}
               className="text-center font-outfit text-[12vw] font-black uppercase leading-none tracking-[-0.05em] text-white sm:text-[13vw] md:text-[14vw]"
             >
-              MY SKILLS
+              SKILLS
             </h1>
           </div>
         </div>
 
-        <div ref={containerRef} className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {techs.map((category, idx) => (
             <div
               key={idx}
-              className="spotlight-card flex flex-col justify-between rounded-[24px] border border-white/10 bg-white/[0.02] p-6 backdrop-blur-sm hover:border-white/20 transition-all duration-300 shadow-xl overflow-hidden"
+              className="flex flex-col justify-between rounded-[24px] border border-white/10 bg-white/[0.02] p-6 backdrop-blur-sm hover:border-white/20 transition-all duration-300 shadow-xl overflow-hidden"
             >
               <div>
                 <div className="mb-6 flex items-center justify-between border-b border-white/10 pb-4">
