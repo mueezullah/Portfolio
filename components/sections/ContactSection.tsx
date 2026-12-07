@@ -126,14 +126,8 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative w-full bg-[#0a0a0a] px-4 py-8 sm:px-6 sm:py-10 md:px-10 md:py-12 scroll-mt-20"
+      className="relative w-full px-4 py-8 sm:px-6 sm:py-10 md:px-10 md:py-12 scroll-mt-20"
     >
-      {/* Decorative glows */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute left-1/2 top-0 h-[400px] w-[500px] -translate-x-1/2 rounded-full bg-[#f4d1a0]/4 blur-[120px]" />
-        <div className="absolute bottom-0 right-0 h-[300px] w-[350px] rounded-full bg-violet-600/5 blur-[90px]" />
-      </div>
-
       <div className="relative mx-auto max-w-5xl">
         {/* ── Header ── */}
         <div className="mb-6 sm:mb-8 text-center">
@@ -160,9 +154,9 @@ export function ContactSection() {
         </div>
 
         {/* ── Content Grid ── */}
-        <div className="grid gap-6 md:grid-cols-2 lg:gap-10 items-start">
+        <div className="grid gap-6 md:grid-cols-2 lg:gap-10 items-stretch">
           {/* LEFT: contact info */}
-          <div className="flex flex-col gap-4 sm:gap-5">
+          <div className="flex h-full flex-col gap-4 sm:gap-5">
             {/* Email block */}
             <div className="rounded-[20px] border border-white/10 bg-[#1e1e20] p-5 sm:p-6 transition-all duration-300 hover:border-white/20">
               <p className="mb-1 text-xs font-medium uppercase tracking-[0.25em] text-zinc-500">
@@ -207,7 +201,7 @@ export function ContactSection() {
             </div>
 
             {/* Social links */}
-            <div className="rounded-[20px] border border-white/10 bg-[#1e1e20] p-5 sm:p-6 transition-all duration-300 hover:border-white/20">
+            <div className="flex-1 rounded-[20px] border border-white/10 bg-[#1e1e20] p-5 sm:p-6 transition-all duration-300 hover:border-white/20 flex flex-col justify-between">
               <p className="mb-3 text-xs font-medium uppercase tracking-[0.25em] text-zinc-500">
                 Find me on
               </p>
@@ -256,12 +250,15 @@ export function ContactSection() {
           </div>
 
           {/* RIGHT: form */}
-          <div>
+          <div className="flex h-full flex-col rounded-[20px] border border-white/10 bg-[#1e1e20] p-5 sm:p-6 transition-all duration-300 hover:border-white/20">
+            <p className="mb-3 text-xs font-medium uppercase tracking-[0.25em] text-zinc-500">
+              Send a message
+            </p>
             <form
               ref={formRef}
               onSubmit={handleSubmit}
               noValidate
-              className="flex flex-col gap-3.5"
+              className="flex flex-1 flex-col gap-3.5"
             >
               {/* Name */}
               <div>
@@ -326,7 +323,7 @@ export function ContactSection() {
               </div>
 
               {/* Message */}
-              <div>
+              <div className="flex flex-1 flex-col">
                 <label
                   htmlFor="message"
                   className="mb-1 block text-xs font-medium uppercase tracking-[0.2em] text-zinc-400"
@@ -342,7 +339,7 @@ export function ContactSection() {
                   rows={4}
                   aria-invalid={!!errors.message}
                   aria-describedby={errors.message ? "message-error" : undefined}
-                  className={`w-full resize-none rounded-xl border bg-white/[0.03] px-4 py-2.5 sm:py-3 text-sm text-white placeholder-zinc-600 outline-none transition-all duration-300 focus:bg-white/[0.05] ${
+                  className={`min-h-[112px] w-full flex-1 resize-none rounded-xl border bg-white/[0.03] px-4 py-2.5 sm:py-3 text-sm text-white placeholder-zinc-600 outline-none transition-all duration-300 focus:bg-white/[0.05] ${
                     errors.message
                       ? "border-red-500/50 focus:border-red-500"
                       : "border-white/10 focus:border-[#f4d1a0]/50"
@@ -375,7 +372,7 @@ export function ContactSection() {
                 ref={submitBtnRef}
                 type="submit"
                 disabled={status === "loading"}
-                className="relative overflow-hidden group inline-flex items-center justify-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-sm font-bold uppercase tracking-wider text-black transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-60 shadow-[0_0_20px_rgba(255,255,255,0.1)]"
+                className="relative overflow-hidden group inline-flex items-center justify-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-sm font-bold uppercase tracking-wider text-[#1D1D1D] transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-60 shadow-[0_0_20px_rgba(255,255,255,0.1)]"
               >
                 <span
                   className="direction-fill-layer pointer-events-none absolute inset-0 rounded-full bg-[#f4d1a0]"
