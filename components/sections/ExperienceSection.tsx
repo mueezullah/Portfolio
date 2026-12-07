@@ -7,10 +7,10 @@ import {
 } from "react-icons/fi";
 import { HiSparkles } from "react-icons/hi2";
 import { experiences, Experience } from "@/lib/data/experience";
-import { useTimelineLaser, useSpotlight } from "@/lib/animations";
+import { useTimelineLaser } from "@/lib/animations";
 
 /**
- * Individual Experience Card with pure CSS-variable cursor spotlight (zero React re-renders)
+ * Individual Experience Card
  */
 function ExperienceCardItem({
   exp,
@@ -27,13 +27,13 @@ function ExperienceCardItem({
 
   return (
     <div
-      className="exp-card spotlight-card group relative rounded-[28px] border border-white/10 bg-[#161719]/90 p-6 sm:p-8 backdrop-blur-xl shadow-2xl transition-all duration-300 hover:border-[#f4d1a0]/35 overflow-hidden"
+      className="exp-card group relative rounded-[28px] border border-white/10 bg-[#161719]/90 p-6 sm:p-8 backdrop-blur-xl shadow-2xl transition-all duration-300 hover:border-[#f4d1a0]/35 overflow-hidden"
     >
       {/* Top Header Row */}
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-5 border-b border-white/5 pb-5">
         <div className="flex items-start gap-4">
           {/* Company Monogram Badge */}
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-gradient-to-br from-white/10 via-white/5 to-transparent text-sm font-mono font-bold text-[#f4d1a0] shadow-inner ring-1 ring-white/5 transition-transform duration-300 group-hover:scale-105 group-hover:border-[#f4d1a0]/40">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.06] text-sm font-mono font-bold text-[#f4d1a0] shadow-inner ring-1 ring-white/5 transition-transform duration-300 group-hover:scale-105 group-hover:border-[#f4d1a0]/40">
             {initials}
           </div>
 
@@ -125,49 +125,25 @@ function ExperienceCardItem({
 
 export function ExperienceSection() {
   const containerRef = useTimelineLaser<HTMLElement>();
-  const spotlightContainerRef = useSpotlight<HTMLDivElement>(".spotlight-card");
 
   return (
     <section
       ref={containerRef}
       id="experience"
-      className="relative bg-[#09090b] px-6 py-24 md:px-10 overflow-hidden scroll-mt-24"
+      className="relative px-6 py-24 md:px-10 overflow-hidden scroll-mt-24"
     >
-      {/* Ambient background glows */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -left-40 top-1/3 h-[500px] w-[500px] rounded-full bg-amber-500/5 blur-[140px]" />
-        <div className="absolute -right-40 bottom-1/4 h-[500px] w-[500px] rounded-full bg-violet-600/5 blur-[140px]" />
-      </div>
-
       <div className="relative mx-auto max-w-6xl">
         {/* Section Header */}
-        <div className="mb-20 flex flex-col items-center text-center">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1 text-xs font-mono tracking-widest text-[#f4d1a0] backdrop-blur-md">
-            <HiSparkles className="text-amber-400" />
-            <span>CAREER TRAJECTORY & EXPERIENCE</span>
-          </div>
-
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-white font-outfit uppercase bg-gradient-to-b from-white via-neutral-100 to-neutral-400 bg-clip-text text-transparent">
-            Work Experience.
-          </h2>
-
-          <p className="mt-3 text-base text-zinc-400 max-w-lg leading-relaxed">
-            Proven track record designing production frontend architecture,
-            scalable APIs, and robust systems.
-          </p>
-
-          {/* Quick status pill */}
-          <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3.5 py-1 text-xs text-emerald-400">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-            </span>
-            <span>Available for select engineering opportunities</span>
+        <div className="mb-16 flex w-full select-none flex-col items-center justify-center">
+          <div className="projects-name-container">
+            <h2 className="text-center font-outfit text-[10.5vw] font-black uppercase leading-none tracking-[-0.05em] text-white sm:text-[11.5vw] md:text-[12vw]">
+              EXPERIENCE
+            </h2>
           </div>
         </div>
 
         {/* Timeline Container */}
-        <div ref={spotlightContainerRef} className="relative">
+        <div className="relative">
           {/* Scroll-Drawn SVG Timeline Spine (Desktop) */}
           <div className="absolute left-[188px] top-6 bottom-8 w-4 -translate-x-1/2 hidden md:flex flex-col items-center pointer-events-none">
             {/* Background guide rail */}
@@ -184,18 +160,11 @@ export function ExperienceSection() {
                 y1="0"
                 x2="8"
                 y2="100%"
-                stroke="url(#timelineLaserGradient)"
+                stroke="#f4d1a0"
                 strokeWidth="2.5"
                 strokeLinecap="round"
                 className="timeline-svg-path"
               />
-              <defs>
-                <linearGradient id="timelineLaserGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#f4d1a0" />
-                  <stop offset="70%" stopColor="#fbbf24" />
-                  <stop offset="100%" stopColor="#a855f7" />
-                </linearGradient>
-              </defs>
             </svg>
           </div>
 
@@ -226,7 +195,7 @@ export function ExperienceSection() {
                   className="timeline-ignite-node absolute left-[188px] top-4 -translate-x-1/2 hidden md:flex items-center justify-center pointer-events-none z-20"
                 >
                   <span className="node-glow absolute h-6 w-6 rounded-full bg-[#f4d1a0] blur-md opacity-0" />
-                  <span className="h-3.5 w-3.5 rounded-full border-2 border-[#f4d1a0] bg-[#09090b] shadow-[0_0_10px_rgba(244,209,160,0.8)]" />
+                  <span className="h-3.5 w-3.5 rounded-full border-2 border-[#f4d1a0] bg-[var(--bg)]" />
                 </div>
 
                 {/* Right / Main Experience Card */}
