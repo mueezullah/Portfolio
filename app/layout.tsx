@@ -71,7 +71,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <style>{`
           html[data-theme="light"] body {
-            background-color: #f8f7f3;
+            background-color: #F4F4F4;
             color: #171818;
           }
 
