@@ -1,460 +1,552 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useMemo, useRef, useState, useCallback } from "react";
+import gsap from "gsap";
+import { Flip } from "gsap/Flip";
 import {
   FiGithub,
+  FiMaximize2,
+  FiPlay,
+  FiStar,
+  FiGitBranch,
   FiExternalLink,
-  FiZap,
-  FiGitCommit,
-  FiRefreshCw,
+  FiAward,
 } from "react-icons/fi";
-import { FaFire } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
-import {
-  ContributionGraph,
-  ContributionDay,
-} from "@/components/ContributionGraph";
-import { RollingNumber } from "@/lib/animations";
+import { RollingNumber, useScramble } from "@/lib/animations";
+import { generateFallbackActivity } from "@/lib/activity/fallback";
+import type { ActivityPayload, GitHubDay, LeetCodeDay } from "@/lib/activity/types";
+import { HeatmapGrid } from "@/components/activity/HeatmapGrid";
+import { DayDetailPanel } from "@/components/activity/DayDetailPanel";
+import { DifficultyRing } from "@/components/activity/DifficultyRing";
+import { ActivityExplorer } from "@/components/activity/ActivityExplorer";
 
-interface GithubDataState {
-  total: number;
-  streak: number;
-  longestStreak: number;
-  contributions: ContributionDay[];
-  loading: boolean;
-  source: string;
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(Flip);
 }
 
-interface LeetcodeDataState {
-  totalSolved: number;
-  easy: number;
-  medium: number;
-  hard: number;
-  streak: number;
-  longestStreak: number;
-  totalActiveDays: number;
-  ranking: string | number;
-  contributions: ContributionDay[];
-  loading: boolean;
-  source: string;
+const DIFFICULTY_PILL: Record<string, string> = {
+  Easy: "border-emerald-500/30 bg-emerald-500/10 text-emerald-400",
+  Medium: "border-[#f4d1a0]/35 bg-[#f4d1a0]/10 text-[#f4d1a0]",
+  Hard: "border-rose-500/30 bg-rose-500/10 text-rose-400",
+};
+
+function formatSyncedAgo(iso: string): string {
+  const diffMs = Math.max(0, Date.now() - new Date(iso).getTime());
+  const mins = Math.floor(diffMs / 60000);
+  if (mins < 1) return "Synced just now";
+  if (mins < 60) return `Synced ${mins}m ago`;
+  const hours = Math.floor(mins / 60);
+  if (hours < 24) return `Synced ${hours}h ago`;
+  const days = Math.floor(hours / 24);
+  return `Synced ${days}d ago`;
 }
-
-// Initial deterministic fallback for GitHub
-const initialGithubData: ContributionDay[] = (() => {
-  const list: ContributionDay[] = [];
-  const today = new Date();
-  for (let i = 370; i >= 0; i--) {
-    const d = new Date(today);
-    d.setDate(today.getDate() - i);
-    const dateStr = d.toISOString().split("T")[0];
-    const dayOfWeek = d.getDay();
-    const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
-    const seed =
-      (d.getFullYear() * 1000 + d.getMonth() * 31 + d.getDate() * 7) % 100;
-
-    let count = 0;
-    let level: 0 | 1 | 2 | 3 | 4 = 0;
-
-    if (!isWeekend && seed > 32) {
-      if (seed > 88) {
-        count = 7;
-        level = 4;
-      } else if (seed > 68) {
-        count = 4;
-        level = 3;
-      } else if (seed > 48) {
-        count = 2;
-        level = 2;
-      } else {
-        count = 1;
-        level = 1;
-      }
-    } else if (isWeekend && seed > 65) {
-      count = 2;
-      level = 1;
-    }
-
-    list.push({ date: dateStr, count, level });
-  }
-  return list;
-})();
-
-// Initial deterministic fallback for LeetCode
-const initialLeetcodeData: ContributionDay[] = (() => {
-  const list: ContributionDay[] = [];
-  const today = new Date();
-  for (let i = 370; i >= 0; i--) {
-    const d = new Date(today);
-    d.setDate(today.getDate() - i);
-    const dateStr = d.toISOString().split("T")[0];
-    const seed =
-      (d.getFullYear() * 700 + d.getMonth() * 37 + d.getDate() * 11) % 100;
-
-    let count = 0;
-    let level: 0 | 1 | 2 | 3 | 4 = 0;
-
-    if (seed > 62) {
-      if (seed > 92) {
-        count = 5;
-        level = 4;
-      } else if (seed > 80) {
-        count = 3;
-        level = 3;
-      } else {
-        count = 1;
-        level = 1;
-      }
-    }
-    list.push({ date: dateStr, count, level });
-  }
-  return list;
-})();
 
 export function ActivitySection() {
-  const [activeTab, setActiveTab] = useState<"all" | "github" | "leetcode">(
-    "all",
-  );
-  const [isRefreshing, setIsRefreshing] = useState(false);
+  const [data, setData] = useState<ActivityPayload>(() => generateFallbackActivity());
+  const [activeTab, setActiveTab] = useState<"github" | "leetcode">("github");
+  const [selectedYear, setSelectedYear] = useState<string>("last");
+  const [replayNonce, setReplayNonce] = useState(0);
+  const [replayCount, setReplayCount] = useState<number | null>(null);
+  const [selectedGitHubDay, setSelectedGitHubDay] = useState<GitHubDay | null>(null);
+  const [selectedLeetCodeDay, setSelectedLeetCodeDay] = useState<LeetCodeDay | null>(null);
+  const [isExpanded, setIsExpanded] = useState(false);
 
-  const [githubState, setGithubState] = useState<GithubDataState>({
-    total: 348,
-    streak: 8,
-    longestStreak: 24,
-    contributions: initialGithubData,
-    loading: true,
-    source: "cached",
-  });
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  const tabContentRef = useRef<HTMLDivElement | null>(null);
+  const headingRef = useScramble<HTMLHeadingElement>("Developer Console");
 
-  const [leetcodeState, setLeetcodeState] = useState<LeetcodeDataState>({
-    totalSolved: 250,
-    easy: 130,
-    medium: 88,
-    hard: 32,
-    streak: 9,
-    longestStreak: 21,
-    totalActiveDays: 94,
-    ranking: "Top 14%",
-    contributions: initialLeetcodeData,
-    loading: true,
-    source: "cached",
-  });
-
-  const fetchData = async () => {
-    setIsRefreshing(true);
-    try {
-      // 1. Fetch GitHub
-      const ghRes = await fetch("/api/contributions/github");
-      if (ghRes.ok) {
-        const ghJson = await ghRes.json();
-        if (ghJson.contributions && ghJson.contributions.length > 0) {
-          setGithubState({
-            total: ghJson.total || 348,
-            streak: ghJson.streak || 8,
-            longestStreak: ghJson.longestStreak || 24,
-            contributions: ghJson.contributions,
-            loading: false,
-            source: ghJson.source || "live",
-          });
-        }
-      }
-    } catch {
-      // gracefully keep initial
-      setGithubState((prev) => ({ ...prev, loading: false }));
-    }
-
-    try {
-      // 2. Fetch LeetCode
-      const lcRes = await fetch("/api/contributions/leetcode");
-      if (lcRes.ok) {
-        const lcJson = await lcRes.json();
-        if (lcJson.contributions && lcJson.contributions.length > 0) {
-          setLeetcodeState({
-            totalSolved: lcJson.totalSolved || 250,
-            easy: lcJson.easy || 130,
-            medium: lcJson.medium || 88,
-            hard: lcJson.hard || 32,
-            streak: lcJson.streak || 9,
-            longestStreak: lcJson.longestStreak || 21,
-            totalActiveDays: lcJson.totalActiveDays || 94,
-            ranking: lcJson.ranking || "Top 14%",
-            contributions: lcJson.contributions,
-            loading: false,
-            source: lcJson.source || "live",
-          });
-        }
-      }
-    } catch {
-      // gracefully keep initial
-      setLeetcodeState((prev) => ({ ...prev, loading: false }));
-    }
-
-    setTimeout(() => setIsRefreshing(false), 600);
-  };
-
+  // Fetch cached JSON from server endpoint (never calls GitHub/LeetCode from browser)
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    fetchData();
+    let active = true;
+    async function load() {
+      try {
+        const res = await fetch("/api/activity");
+        if (res.ok) {
+          const json = (await res.json()) as ActivityPayload;
+          if (active && json?.github && json?.leetcode) {
+            setData(json);
+            return;
+          }
+        }
+      } catch {
+        // fallback to static cached JSON
+      }
+
+      try {
+        const staticRes = await fetch("/data/activity-cache.json");
+        if (staticRes.ok) {
+          const json = (await staticRes.json()) as ActivityPayload;
+          if (active && json?.github && json?.leetcode) {
+            setData(json);
+          }
+        }
+      } catch {
+        // keep deterministic fallback
+      }
+    }
+    load();
+    return () => {
+      active = false;
+    };
   }, []);
+
+  // Shared-element tab morph (fade + subtle scale, no slide-in)
+  useEffect(() => {
+    const el = tabContentRef.current;
+    if (!el || isExpanded) return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    gsap.fromTo(
+      el,
+      { opacity: 0, scale: 0.985 },
+      { opacity: 1, scale: 1, duration: 0.28, ease: "power2.out", clearProps: "transform" }
+    );
+  }, [activeTab, isExpanded]);
+
+  // GSAP Flip expand / collapse for Activity Explorer
+  const toggleExpand = useCallback(
+    (next: boolean) => {
+      const card = cardRef.current;
+      const reduced =
+        typeof window !== "undefined" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (!card || reduced) {
+        setIsExpanded(next);
+        return;
+      }
+
+      const state = Flip.getState(card);
+      setIsExpanded(next);
+
+      requestAnimationFrame(() => {
+        Flip.from(state, {
+          duration: 0.45,
+          ease: "power3.inOut",
+          absolute: true,
+          nested: true,
+        });
+      });
+    },
+    []
+  );
+
+  // Close expanded view on Escape
+  useEffect(() => {
+    if (!isExpanded) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") toggleExpand(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isExpanded, toggleExpand]);
+
+  const currentYearData = useMemo(() => {
+    return (
+      data.github.years[selectedYear] ||
+      data.github.years[data.github.availableYears[0]]
+    );
+  }, [data.github, selectedYear]);
+
+  const syncedLabel = useMemo(() => formatSyncedAgo(data.syncedAt), [data.syncedAt]);
+
+  const handleTabSwitch = (tab: "github" | "leetcode") => {
+    if (tab === activeTab) return;
+    setSelectedGitHubDay(null);
+    setSelectedLeetCodeDay(null);
+    setReplayCount(null);
+    setActiveTab(tab);
+  };
 
   return (
     <section
       id="activity"
-      className="relative bg-[#09090b] px-4 pt-16 pb-12 sm:px-6 sm:pt-20 sm:pb-14 md:px-10 lg:px-16 overflow-hidden scroll-mt-24"
+      className="relative px-4 pt-16 pb-14 sm:px-6 sm:pt-20 sm:pb-16 md:px-10 lg:px-16 scroll-mt-24"
     >
-      {/* Background Glow Accents */}
-      <div className="pointer-events-none absolute -left-40 top-1/4 h-96 w-96 rounded-full bg-emerald-500/5 blur-[120px]" />
-      <div className="pointer-events-none absolute -right-40 bottom-1/4 h-96 w-96 rounded-full bg-amber-500/5 blur-[120px]" />
-
-      <div className="mx-auto max-w-7xl w-full relative z-10">
+      <div className="mx-auto w-full max-w-7xl">
         {/* Section Header */}
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between mb-12">
-          <div>
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#f4d1a0]/30 bg-[#f4d1a0]/5 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.24em] text-[#f4d1a0]">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-              </span>
-              Activity & Metrics
-            </div>
-            <h2 className="text-3xl font-semibold tracking-[-0.04em] text-white sm:text-4xl md:text-5xl">
-              Consistent Shipping & <br />
-              <span className="text-[#f4d1a0]">Problem Solving</span>
+        <div className="mb-12 flex w-full select-none flex-col items-center justify-center">
+          <div className="projects-name-container w-full overflow-hidden">
+            <h2
+              ref={headingRef}
+              className="whitespace-nowrap text-center font-outfit text-[7.2vw] font-black uppercase leading-none tracking-[-0.05em] text-white sm:text-[7.4vw] lg:text-[clamp(3.6rem,7.2vw,6.2rem)]"
+            >
+              Developer Console
             </h2>
           </div>
-
-          <p className="max-w-lg text-sm sm:text-base leading-relaxed text-zinc-400">
-            Real-time telemetry tracking code contributions across GitHub
-            open-source repositories and algorithmic problem solving on
-            LeetCode.
-          </p>
         </div>
 
-        {/* Top 4 Quick Metrics */}
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 mb-10">
-          <div className="group rounded-[22px] border border-white/10 bg-[#282828] p-5 backdrop-blur-sm transition-all hover:border-emerald-500/30 hover:bg-emerald-500/[0.03]">
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-medium uppercase tracking-[0.16em] text-zinc-400">
-                GitHub Commits
-              </span>
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/5 text-emerald-400 transition-colors group-hover:bg-emerald-500/20">
-                <FiGitCommit size={16} />
-              </div>
-            </div>
-            <div className="text-2xl sm:text-3xl font-bold text-white tracking-tight flex items-baseline gap-0.5">
-              <RollingNumber value={`${githubState.total}+`} />
-            </div>
-            <p className="mt-1 text-xs text-zinc-500">
-              Contributions in past 12 mos
-            </p>
-          </div>
-
-          <div className="group rounded-[22px] border border-white/10 bg-white/[0.02] p-5 backdrop-blur-sm transition-all hover:border-amber-500/30 hover:bg-amber-500/[0.03]">
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-medium uppercase tracking-[0.16em] text-zinc-400">
-                LeetCode Solved
-              </span>
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/5 text-amber-400 transition-colors group-hover:bg-amber-500/20">
-                <SiLeetcode size={16} />
-              </div>
-            </div>
-            <div className="text-2xl sm:text-3xl font-bold text-white tracking-tight flex items-baseline">
-              <RollingNumber value={leetcodeState.totalSolved} />
-            </div>
-            <p className="mt-1 text-xs text-zinc-500">
-              130 Easy • 88 Med • 32 Hard
-            </p>
-          </div>
-
-          <div className="group rounded-[22px] border border-white/10 bg-white/[0.02] p-5 backdrop-blur-sm transition-all hover:border-[#f4d1a0]/30 hover:bg-[#f4d1a0]/[0.03]">
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-medium uppercase tracking-[0.16em] text-zinc-400">
-                Longest Streak
-              </span>
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/5 text-orange-400 transition-colors group-hover:bg-orange-500/20">
-                <FaFire size={16} />
-              </div>
-            </div>
-            <div className="text-2xl sm:text-3xl font-bold text-white tracking-tight flex items-baseline gap-1.5">
-              <RollingNumber value={Math.max(githubState.longestStreak, leetcodeState.longestStreak)} />
-              <span className="text-lg text-zinc-400 font-normal">Days</span>
-            </div>
-            <p className="mt-1 text-xs text-zinc-500">
-              Unbroken daily coding streak
-            </p>
-          </div>
-
-          <div className="group rounded-[22px] border border-white/10 bg-white/[0.02] p-5 backdrop-blur-sm transition-all hover:border-purple-500/30 hover:bg-purple-500/[0.03]">
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-medium uppercase tracking-[0.16em] text-zinc-400">
-                Consistency
-              </span>
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/5 text-purple-400 transition-colors group-hover:bg-purple-500/20">
-                <FiZap size={16} />
-              </div>
-            </div>
-            <p className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-              {leetcodeState.ranking || "Top 14%"}
-            </p>
-            <p className="mt-1 text-xs text-zinc-500">
-              Active engineering cadence
-            </p>
-          </div>
-        </div>
-
-        {/* Filter Navigation Tabs & Refresh Button */}
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
-          <div className="inline-flex rounded-full border border-white/10 bg-[#2a2a2a] p-1 backdrop-blur-md">
-            <button
-              onClick={() => setActiveTab("all")}
-              className={`rounded-full px-5 py-2 text-xs font-semibold tracking-wide transition-all ${
-                activeTab === "all"
-                  ? "bg-[#f4d1a0] text-black shadow-md shadow-[#f4d1a0]/20"
-                  : "text-zinc-400 hover:text-white"
-              }`}
-            >
-              All Activity
-            </button>
-            <button
-              onClick={() => setActiveTab("github")}
-              className={`flex items-center gap-2 rounded-full px-5 py-2 text-xs font-semibold tracking-wide transition-all ${
-                activeTab === "github"
-                  ? "bg-[#26a641] text-white shadow-md shadow-[#26a641]/20"
-                  : "text-zinc-400 hover:text-white"
-              }`}
-            >
-              <FiGithub size={13} />
-              GitHub
-            </button>
-            <button
-              onClick={() => setActiveTab("leetcode")}
-              className={`flex items-center gap-2 rounded-full px-5 py-2 text-xs font-semibold tracking-wide transition-all ${
-                activeTab === "leetcode"
-                  ? "bg-[#ffa116] text-black shadow-md shadow-[#ffa116]/20 font-bold"
-                  : "text-zinc-400 hover:text-white"
-              }`}
-            >
-              <SiLeetcode size={13} />
-              LeetCode
-            </button>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <button
-              onClick={fetchData}
-              disabled={isRefreshing}
-              className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.02] px-3.5 py-1.5 text-xs text-zinc-400 transition-all hover:border-white/20 hover:text-white active:scale-95 disabled:opacity-50"
-              title="Refresh live activity"
-            >
-              <FiRefreshCw
-                size={13}
-                className={isRefreshing ? "animate-spin text-[#f4d1a0]" : ""}
-              />
-              <span>{isRefreshing ? "Syncing..." : "Sync Live Data"}</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Heatmaps Showcase Grid */}
-        <div className="space-y-8">
-          {/* GitHub Contribution Panel */}
-          {(activeTab === "all" || activeTab === "github") && (
-            <div className="relative overflow-hidden rounded-[28px] border border-white/10 bg-[#282828] p-6 sm:p-8 backdrop-blur-xl transition-all duration-300 hover:border-emerald-500/25">
-              {/* Header */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-                <div className="flex items-center gap-3.5">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 shadow-inner shadow-emerald-500/10">
-                    <FiGithub size={24} />
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <h3 className="text-xl font-bold text-white tracking-tight">
-                        GitHub Contributions
-                      </h3>
-                      <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-medium text-emerald-400 border border-emerald-500/20">
-                        @mueezullah
-                      </span>
-                    </div>
-                    <p className="text-xs text-zinc-400 mt-0.5">
-                      Full-Stack repos, production features, pull requests &
-                      commits
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3 self-start sm:self-auto">
-                  <a
-                    href="https://github.com/mueezullah"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-medium text-white transition-all hover:border-[#f4d1a0]/50 hover:bg-[#f4d1a0]/10 hover:text-[#f4d1a0]"
+        {/* Main Developer Console Card (GSAP Flip target) */}
+        <div
+          ref={cardRef}
+          className={`developer-console-card overflow-hidden border border-white/10 bg-[#121315]/90 backdrop-blur-xl transition-colors duration-300 hover:border-white/20 ${
+            isExpanded
+              ? "fixed inset-3 sm:inset-6 z-50 rounded-[28px] p-5 sm:p-8 shadow-2xl flex flex-col"
+              : "relative rounded-[28px] p-5 sm:p-7 md:p-8"
+          }`}
+        >
+          {isExpanded ? (
+            <ActivityExplorer
+              data={data}
+              activeTab={activeTab}
+              selectedYear={selectedYear}
+              onClose={() => toggleExpand(false)}
+            />
+          ) : (
+            <div className="relative z-10 flex flex-col gap-6">
+              {/* Top Console Bar */}
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+                {/* Shared-element Tab Switcher */}
+                <div className="inline-flex rounded-full border border-white/10 bg-white/[0.03] p-1">
+                  <button
+                    type="button"
+                    onClick={() => handleTabSwitch("github")}
+                    className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold tracking-wide transition-all duration-200 ${
+                      activeTab === "github"
+                        ? "bg-[#f4d1a0] text-[#1D1D1D] shadow-sm"
+                        : "text-zinc-400 hover:text-white"
+                    }`}
                   >
-                    <span>View GitHub Profile</span>
-                    <FiExternalLink size={12} />
-                  </a>
-                </div>
-              </div>
-
-              {/* GitHub Heatmap Calendar */}
-              <ContributionGraph
-                data={githubState.contributions}
-                theme="github"
-                username="mueezullah"
-                profileUrl="https://github.com/mueezullah"
-                totalLabel="contributions"
-                unitLabel="contributions"
-                showStreakStats={false}
-              />
-            </div>
-          )}
-
-          {/* LeetCode Submissions Panel */}
-          {(activeTab === "all" || activeTab === "leetcode") && (
-            <div className="relative overflow-hidden rounded-[28px] border border-white/10 bg-white/[0.02] p-6 sm:p-8 backdrop-blur-xl transition-all duration-300 hover:border-amber-500/25">
-              {/* Header */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-                <div className="flex items-center gap-3.5">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-500/30 bg-amber-500/10 text-amber-400 shadow-inner shadow-amber-500/10">
-                    <SiLeetcode size={24} />
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <h3 className="text-xl font-bold text-white tracking-tight">
-                        LeetCode Problem Solving
-                      </h3>
-                      <span className="rounded-full bg-amber-500/10 px-2.5 py-0.5 text-[10px] font-medium text-amber-400 border border-amber-500/20">
-                        @MueezX
-                      </span>
-                    </div>
-                    <p className="text-xs text-zinc-400 mt-0.5">
-                      Data Structures, Algorithms, Dynamic Programming & Graph
-                      Theory
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3 self-start sm:self-auto">
-                  <a
-                    href="https://leetcode.com/u/MueezX/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-medium text-white transition-all hover:border-[#ffa116]/50 hover:bg-[#ffa116]/10 hover:text-[#ffa116]"
+                    <FiGithub size={13} />
+                    GitHub
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleTabSwitch("leetcode")}
+                    className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold tracking-wide transition-all duration-200 ${
+                      activeTab === "leetcode"
+                        ? "bg-[#f4d1a0] text-[#1D1D1D] shadow-sm"
+                        : "text-zinc-400 hover:text-white"
+                    }`}
                   >
-                    <span>View LeetCode Profile</span>
-                    <FiExternalLink size={12} />
-                  </a>
+                    <SiLeetcode size={13} />
+                    LeetCode
+                  </button>
+                </div>
+
+                {/* Synced status + Expand */}
+                <div className="flex items-center gap-3">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-mono text-[11px] text-zinc-400">
+                    <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                    <span>{syncedLabel}</span>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => toggleExpand(true)}
+                    aria-label="Expand Activity Explorer"
+                    title="Open Activity Explorer"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-zinc-300 transition hover:border-[#f4d1a0]/50 hover:text-[#f4d1a0]"
+                  >
+                    <FiMaximize2 size={14} />
+                  </button>
                 </div>
               </div>
 
-              {/* LeetCode Heatmap Calendar */}
-              <ContributionGraph
-                data={leetcodeState.contributions}
-                theme="leetcode"
-                username="MueezX"
-                profileUrl="https://leetcode.com/u/MueezX/"
-                totalLabel="submissions"
-                unitLabel="problems solved"
-                showStreakStats={false}
-              />
+              {/* Tab Body (fade + subtle scale morph) */}
+              <div ref={tabContentRef}>
+                {activeTab === "github" ? (
+                  <div className="space-y-6">
+                    {/* GitHub Controls Row */}
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex items-center gap-2.5">
+                        <span className="font-mono text-xs text-zinc-400">
+                          @{data.github.username}
+                        </span>
+                        <a
+                          href={data.github.profileUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-xs text-[#f4d1a0] hover:underline"
+                        >
+                          Profile <FiExternalLink size={11} />
+                        </a>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2">
+                        {/* Year Switcher (last 3 years) */}
+                        <div className="inline-flex rounded-full border border-white/10 bg-white/[0.02] p-0.5">
+                          {data.github.availableYears.map((yKey) => {
+                            const yr = data.github.years[yKey];
+                            return (
+                              <button
+                                key={yKey}
+                                type="button"
+                                onClick={() => {
+                                  setSelectedYear(yKey);
+                                  setSelectedGitHubDay(null);
+                                }}
+                                className={`rounded-full px-3 py-1 font-mono text-[11px] transition ${
+                                  selectedYear === yKey
+                                    ? "bg-white/15 text-white"
+                                    : "text-zinc-400 hover:text-white"
+                                }`}
+                              >
+                                {yr?.label || yKey}
+                              </button>
+                            );
+                          })}
+                        </div>
+
+                        {/* Replay Button */}
+                        <button
+                          type="button"
+                          onClick={() => setReplayNonce((n) => n + 1)}
+                          className="inline-flex items-center gap-1.5 rounded-full border border-[#f4d1a0]/30 bg-[#f4d1a0]/10 px-3 py-1 text-xs font-medium text-[#f4d1a0] transition hover:bg-[#f4d1a0]/20"
+                        >
+                          <FiPlay size={11} />
+                          {replayCount !== null ? `${replayCount}` : "Replay"}
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Heatmap + Side Panel */}
+                    <div className="flex flex-col gap-5 md:flex-row md:items-start">
+                      <div className="min-w-0 flex-1">
+                        <HeatmapGrid
+                          days={currentYearData.days}
+                          unitLabel="contributions"
+                          selectedDate={selectedGitHubDay?.date || null}
+                          onSelectDay={(day) => setSelectedGitHubDay(day)}
+                          replayNonce={replayNonce}
+                          onReplayCounter={setReplayCount}
+                        />
+                      </div>
+
+                      {selectedGitHubDay && (
+                        <DayDetailPanel
+                          mode="github"
+                          selectedGitHubDay={selectedGitHubDay}
+                          selectedLeetCodeDay={null}
+                          monthTopRepos={currentYearData.monthTopRepos}
+                          onClose={() => setSelectedGitHubDay(null)}
+                        />
+                      )}
+                    </div>
+
+                    {/* Stat Row + Top Languages Segmented Bar */}
+                    <div className="grid grid-cols-1 gap-4 rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:grid-cols-2 lg:grid-cols-4">
+                      <div>
+                        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">
+                          Total Contributions
+                        </p>
+                        <div className="mt-1 text-2xl font-bold text-white">
+                          <RollingNumber value={currentYearData.total} />
+                        </div>
+                      </div>
+
+                      <div>
+                        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">
+                          Longest Streak
+                        </p>
+                        <div className="mt-1 flex items-baseline gap-1 text-2xl font-bold text-white">
+                          <RollingNumber value={currentYearData.longestStreak} />
+                          <span className="text-xs font-normal text-zinc-400">days</span>
+                        </div>
+                      </div>
+
+                      <div>
+                        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">
+                          Current Streak
+                        </p>
+                        <div className="mt-1 flex items-baseline gap-1 text-2xl font-bold text-[#f4d1a0]">
+                          <RollingNumber value={currentYearData.streak} />
+                          <span className="text-xs font-normal text-zinc-400">days</span>
+                        </div>
+                      </div>
+
+                      <div>
+                        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">
+                          Top Languages
+                        </p>
+                        <div className="mt-2.5 flex h-2 w-full overflow-hidden rounded-full bg-white/10">
+                          {data.github.languages.map((lang) => (
+                            <div
+                              key={lang.name}
+                              title={`${lang.name} ${lang.percentage}%`}
+                              style={{
+                                width: `${lang.percentage}%`,
+                                backgroundColor: lang.color,
+                              }}
+                            />
+                          ))}
+                        </div>
+                        <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
+                          {data.github.languages.slice(0, 3).map((lang) => (
+                            <span
+                              key={lang.name}
+                              className="inline-flex items-center gap-1 text-[10px] text-zinc-400"
+                            >
+                              <span
+                                className="h-1.5 w-1.5 rounded-full"
+                                style={{ backgroundColor: lang.color }}
+                              />
+                              {lang.name}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Pinned Repos */}
+                    <div>
+                      <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-500">
+                        Pinned Repositories
+                      </p>
+                      <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+                        {data.github.pinnedRepos.map((repo) => (
+                          <a
+                            key={repo.name}
+                            href={repo.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.02] p-4 transition hover:border-[#f4d1a0]/35 hover:bg-white/[0.04]"
+                          >
+                            <div>
+                              <div className="flex items-center justify-between gap-2">
+                                <h4 className="truncate text-sm font-semibold text-white group-hover:text-[#f4d1a0] transition-colors">
+                                  {repo.name}
+                                </h4>
+                                <FiExternalLink
+                                  size={12}
+                                  className="shrink-0 text-zinc-500 group-hover:text-[#f4d1a0]"
+                                />
+                              </div>
+                              <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-zinc-400">
+                                {repo.description}
+                              </p>
+                            </div>
+                            <div className="mt-3 flex items-center gap-4 text-[11px] text-zinc-400">
+                              <span className="inline-flex items-center gap-1.5">
+                                <span
+                                  className="h-2 w-2 rounded-full"
+                                  style={{ backgroundColor: repo.languageColor }}
+                                />
+                                {repo.language}
+                              </span>
+                              <span className="inline-flex items-center gap-1">
+                                <FiStar size={11} /> {repo.stars}
+                              </span>
+                              <span className="inline-flex items-center gap-1">
+                                <FiGitBranch size={11} /> {repo.forks}
+                              </span>
+                            </div>
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="space-y-6">
+                    {/* LeetCode Header Row */}
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex items-center gap-2.5">
+                        <span className="font-mono text-xs text-zinc-400">
+                          @{data.leetcode.username}
+                        </span>
+                        <a
+                          href={data.leetcode.profileUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-xs text-[#f4d1a0] hover:underline"
+                        >
+                          Profile <FiExternalLink size={11} />
+                        </a>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2">
+                        {data.leetcode.contestRating && (
+                          <span className="rounded-full border border-[#f4d1a0]/30 bg-[#f4d1a0]/10 px-3 py-1 font-mono text-[11px] text-[#f4d1a0]">
+                            Rating {data.leetcode.contestRating}
+                          </span>
+                        )}
+                        {data.leetcode.badges.map((b) => (
+                          <span
+                            key={b.name}
+                            className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-[11px] text-zinc-300"
+                          >
+                            <FiAward size={11} className="text-[#f4d1a0]" />
+                            {b.name}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Heatmap + Side Panel */}
+                    <div className="flex flex-col gap-5 md:flex-row md:items-start">
+                      <div className="min-w-0 flex-1">
+                        <HeatmapGrid
+                          days={data.leetcode.days}
+                          unitLabel="submissions"
+                          selectedDate={selectedLeetCodeDay?.date || null}
+                          onSelectDay={(day) => setSelectedLeetCodeDay(day)}
+                          replayNonce={0}
+                        />
+                      </div>
+
+                      {selectedLeetCodeDay && (
+                        <DayDetailPanel
+                          mode="leetcode"
+                          selectedGitHubDay={null}
+                          selectedLeetCodeDay={selectedLeetCodeDay}
+                          onClose={() => setSelectedLeetCodeDay(null)}
+                        />
+                      )}
+                    </div>
+
+                    {/* Difficulty Ring + Recent Solved List */}
+                    <div className="grid grid-cols-1 gap-4 lg:grid-cols-5">
+                      <div className="lg:col-span-2">
+                        <DifficultyRing
+                          total={data.leetcode.totalSolved}
+                          easy={data.leetcode.easy}
+                          medium={data.leetcode.medium}
+                          hard={data.leetcode.hard}
+                        />
+                      </div>
+
+                      <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-4 lg:col-span-3">
+                        <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-500">
+                          Recent Solved
+                        </p>
+                        <div className="space-y-2">
+                          {data.leetcode.recentSolved.slice(0, 5).map((p, idx) => (
+                            <a
+                              key={`${p.slug}-${idx}`}
+                              href={`https://leetcode.com/problems/${p.slug}/`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="group flex items-center justify-between gap-3 rounded-xl border border-white/8 bg-white/[0.02] px-3 py-2 text-xs transition hover:border-[#f4d1a0]/35 hover:bg-white/[0.04]"
+                            >
+                              <span className="truncate font-medium text-white group-hover:text-[#f4d1a0] transition-colors">
+                                {p.title}
+                              </span>
+                              <div className="flex shrink-0 items-center gap-2.5">
+                                <span
+                                  className={`rounded-full border px-2 py-0.5 text-[10px] font-medium ${
+                                    DIFFICULTY_PILL[p.difficulty]
+                                  }`}
+                                >
+                                  {p.difficulty}
+                                </span>
+                                <span className="font-mono text-[10px] text-zinc-500">
+                                  {p.time}
+                                </span>
+                              </div>
+                            </a>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
           )}
         </div>
