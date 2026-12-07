@@ -41,12 +41,8 @@ function HolographicBentoCard({
     const cy = rect.height / 2;
     const rotX = ((y - cy) / cy) * -6;
     const rotY = ((x - cx) / cx) * 6;
-    const glareX = (x / rect.width) * 100;
-    const glareY = (y / rect.height) * 100;
 
     cardRef.current.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale3d(1.02, 1.02, 1.02)`;
-    cardRef.current.style.setProperty("--gx", `${glareX.toFixed(2)}%`);
-    cardRef.current.style.setProperty("--gy", `${glareY.toFixed(2)}%`);
   };
 
   const handleMouseLeave = () => {
@@ -60,28 +56,12 @@ function HolographicBentoCard({
       onClick={onSelect}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className={`holo-card group relative flex w-full flex-col rounded-[28px] border border-white/10 bg-[#161719]/90 p-6 sm:p-7 text-left backdrop-blur-xl shadow-2xl transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f4d1a0] will-change-transform ${
-        cert.category === "web" ? "animated-gradient-border" : ""
-      }`}
+      className="holo-card group relative flex w-full flex-col rounded-[28px] border border-white/10 bg-[#161719]/90 p-6 sm:p-7 text-left backdrop-blur-xl shadow-2xl transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f4d1a0] will-change-transform"
       style={{
         transformStyle: "preserve-3d",
         boxShadow: "0 10px 30px -10px rgba(0,0,0,0.5)",
       }}
     >
-      {/* Specular glare */}
-      <div
-        className="pointer-events-none absolute inset-0 rounded-[28px] opacity-0 transition-opacity duration-300 group-hover:opacity-100 mix-blend-screen"
-        style={{
-          background: `radial-gradient(450px circle at var(--gx, 50%) var(--gy, 50%), ${cert.badgeColor}25, transparent 65%)`,
-        }}
-      />
-
-      {/* Ambient shadow glow */}
-      <div
-        className="pointer-events-none absolute -inset-1 rounded-[30px] opacity-0 blur-xl transition-opacity duration-500 group-hover:opacity-30"
-        style={{ backgroundColor: cert.badgeColor }}
-      />
-
       {/* Top Header */}
       <div className="relative z-10 flex items-center justify-between mb-5">
         <div
@@ -190,31 +170,22 @@ function DigitalCredentialPass({ cert }: { cert: Certificate }) {
       className="group relative w-full rounded-[36px] p-2 transition-transform duration-500 ease-out"
       style={{ perspective: "1200px" }}
     >
-      {/* Ambient background bloom matching certificate accent */}
-      <div
-        className="pointer-events-none absolute -inset-2 rounded-[38px] opacity-25 blur-3xl transition-all duration-700 group-hover:opacity-45"
-        style={{
-          background: `radial-gradient(ellipse at center, ${cert.badgeColor}50 0%, transparent 70%)`,
-        }}
-      />
-
       {/* Outer Card Body */}
       <div
-        className="pass-card-shell relative w-full rounded-[32px] overflow-hidden border border-white/15 bg-gradient-to-b from-[#1c1d22]/95 via-[#141518]/95 to-[#0e0f11]/95 p-7 sm:p-9 backdrop-blur-2xl shadow-2xl transition-all duration-300 ease-out"
+        className="pass-card-shell relative w-full rounded-[32px] overflow-hidden border border-white/15 bg-[#161719]/95 p-7 sm:p-9 backdrop-blur-2xl shadow-2xl transition-all duration-300 ease-out"
         style={{
           transform: tilt.isHovered
             ? `rotateX(${tilt.rotX}deg) rotateY(${tilt.rotY}deg) scale3d(1.01, 1.01, 1.01)`
             : "rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)",
           transformStyle: "preserve-3d",
-          boxShadow: `0 30px 70px -20px ${cert.badgeColor}33, inset 0 1px 0 rgba(255,255,255,0.15)`,
+          boxShadow: "0 30px 70px -20px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.15)",
         }}
       >
-        {/* Top Metallic Accent Bar */}
+        {/* Top Accent Bar */}
         <div
           className="absolute top-0 left-0 right-0 h-1.5 transition-colors duration-500"
           style={{
-            background: `linear-gradient(90deg, transparent, ${cert.badgeColor}, transparent)`,
-            boxShadow: `0 0 25px ${cert.badgeColor}`,
+            backgroundColor: cert.badgeColor,
           }}
         />
 
@@ -335,7 +306,7 @@ function DigitalCredentialPass({ cert }: { cert: Certificate }) {
               href={cert.credentialUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-black transition-all duration-300 hover:bg-[#f4d1a0] hover:shadow-[0_0_20px_rgba(244,209,160,0.4)] active:scale-95"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#1D1D1D] transition-all duration-300 hover:bg-[#f4d1a0] hover:shadow-[0_0_20px_rgba(244,209,160,0.4)] active:scale-95"
             >
               <span>Verify On Registry</span>
               <FiExternalLink size={12} />
@@ -397,18 +368,8 @@ export function CertificatesSection() {
     <section
       ref={sectionRef}
       id="certificates"
-      className="relative bg-[#09090b] px-6 py-24 md:px-10 overflow-hidden scroll-mt-24"
+      className="relative px-6 py-24 md:px-10 overflow-hidden scroll-mt-24"
     >
-      {/* Background ambient lighting */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div
-          className="absolute top-1/3 left-1/2 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[200px] transition-colors duration-1000"
-          style={{ backgroundColor: `${activeCert.badgeColor}15` }}
-        />
-        <div className="absolute top-2/3 right-10 h-[500px] w-[500px] rounded-full bg-amber-500/5 blur-[180px]" />
-        <div className="absolute bottom-10 left-10 h-[480px] w-[480px] rounded-full bg-violet-600/5 blur-[180px]" />
-      </div>
-
       <div className="relative mx-auto max-w-7xl">
         {/* ============================================================ */}
         {/* 1. SECTION HEADER                                            */}
@@ -456,7 +417,7 @@ export function CertificatesSection() {
               onClick={() => setViewMode("pass")}
               className={`flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold tracking-wide transition-all duration-300 cursor-pointer ${
                 viewMode === "pass"
-                  ? "bg-[#f4d1a0] text-black font-bold shadow-md shadow-[#f4d1a0]/25"
+                  ? "bg-[#f4d1a0] text-[#1D1D1D] font-bold shadow-md shadow-[#f4d1a0]/25"
                   : "text-zinc-400 hover:text-white"
               }`}
             >
@@ -467,7 +428,7 @@ export function CertificatesSection() {
               onClick={() => setViewMode("grid")}
               className={`flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold tracking-wide transition-all duration-300 cursor-pointer ${
                 viewMode === "grid"
-                  ? "bg-[#f4d1a0] text-black font-bold shadow-md shadow-[#f4d1a0]/25"
+                  ? "bg-[#f4d1a0] text-[#1D1D1D] font-bold shadow-md shadow-[#f4d1a0]/25"
                   : "text-zinc-400 hover:text-white"
               }`}
             >

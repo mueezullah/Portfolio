@@ -60,27 +60,20 @@ export function EducationSection() {
     <section
       ref={sectionRef}
       id="education"
-      className="relative bg-[#121315] px-6 py-24 md:px-10 scroll-mt-24"
+      className="relative px-6 py-24 md:px-10 scroll-mt-24"
     >
-      {/* Decorative blobs */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute left-1/3 top-0 h-[350px] w-[350px] rounded-full bg-violet-600/6 blur-[120px]" />
-        <div className="absolute right-1/4 bottom-0 h-[300px] w-[300px] rounded-full bg-amber-500/5 blur-[100px]" />
-      </div>
-
       <div className="relative mx-auto max-w-7xl">
         {/* Header */}
-        <div className="mb-16 flex flex-col gap-3">
-          <p className="text-xs font-medium uppercase tracking-[0.32em] text-[#f4d1a0]">
-            Education & Achievements
-          </p>
-          <h2 className="text-4xl font-semibold tracking-[-0.05em] text-white md:text-6xl">
-            Academic journey.
-          </h2>
+        <div className="mb-16 flex w-full select-none flex-col items-center justify-center">
+          <div className="projects-name-container w-full overflow-hidden">
+            <h2 className="whitespace-nowrap text-center font-outfit text-[5.1vw] font-black uppercase leading-none tracking-[-0.05em] text-white sm:text-[5.2vw] lg:text-[clamp(3.1rem,5.1vw,4.5rem)]">
+              Education &amp; Achievements
+            </h2>
+          </div>
           {/* Scroll-Linked Word Highlight */}
           <p
             ref={narrativeRef}
-            className="mt-2 max-w-lg text-base leading-7 text-zinc-300 font-light"
+            className="mt-5 max-w-2xl text-center text-base leading-7 text-zinc-300 font-light"
           >
             {narrativeText.split(" ").map((word, wIdx) => (
               <span
@@ -156,9 +149,6 @@ export function EducationSection() {
                   key={idx}
                   className="group relative overflow-hidden rounded-[20px] border border-white/10 bg-[#282828] p-6 backdrop-blur-sm transition-all duration-300 hover:border-white/20 hover:bg-[#303030]"
                 >
-                  {/* Glow accent */}
-                  <div className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[#f4d1a0]/5 blur-2xl transition-all duration-500 group-hover:bg-[#f4d1a0]/10" />
-
                   <div className="mb-4 flex items-start justify-between gap-4">
                     <span className="text-3xl">{item.icon}</span>
                     <span className="flex items-center gap-1.5 text-xs text-zinc-500">
