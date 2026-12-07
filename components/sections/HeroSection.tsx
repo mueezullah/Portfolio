@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { FiGithub, FiLinkedin } from "react-icons/fi";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -16,77 +17,96 @@ export function HeroSection() {
   const imageWrapRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
+    const heroEl = heroRef.current;
+    const runway = document.querySelector("[data-hero-runway]") as HTMLElement | null;
+    const heroWrapper = heroEl?.closest("[data-fixed-hero]") as HTMLElement | null;
+    if (!heroEl || !runway) return;
+
     const ctx = gsap.context(() => {
-      const heroTL = gsap.timeline({
-        scrollTrigger: {
-          trigger: heroRef.current,
-          start: "top top",
-          end: "+=220%",
-          scrub: true,
-          pin: true,
-          anticipatePin: 1,
-        },
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const getExpandedWidth = () => {
+          const pad = window.innerWidth >= 768 ? 140 : 64;
+          return `${Math.min(window.innerWidth - pad, 1120)}px`;
+        };
+
+        const heroTL = gsap.timeline({
+          scrollTrigger: {
+            trigger: runway,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.6,
+            invalidateOnRefresh: true,
+          },
+        });
+
+        heroTL
+          .to(
+            ".hero-content",
+            {
+              opacity: 0,
+              y: -90,
+              duration: 1,
+              ease: "power3.inOut",
+            },
+            0,
+          )
+          .to(
+            imageWrapRef.current,
+            {
+              width: getExpandedWidth,
+              height: "82vh",
+              top: "50%",
+              left: "50%",
+              xPercent: -50,
+              yPercent: -50,
+              scale: 1,
+              borderRadius: 24,
+              opacity: 1,
+              duration: 1.2,
+              ease: "power3.inOut",
+            },
+            0,
+          )
+          .to(
+            ".hero-corner",
+            {
+              opacity: 1,
+              duration: 0.7,
+              ease: "power2.out",
+            },
+            0.5,
+          )
+          .to(
+            imageWrapRef.current,
+            {
+              scale: 0.3,
+              top: "15%",
+              opacity: 0,
+              borderRadius: 28,
+              duration: 1.6,
+              ease: "power2.inOut",
+            },
+            1.2,
+          );
       });
 
-      heroTL
-        .to(
-          ".hero-content",
-          {
-            opacity: 0,
-            y: -90,
-            duration: 1,
-            ease: "power3.inOut",
-          },
-          0,
-        )
-        .to(
-          imageWrapRef.current,
-          {
-            width: "100vw",
-            height: "100vh",
-            top: "50%",
-            left: "50%",
-            xPercent: -50,
-            yPercent: -50,
-            scale: 1,
-            borderRadius: 0,
-            opacity: 1,
-            ease: "power3.inOut",
-          },
-          0,
-        )
-        .to(
-          ".hero-corner",
-          {
-            opacity: 1,
-            duration: 1,
-            ease: "power3.inOut",
-          },
-          0,
-        );
+      const syncHeroVisibility = (covered: boolean) => {
+        if (!heroWrapper) return;
+        heroWrapper.style.visibility = covered ? "hidden" : "visible";
+        heroWrapper.style.pointerEvents = covered ? "none" : "auto";
+      };
 
-      gsap.to(titleRef.current, {
-        opacity: 0.18,
-        duration: 1,
-        ease: "power3.inOut",
-        scrollTrigger: {
-          trigger: heroRef.current,
-          start: "top 20%",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
-
-      gsap.to(subtitleRef.current, {
-        opacity: 0.18,
-        y: 16,
-        duration: 1,
-        ease: "power3.inOut",
-        scrollTrigger: {
-          trigger: heroRef.current,
-          start: "top 20%",
-          end: "bottom top",
-          scrub: true,
+      ScrollTrigger.create({
+        trigger: runway,
+        start: "bottom -150px",
+        end: "bottom -150px",
+        onEnter: () => syncHeroVisibility(true),
+        onLeaveBack: () => syncHeroVisibility(false),
+        onRefresh: (self) => {
+          const rect = runway.getBoundingClientRect();
+          syncHeroVisibility(rect.bottom <= -150 || self.progress >= 1);
         },
       });
     }, heroRef);
@@ -97,10 +117,9 @@ export function HeroSection() {
   return (
     <section
       ref={heroRef}
-      id="home"
-      className="relative isolate flex h-screen items-end justify-center overflow-hidden bg-[#0a0a0a]"
+      className="relative z-10 isolate flex h-screen w-full items-end justify-center overflow-hidden bg-transparent"
     >
-      <div className="container relative z-30 mx-auto w-full max-w-7xl px-4 sm:px-6 md:px-8">
+      <div className="container pointer-events-none relative z-30 mx-auto w-full max-w-7xl px-4 sm:px-6 md:px-8">
         <div className="hero-content pb-[10vh] text-center sm:pb-[12vh]">
           <h1
             ref={titleRef}
@@ -125,7 +144,8 @@ export function HeroSection() {
       >
         <img
           src={portraitImage}
-          alt="Portrait"
+          alt="piv"
+        
           className="h-full w-full scale-[1.05] object-cover object-top"
         />
 
@@ -134,9 +154,11 @@ export function HeroSection() {
             <h3 className="text-[1.1rem] font-semibold leading-none tracking-[-0.04em] text-white sm:text-[1.5rem] md:text-[2rem]">
               About Me
             </h3>
-            <p className="mt-2 text-[0.7rem] leading-5 text-zinc-200 sm:text-sm sm:leading-6 md:mt-4 md:text-base md:leading-7">
-              Full-Stack Developer & CS student at Qurtuba University. CGPA 3.89.
-            </p>
+            <div className="mt-2 space-y-1 text-[0.7rem] leading-5 text-zinc-200 sm:text-sm sm:leading-6 md:mt-4 md:text-base md:leading-7">
+              <p>I&apos;m Mueez Ullah</p>
+              <p>BSCS | CGPA (3.93)</p>
+              <p>Lahore/Islamabad, Pakistan</p>
+            </div>
           </div>
 
           <div className="hero-corner absolute bottom-[10%] left-[3%] max-w-[160px] opacity-0 sm:bottom-[3%] sm:max-w-[220px] md:max-w-[260px]">
@@ -144,7 +166,7 @@ export function HeroSection() {
               What I Do
             </h3>
             <p className="mt-2 text-[0.7rem] leading-5 text-zinc-200 sm:text-sm sm:leading-6 md:mt-4 md:text-base md:leading-7">
-              Full-Stack Web Dev / UI/UX Design / Cloud & DevOps / DSA
+              Software Engineering / Full-Stack Development / Frontend &amp; Backend Systems / Cloud &amp; DevOps
             </p>
           </div>
 
@@ -153,9 +175,9 @@ export function HeroSection() {
               Contact Me
             </h3>
             <div className="mt-2 space-y-1 text-right text-[0.68rem] leading-5 text-zinc-200 sm:mt-3 sm:space-y-2 sm:text-sm sm:leading-6 md:mt-4 md:text-base md:leading-7">
-              <p>Peshawar, Pakistan</p>
-              <p>mueezullahip8@gmail.com</p>
-              <p>Ezitech Intern</p>
+              <p>mueezz.ullah@gmail.com</p>
+              <p>+92 319 215 8819</p>
+              <p>Open to Full-Stack Roles</p>
             </div>
           </div>
 
@@ -163,33 +185,31 @@ export function HeroSection() {
             <h3 className="text-right text-[1.1rem] font-semibold leading-none tracking-[-0.04em] text-white sm:text-[1.5rem] md:text-[2rem]">
               Find Me On
             </h3>
-            <div className="mt-2 flex justify-end gap-2 sm:mt-3 sm:gap-3 md:mt-4">
+            <div className="mt-2 flex flex-wrap justify-end gap-2 sm:mt-3 sm:gap-2.5 md:mt-4">
               {[
                 {
-                  label: "GH",
+                  label: "GitHub",
+                  Icon: FiGithub,
                   href: "https://github.com/mueezullah",
-                  title: "GitHub",
+                  title: "GitHub — github.com/mueezullah",
                 },
                 {
-                  label: "in",
+                  label: "LinkedIn",
+                  Icon: FiLinkedin,
                   href: "https://linkedin.com/in/mueezullah",
-                  title: "LinkedIn",
+                  title: "LinkedIn — linkedin.com/in/mueezullah",
                 },
-                {
-                  label: "@",
-                  href: "mailto:mueezullah@gmail.com",
-                  title: "Email",
-                },
-              ].map((item) => (
+              ].map(({ label, Icon, href, title }) => (
                 <a
-                  key={item.label}
-                  href={item.href}
-                  target={item.href.startsWith("mailto") ? "_self" : "_blank"}
+                  key={label}
+                  href={href}
+                  target="_blank"
                   rel="noopener noreferrer"
-                  title={item.title}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-white text-[0.65rem] font-bold text-[#111214] transition-all duration-200 hover:bg-[#f4d1a0] hover:scale-110 sm:h-9 sm:w-9 sm:text-xs md:h-11 md:w-11 md:text-sm"
+                  title={title}
+                  className="pointer-events-auto inline-flex items-center gap-1.5 rounded-lg bg-white px-2.5 py-1.5 text-[0.65rem] font-bold text-[#111214] transition-all duration-200 hover:bg-[#f4d1a0] hover:scale-105 sm:px-3 sm:py-2 sm:text-xs md:px-3.5 md:py-2 md:text-sm"
                 >
-                  {item.label}
+                  <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                  <span>{label}</span>
                 </a>
               ))}
             </div>
