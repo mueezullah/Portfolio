@@ -11,7 +11,6 @@ import {
   FiBook,
   FiTrendingUp,
   FiActivity,
-  FiAward,
   FiFileText,
 } from "react-icons/fi";
 
@@ -273,8 +272,8 @@ export function Navbar() {
               href="#contact"
               className="relative overflow-hidden group inline-flex items-center rounded-full border px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] transition-all duration-300 sm:px-4 sm:py-2.5 sm:text-[10px] md:px-5 md:py-2.5 md:text-[11px] md:tracking-[0.2em]"
               style={{
-                backgroundColor: "#ffffff",
-                color: "#1D1D1D",
+                backgroundColor: useDarkInk ? "#1D1D1D" : "#ffffff",
+                color: useDarkInk ? "#ffffff" : "#1D1D1D",
                 borderColor: useDarkInk
                   ? "rgba(113,113,122,0.45)"
                   : "rgba(161,161,170,0.5)",

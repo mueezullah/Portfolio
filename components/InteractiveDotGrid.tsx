@@ -164,6 +164,12 @@ export function InteractiveDotGrid({ className = "fixed inset-0" }: InteractiveD
       const rect = container.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
+      const pointerTarget = document.elementFromPoint(e.clientX, e.clientY);
+      const isOverComponent = Boolean(
+        pointerTarget?.closest(
+          "[data-site-navbar], nav, button, input, textarea, select, [role='button'], [class*='card'], [class*='box'], [class*='rounded'], #contact form, #education",
+        ),
+      );
 
       if (currentX < -5000) {
         currentX = x;
@@ -172,6 +178,16 @@ export function InteractiveDotGrid({ className = "fixed inset-0" }: InteractiveD
 
       targetX = x;
       targetY = y;
+
+      if (isOverComponent) {
+        targetIntensity = 0;
+        intensity = 0;
+        if (idleTimer) clearTimeout(idleTimer);
+        draw();
+        startLoop();
+        return;
+      }
+
       targetIntensity = 1;
 
       if (idleTimer) clearTimeout(idleTimer);

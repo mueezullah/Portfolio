@@ -22,12 +22,21 @@ const greetings = [
 
 export function LoadingScreen() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isFading, setIsFading] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
 
   useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     const wordTimer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % greetings.length);
     }, 180);
+
+    const fadeTimer = setTimeout(() => {
+      setIsFading(true);
+      document.body.style.overflow = prevOverflow;
+    }, 2400);
 
     const hideTimer = setTimeout(() => {
       setIsVisible(false);
@@ -35,7 +44,9 @@ export function LoadingScreen() {
 
     return () => {
       clearInterval(wordTimer);
+      clearTimeout(fadeTimer);
       clearTimeout(hideTimer);
+      document.body.style.overflow = prevOverflow;
     };
   }, []);
 
@@ -45,7 +56,9 @@ export function LoadingScreen() {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#09090b] text-white transition-opacity duration-700 ease-out"
+      className={`fixed inset-0 z-[100] flex items-center justify-center bg-[#09090b] text-white transition-opacity duration-600 ease-out ${
+        isFading ? "pointer-events-none opacity-0" : "opacity-100"
+      }`}
       aria-live="polite"
     >
       <div className="flex flex-col items-center justify-center text-center">

@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Mueez Ullah — Full-Stack Developer & Software Engineer",
   description:
-    "Portfolio of Mueez Ullah — a Full-Stack Developer and CS student (CGPA 3.89) specialising in React, Next.js, Node.js, PostgreSQL, and cloud deployments. Available for freelance and full-time roles.",
+    "Portfolio of Mueez Ullah — a Full-Stack Developer and CS student (CGPA 3.93) specialising in React, Next.js, Node.js, PostgreSQL, and cloud deployments. Available for freelance and full-time roles.",
   keywords: [
     "Mueez Ullah",
     "Full-Stack Developer",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
       "Full-Stack Developer specialising in React, Next.js, Node.js, and cloud infrastructure. Passionate about building scalable, high-performance web applications.",
     images: [
       {
-        url: "/Mueez.PNG", // placed in /public
+        url: "/Mueez.jpeg", // placed in /public
         width: 1200,
         height: 630,
         alt: "Mueez Ullah — Full-Stack Developer",
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     title: "Mueez Ullah — Full-Stack Developer",
     description:
       "React, Next.js, Node.js & cloud developer. Check out my portfolio.",
-    images: ["/Mueez.PNG"],
+    images: ["/Mueez.jpeg"],
   },
   robots: {
     index: true,

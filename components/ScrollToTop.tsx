@@ -6,14 +6,7 @@ import { FiArrowUp } from "react-icons/fi";
 export function ScrollToTop() {
   const [isVisible, setIsVisible] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
-
-  const toggleVisibility = () => {
-    if (window.scrollY > 300) {
-      setIsVisible(true);
-    } else {
-      setIsVisible(false);
-    }
-  };
+  const [isOverLight, setIsOverLight] = useState(false);
 
   const scrollToTop = () => {
     window.scrollTo({
@@ -23,17 +16,44 @@ export function ScrollToTop() {
   };
 
   useEffect(() => {
-    const updateViewport = () => {
-      setIsMobile(window.innerWidth < 768);
+    let rafId: number | null = null;
+
+    const updateState = () => {
+      rafId = null;
+      const mobile = window.innerWidth < 768;
+      setIsMobile(mobile);
+      setIsVisible(window.scrollY > 300);
+
+      const btnMidY = window.innerHeight - (mobile ? 100 : 56);
+      const workEl = document.getElementById("work");
+      const contactEl = document.getElementById("contact");
+
+      const overWork = workEl
+        ? (() => {
+            const r = workEl.getBoundingClientRect();
+            return r.top <= btnMidY && r.bottom >= btnMidY;
+          })()
+        : false;
+      const overFooter = contactEl
+        ? contactEl.getBoundingClientRect().bottom <= btnMidY
+        : false;
+
+      setIsOverLight(overWork || overFooter);
     };
 
-    updateViewport();
-    window.addEventListener("scroll", toggleVisibility);
-    window.addEventListener("resize", updateViewport);
+    const onScrollOrResize = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(updateState);
+    };
+
+    updateState();
+    window.addEventListener("scroll", onScrollOrResize, { passive: true });
+    window.addEventListener("resize", onScrollOrResize, { passive: true });
 
     return () => {
-      window.removeEventListener("scroll", toggleVisibility);
-      window.removeEventListener("resize", updateViewport);
+      window.removeEventListener("scroll", onScrollOrResize);
+      window.removeEventListener("resize", onScrollOrResize);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
     };
   }, []);
 
@@ -42,23 +62,13 @@ export function ScrollToTop() {
       {isVisible && (
         <button
           onClick={scrollToTop}
-          className={`fixed z-40 inline-flex items-center justify-center rounded-full border transition-all duration-300 hover:scale-110 active:scale-95 ${
-            isMobile ? "bottom-20 right-4 h-10 w-10 p-0 shadow-lg" : "bottom-8 right-8 h-12 w-12 p-3"
+          className={`fixed z-40 inline-flex items-center justify-center rounded-full border transition-all duration-300 hover:scale-110 hover:border-[#f4d1a0] hover:bg-[#f4d1a0] hover:text-[#1D1D1D] active:scale-95 cursor-pointer ${
+            isMobile ? "bottom-20 right-4 h-10 w-10 p-0 shadow-lg" : "bottom-8 right-8 h-12 w-12 p-3 shadow-lg"
+          } ${
+            isOverLight
+              ? "border-[#1D1D1D]/20 bg-[#1D1D1D] text-white"
+              : "border-white/20 bg-white text-[#1D1D1D]"
           }`}
-          style={{
-            borderColor: "rgba(255, 255, 255, 0.2)",
-            backgroundColor: "rgba(255, 255, 255, 0.08)",
-            color: "#ffffff",
-            backdropFilter: "blur(12px)",
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.backgroundColor = "rgba(244, 209, 160, 0.2)";
-            e.currentTarget.style.borderColor = "#f4d1a0";
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.backgroundColor = "rgba(255, 255, 255, 0.05)";
-            e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.2)";
-          }}
           aria-label="Scroll to top"
         >
           <FiArrowUp size={isMobile ? 14 : 24} />

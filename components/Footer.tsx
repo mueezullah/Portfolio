@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useAtmosphere } from "@/lib/animations";
-import { FiArrowUpRight } from "react-icons/fi";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -113,10 +113,10 @@ export function Footer() {
           // The spacer is the scroll runway that reveals the footer
           // Animation starts when the spacer enters the viewport (= contact
           // section's bottom edge reaches the viewport bottom) and finishes
-          // just before the bottom of the spacer reaches the viewport bottom.
+          // right at the bottom of the page so scrolling back reacts immediately.
           triggerTarget = spacer;
           triggerStart = "top bottom";
-          triggerEnd = "95% bottom";
+          triggerEnd = "bottom bottom";
         } else if (contactEl) {
           triggerTarget = contactEl;
           triggerStart = "bottom bottom";
@@ -132,7 +132,7 @@ export function Footer() {
             trigger: triggerTarget,
             start: triggerStart,
             end: triggerEnd,
-            scrub: 0.8,
+            scrub: 0.15,
             invalidateOnRefresh: true,
           },
         });
@@ -146,7 +146,7 @@ export function Footer() {
           {
             x: 0,
             opacity: 1,
-            ease: "power2.out",
+            ease: "none",
           },
           0
         );
@@ -160,7 +160,7 @@ export function Footer() {
           {
             x: 0,
             opacity: 1,
-            ease: "power2.out",
+            ease: "none",
           },
           0
         );
@@ -203,47 +203,42 @@ export function Footer() {
       {/* ── thin top rule ── */}
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-black/10 to-transparent" />
 
-      <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 md:px-10">
-        {/* ══════════════════════════════════════
-            PART 1 — Invitation headline block
-        ══════════════════════════════════════ */}
-        <div className="border-b border-black/10 py-8 sm:py-10 md:py-12">
-          {/* overline */}
-          <p className="mb-4 sm:mb-6 font-mono text-[11px] uppercase tracking-[0.3em] text-zinc-500">
-            Available for new projects
-          </p>
+      {/* ══════════════════════════════════════
+          PART 1 — Split Body: Left Image / Right Content
+      ══════════════════════════════════════ */}
+      <div className="relative flex-1 grid grid-cols-1 md:grid-cols-2 border-b border-black/10 min-h-0">
+        {/* Left: Clean full-bleed image */}
+        <div className="relative min-h-[260px] sm:min-h-[340px] md:min-h-0 w-full overflow-hidden bg-[#EAEAEA]">
+          <Image
+            src="/Mueez.jpeg"
+            alt="Mueez Ullah"
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="object-cover object-top"
+            priority
+          />
+        </div>
 
-          {/* Big editorial headline */}
-          <h2 className="font-outfit text-[11vw] font-black uppercase leading-[0.9] tracking-[-0.04em] text-[#1D1D1D] sm:text-[9vw] md:text-[8vw] lg:text-[7vw]">
+        {/* Right: Editorial invitation headline */}
+        <div className="flex flex-col justify-center px-6 py-10 sm:px-10 sm:py-12 md:px-12 lg:px-16">
+          <h2 className="font-outfit text-[11.5vw] font-black uppercase leading-[0.88] tracking-[-0.04em] text-[#1D1D1D] sm:text-[8.5vw] md:text-[5.4vw] lg:text-[5.2vw]">
             Skip the
             <br />
-            <span className="text-[#c47e2a]">Hesitation.</span>
+            Hesitation.
             <br />
             Come{" "}
             <span className="font-serif-italic font-normal italic normal-case tracking-normal">
               Say hi.
             </span>
           </h2>
-
-          {/* Sub-copy */}
-          <p className="mt-6 sm:mt-8 max-w-md text-base font-light leading-7 text-zinc-500 sm:text-lg">
-            Building thoughtful digital products and meaningful collaborations.
-            If you have an idea — let&apos;s make it real.
-          </p>
-
-          {/* Primary email CTA */}
-          <a
-            href="mailto:mueezullahip8@gmail.com"
-            className="group mt-8 sm:mt-10 inline-flex items-center gap-3 border-b border-black/25 pb-1 font-mono text-sm uppercase tracking-[0.2em] text-zinc-700 transition-colors duration-300 hover:border-[#f4d1a0] hover:text-[#f4d1a0] sm:text-base"
-          >
-            mueezullahip8@gmail.com
-            <FiArrowUpRight
-              size={16}
-              className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            />
-          </a>
         </div>
+      </div>
 
+      {/* Copyright row below the divider line, above Mueez Ullah */}
+      <div className="flex w-full justify-end px-6 pt-3 pb-1 sm:px-10 md:px-12 lg:px-16">
+        <p className="font-outfit text-sm sm:text-base font-light leading-relaxed text-zinc-500">
+          &copy; {new Date().getFullYear()} Mueez Ullah. All rights reserved.
+        </p>
       </div>
 
       {/* ══════════════════════════════════════
@@ -254,7 +249,7 @@ export function Footer() {
         aria-label="Mueez Ullah"
         className="relative w-full overflow-hidden flex items-end justify-center select-none mt-auto pt-2"
       >
-        <div className="flex items-center justify-center gap-[0.18em] whitespace-nowrap leading-[0.82] font-outfit font-black uppercase tracking-[-0.04em] text-[clamp(2.5rem,12.2vw,12.5rem)] text-[#1D1D1D] px-2">
+        <div className="flex items-center justify-center gap-[0.18em] whitespace-nowrap leading-[0.82] font-outfit font-black uppercase tracking-[-0.04em] text-[clamp(2.25rem,11vw,11rem)] text-[#1D1D1D] px-2">
           <span
             ref={leftRef}
             aria-hidden="true"

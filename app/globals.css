@@ -50,6 +50,25 @@
   font-style: italic;
 }
 
+.experience-heading-container {
+  position: relative;
+  perspective: 900px;
+}
+
+.experience-heading {
+  padding-block: 0.08em;
+  margin-block: -0.08em;
+  isolation: isolate;
+  transform-style: preserve-3d;
+}
+
+.experience-heading-letter {
+  display: inline-block;
+  transform-origin: center 72%;
+  will-change: transform, opacity, filter;
+  backface-visibility: hidden;
+}
+
 /* ═══════════════════════════════════════════════
    GLOBAL RESETS & BASE STYLES
 ═══════════════════════════════════════════════ */

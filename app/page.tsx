@@ -1,3 +1,4 @@
+import { LoadingScreen } from "@/components/LoadingScreen";
 import { Navbar } from "@/components/Navbar";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { HeroSection } from "@/components/sections/HeroSection";
@@ -13,9 +14,19 @@ import { InteractiveDotGrid } from "@/components/InteractiveDotGrid";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { SmoothScroll } from "@/components/SmoothScroll";
 
+function SectionDivider({ className = "" }: { className?: string }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`h-px w-full bg-gradient-to-r from-transparent via-[#f4d1a0]/35 to-transparent ${className}`}
+    />
+  );
+}
+
 export default function Home() {
   return (
     <>
+      <LoadingScreen />
       <SmoothScroll />
       {/* ─────────────────────────────────────────────────────────────
           1. FIXED HERO (stays fixed at the top behind the page)
@@ -76,6 +87,8 @@ export default function Home() {
         <main className="relative z-10">
           {/* 2. Marquee scroller */}
           <MarqueeSection />
+
+          <SectionDivider />
 
           {/* 3. Skills */}
           <SkillsSection />

@@ -11,7 +11,7 @@ export const GlowBox = ({ color, icon, title }: TGlowBox) => {
     <div className="group relative flex flex-col items-center justify-center">
       {/* Tooltip Title */}
       {title && (
-        <div className="absolute bottom-full mb-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200 ease-in-out px-3 py-1.5 text-[0.8rem] font-medium whitespace-nowrap bg-white text-black rounded-full shadow-lg pointer-events-none select-none z-20">
+        <div className="absolute bottom-full mb-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200 ease-in-out px-3 py-1.5 text-[0.8rem] font-semibold whitespace-nowrap bg-white text-black rounded-full shadow-lg pointer-events-none select-none z-20">
           {title}
         </div>
       )}
