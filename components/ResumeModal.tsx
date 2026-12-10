@@ -40,11 +40,12 @@ const SKILLS = [
 
 const PROJECTS = [
   {
-    title: "AI-Resume Analyzer | React Router, Tailwind, Puter.js, Zustand",
-    date: "Aug - 2025",
+    title: "Send Flow | Node.js, Express, TypeScript, PostgreSQL, Redis, Socket.io",
+    date: "Oct – 2026 to Dec - 2026",
     bullets: [
-      "Built a web application using React Router, Tailwind, Zustand, and Puter.js to analyze resumes for ATS compatibility, generating scores and actionable feedback on content, keywords, and structure",
-      "Interactive UI to help users optimize resume content and improve interview shortlisting outcomes",
+      "Building a bulk email outreach app using React, TypeScript, Node.js, Express, and PostgreSQL allowing users to send personalized campaigns with PDF resume attachments via their own Gmail accounts.",
+      "Designed a BullMQ and Redis job queue that sends emails with random delays, retries, and pause/resume/cancel, with live progress through Socket.io.",
+      "Implemented open tracking, unsubscribe, and automatic bounce blacklisting, plus per-plan send limits to protect users' Gmail reputation.",
     ],
   },
   {
@@ -58,12 +59,11 @@ const PROJECTS = [
     ],
   },
   {
-    title: "Send Flow | Node.js, Express, TypeScript, PostgreSQL, Redis, Socket.io",
-    date: "Oct – 2026 to Dec - 2026",
+    title: "AI-Resume Analyzer | React Router, Tailwind, Puter.js, Zustand",
+    date: "Aug - 2025",
     bullets: [
-      "Building a bulk email outreach app using React, TypeScript, Node.js, Express, and PostgreSQL allowing users to send personalized campaigns with PDF resume attachments via their own Gmail accounts.",
-      "Designed a BullMQ and Redis job queue that sends emails with random delays, retries, and pause/resume/cancel, with live progress through Socket.io.",
-      "Implemented open tracking, unsubscribe, and automatic bounce blacklisting, plus per-plan send limits to protect users' Gmail reputation.",
+      "Built a web application using React Router, Tailwind, Zustand, and Puter.js to analyze resumes for ATS compatibility, generating scores and actionable feedback on content, keywords, and structure",
+      "Interactive UI to help users optimize resume content and improve interview shortlisting outcomes",
     ],
   },
 ];
