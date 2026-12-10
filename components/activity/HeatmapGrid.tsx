@@ -17,8 +17,6 @@ export interface HeatmapCellData {
 interface HeatmapGridProps<T extends HeatmapCellData> {
   days: T[];
   unitLabel: string;
-  selectedDate: string | null;
-  onSelectDay: (day: T) => void;
   replayNonce: number;
   onReplayCounter?: (count: number | null) => void;
 }
@@ -65,8 +63,6 @@ function formatDateDisplay(dateStr: string): string {
 function HeatmapGridInner<T extends HeatmapCellData>({
   days,
   unitLabel,
-  selectedDate,
-  onSelectDay,
   replayNonce,
   onReplayCounter,
 }: HeatmapGridProps<T>) {
@@ -215,11 +211,15 @@ function HeatmapGridInner<T extends HeatmapCellData>({
     let runningSum = 0;
 
     const tick = (now: number) => {
-      const progress = Math.min(1, (now - start) / duration);
-      const targetIdx = Math.floor(progress * orderedDays.length);
+      const progress = Math.min(1, Math.max(0, (now - start) / duration));
+      const targetIdx = Math.min(
+        orderedDays.length,
+        Math.max(lastRevealed, Math.floor(progress * orderedDays.length))
+      );
 
       for (let i = lastRevealed; i < targetIdx; i++) {
         const item = orderedDays[i];
+        if (!item) continue;
         runningSum += item.count;
         const btn = cellRefs.current.get(item.dateStr);
         if (btn) {
@@ -340,9 +340,7 @@ function HeatmapGridInner<T extends HeatmapCellData>({
             <div className="flex gap-[3px]">
               {weeks.map((week, wIdx) => (
                 <div key={wIdx} className="flex flex-col gap-[3px]">
-                  {week.map((day) => {
-                    const isSelected = selectedDate === day.dateStr;
-                    return (
+                  {week.map((day) => (
                       <button
                         key={day.dateStr}
                         type="button"
@@ -352,39 +350,44 @@ function HeatmapGridInner<T extends HeatmapCellData>({
                         }}
                         disabled={day.isFuture}
                         aria-label={`${day.count} ${unitLabel} on ${day.dateStr}`}
-                        onClick={() => {
-                          if (day.isFuture) return;
-                          onSelectDay(
-                            (day.raw || {
-                              date: day.dateStr,
-                              count: day.count,
-                              level: day.level,
-                            }) as T
-                          );
-                        }}
                         onMouseEnter={(e) => {
                           if (day.isFuture) return;
                           applyWave(day.w, day.d);
-                          const rect = e.currentTarget.getBoundingClientRect();
+                          const gridRect = gridRef.current?.getBoundingClientRect();
+                          if (!gridRect) return;
                           setTooltip({
                             date: day.dateStr,
                             count: day.count,
-                            x: rect.left + rect.width / 2,
-                            y: rect.top - 8,
+                            x: e.clientX - gridRect.left + 12,
+                            y: e.clientY - gridRect.top - 12,
                           });
+                        }}
+                        onMouseMove={(e) => {
+                          if (day.isFuture) return;
+                          const gridRect = gridRef.current?.getBoundingClientRect();
+                          if (!gridRect) return;
+                          setTooltip((prev) =>
+                            prev && prev.date === day.dateStr
+                              ? {
+                                  ...prev,
+                                  x: e.clientX - gridRect.left + 12,
+                                  y: e.clientY - gridRect.top - 12,
+                                }
+                              : {
+                                  date: day.dateStr,
+                                  count: day.count,
+                                  x: e.clientX - gridRect.left + 12,
+                                  y: e.clientY - gridRect.top - 12,
+                                }
+                          );
                         }}
                         className={`relative h-[11.5px] w-[11.5px] rounded-[2.5px] border transition-[transform,opacity,box-shadow] duration-150 will-change-transform ${
                           day.isFuture
                             ? "cursor-default border-transparent bg-white/[0.02] opacity-25"
-                            : `cursor-pointer ${LEVEL_CLASSES[day.level]}`
-                        } ${
-                          isSelected
-                            ? "ring-2 ring-white ring-offset-1 ring-offset-[#0a0a0a]"
-                            : ""
+                            : `cursor-default ${LEVEL_CLASSES[day.level]}`
                         }`}
                       />
-                    );
-                  })}
+                  ))}
                 </div>
               ))}
             </div>
@@ -395,7 +398,7 @@ function HeatmapGridInner<T extends HeatmapCellData>({
       {/* Hover tooltip */}
       {tooltip && (
         <div
-          className="pointer-events-none fixed z-50 -translate-x-1/2 -translate-y-full rounded-xl border border-white/15 bg-zinc-950/95 px-3 py-1.5 text-xs text-white shadow-xl backdrop-blur-md"
+          className="pointer-events-none absolute z-50 -translate-y-full whitespace-nowrap rounded-xl border border-white/15 bg-zinc-950/95 px-3 py-1.5 text-xs text-white shadow-xl backdrop-blur-md"
           style={{ left: `${tooltip.x}px`, top: `${tooltip.y}px` }}
         >
           <div className="font-semibold text-[#39d353]">
@@ -409,8 +412,7 @@ function HeatmapGridInner<T extends HeatmapCellData>({
       )}
 
       {/* Legend */}
-      <div className="mt-3 flex items-center justify-between text-[11px] text-zinc-500">
-        <span className="font-mono">Click any day for details</span>
+      <div className="mt-3 flex items-center justify-end text-[11px] text-zinc-500">
         <div className="flex items-center gap-1.5">
           <span>Less</span>
           {([0, 1, 2, 3, 4] as const).map((lvl) => (

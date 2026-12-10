@@ -22,9 +22,16 @@ export function DifficultyRing({ total, easy, medium, hard }: DifficultyRingProp
   const hardLen = (hard / sum) * circumference;
 
   return (
-    <div className="flex items-center gap-5 rounded-2xl border border-white/10 bg-white/[0.02] p-4">
-      <div className="relative flex h-[128px] w-[128px] shrink-0 items-center justify-center">
-        <svg width={size} height={size} className="-rotate-90">
+    <div className="grid h-fit w-full max-w-[360px] self-start justify-self-start grid-cols-[112px_minmax(0,1fr)] items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.02] p-3 sm:gap-4 sm:p-4">
+      <div className="relative flex h-28 w-28 shrink-0 items-center justify-center">
+        <svg
+          width={size}
+          height={size}
+          viewBox={`0 0 ${size} ${size}`}
+          className="h-full w-full -rotate-90"
+          role="img"
+          aria-label={`Solved problems by difficulty: ${easy} easy, ${medium} medium, ${hard} hard`}
+        >
           <circle
             cx={size / 2}
             cy={size / 2}
@@ -69,7 +76,7 @@ export function DifficultyRing({ total, easy, medium, hard }: DifficultyRingProp
         </svg>
 
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-          <div className="text-2xl font-bold tracking-tight text-white">
+          <div className="text-xl font-bold tracking-tight text-white">
             <RollingNumber value={total} />
           </div>
           <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-400">
@@ -78,29 +85,33 @@ export function DifficultyRing({ total, easy, medium, hard }: DifficultyRingProp
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col gap-2 text-xs">
-        <div className="flex items-center justify-between">
-          <span className="inline-flex items-center gap-2 text-zinc-300">
-            <span className="h-2 w-2 rounded-full bg-emerald-400" />
-            Easy
-          </span>
-          <span className="font-mono font-semibold text-white">{easy}</span>
-        </div>
-        <div className="flex items-center justify-between">
-          <span className="inline-flex items-center gap-2 text-zinc-300">
-            <span className="h-2 w-2 rounded-full bg-[#f4d1a0]" />
-            Medium
-          </span>
-          <span className="font-mono font-semibold text-white">{medium}</span>
-        </div>
-        <div className="flex items-center justify-between">
-          <span className="inline-flex items-center gap-2 text-zinc-300">
-            <span className="h-2 w-2 rounded-full bg-rose-400" />
-            Hard
-          </span>
-          <span className="font-mono font-semibold text-white">{hard}</span>
-        </div>
+      <div className="grid min-w-0 justify-items-end gap-2">
+        <DifficultyStat label="Easy" value={easy} color="text-emerald-400" />
+        <DifficultyStat label="Medium" value={medium} color="text-amber-400" />
+        <DifficultyStat label="Hard" value={hard} color="text-rose-400" />
       </div>
+    </div>
+  );
+}
+
+function DifficultyStat({
+  label,
+  value,
+  color,
+}: {
+  label: string;
+  value: number;
+  color: string;
+}) {
+  return (
+    <div className="flex w-full max-w-[160px] min-w-0 flex-col items-center rounded-xl border border-white/[0.04] bg-white/[0.06] px-3 py-2 text-center">
+      <span className={`text-[11px] font-semibold sm:text-xs ${color}`}>{label}</span>
+      <span className="mt-0.5 whitespace-nowrap text-sm font-bold text-white">
+        {value}
+        <span className="ml-1 text-[10px] font-medium text-zinc-400">
+          solved
+        </span>
+      </span>
     </div>
   );
 }
