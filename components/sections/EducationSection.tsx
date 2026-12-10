@@ -1,18 +1,14 @@
-"use client";
-
-import { useRef } from "react";
 import { FiCalendar, FiAward } from "react-icons/fi";
 import { HiOutlineAcademicCap } from "react-icons/hi";
-import { useScrollWords, RollingNumber } from "@/lib/animations";
 
 const educationItems = [
   {
     degree: "B.S Computer Science",
     institution: "Qurtuba University of Science & Information Technology",
-    grade: "CGPA 3.89",
-    period: "Oct 2022 – Expected Oct 2026",
+    grade: "CGPA 3.93",
+    period: "Oct 2022 – Nov 2026",
     type: "University",
-    current: true,
+    current: false,
   },
   {
     degree: "FSc Pre-Engineering",
@@ -50,40 +46,39 @@ const achievements = [
 ];
 
 export function EducationSection() {
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const narrativeRef = useScrollWords<HTMLParagraphElement>();
-
-  const narrativeText =
-    "Strong foundations in computer science with consistent academic excellence and problem solving mastery.";
-
   return (
     <section
-      ref={sectionRef}
       id="education"
-      className="relative px-6 py-24 md:px-10 scroll-mt-24"
+      className="relative px-6 py-10 md:px-10 md:py-12 scroll-mt-24"
     >
       <div className="relative mx-auto max-w-7xl">
         {/* Header */}
-        <div className="mb-16 flex w-full select-none flex-col items-center justify-center">
+        <div className="mb-8 md:mb-10 flex w-full select-none flex-col items-center justify-center">
           <div className="projects-name-container w-full overflow-hidden">
-            <h2 className="whitespace-nowrap text-center font-outfit text-[5.1vw] font-black uppercase leading-none tracking-[-0.05em] text-white sm:text-[5.2vw] lg:text-[clamp(3.1rem,5.1vw,4.5rem)]">
-              Education &amp; Achievements
+            <h2
+              aria-label="Education & Achievements"
+              className="whitespace-nowrap text-center font-outfit text-[5.2vw] font-black uppercase leading-none tracking-[-0.05em] text-white lg:text-[clamp(2.6rem,5.2vw,5rem)]"
+            >
+              <span
+                aria-hidden="true"
+                className="inline-block"
+              >
+                Education
+              </span>{" "}
+              <span
+                aria-hidden="true"
+                className="inline-block"
+              >
+                &amp;
+              </span>{" "}
+              <span
+                aria-hidden="true"
+                className="inline-block"
+              >
+                Achievements
+              </span>
             </h2>
           </div>
-          {/* Scroll-Linked Word Highlight */}
-          <p
-            ref={narrativeRef}
-            className="mt-5 max-w-2xl text-center text-base leading-7 text-zinc-300 font-light"
-          >
-            {narrativeText.split(" ").map((word, wIdx) => (
-              <span
-                key={wIdx}
-                className="scroll-word inline-block mr-1.5 transition-opacity will-change-transform"
-              >
-                {word}
-              </span>
-            ))}
-          </p>
         </div>
 
         <div className="grid gap-10 lg:grid-cols-[1fr_1fr]">
@@ -104,15 +99,15 @@ export function EducationSection() {
                 >
                   {item.current && (
                     <span className="absolute right-4 top-4 flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-medium text-emerald-400">
-                      <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                       Current
                     </span>
                   )}
 
-                  <div className="mb-3 flex items-center gap-1.5 text-xs text-zinc-500">
+                  <div className="mb-3 flex items-center gap-1.5 text-xs text-zinc-400">
                     <FiCalendar size={11} />
                     <span>{item.period}</span>
-                    <span className="ml-1 rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[10px] text-zinc-500">
+                    <span className="ml-1 rounded-full border border-white/20 bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-zinc-200">
                       {item.type}
                     </span>
                   </div>
@@ -168,7 +163,7 @@ export function EducationSection() {
               {/* Stats card */}
               <div className="grid grid-cols-2 gap-4">
                 {[
-                  { value: "3.89", label: "CGPA", suffix: "" },
+                  { value: "3.93", label: "CGPA", suffix: "" },
                   { value: "84.6", label: "HEC Percentile", suffix: "%" },
                 ].map((stat) => (
                   <div
@@ -176,7 +171,7 @@ export function EducationSection() {
                     className="rounded-[20px] border border-white/10 bg-[#282828] p-5 text-center transition-all hover:border-[#f4d1a0]/20 hover:bg-[#303030]"
                   >
                     <div className="text-3xl font-black tracking-[-0.04em] text-white flex items-baseline justify-center">
-                      <RollingNumber value={stat.value} />
+                      {stat.value}
                       {stat.suffix && (
                         <span className="text-xl text-[#f4d1a0] ml-0.5">
                           {stat.suffix}

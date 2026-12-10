@@ -1,7 +1,11 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { MOTION } from "@/lib/animations/tokens";
 import { BiLogoTypescript, BiLogoPostgresql } from "react-icons/bi";
-import { DiMongodb, DiMsqlServer } from "react-icons/di";
+import { DiMongodb } from "react-icons/di";
 import {
   FaBootstrap,
   FaNodeJs,
@@ -20,7 +24,6 @@ import {
 } from "react-icons/fa";
 import {
   SiExpress,
-  SiFastify,
   SiMui,
   SiMysql,
   SiShadcnui,
@@ -71,7 +74,7 @@ const techs = [
     items: [
       { icon: <FaNodeJs size={24} />, color: "#339933", title: "Node.js" },
       { icon: <SiExpress size={24} />, color: "#FFFFFF", title: "Express" },
-      { icon: <SiFastify size={24} />, color: "#FFFFFF", title: "Fastify" },
+      // { icon: <SiFastify size={24} />, color: "#FFFFFF", title: "Fastify" },
       {
         icon: <BiLogoPostgresql size={24} />,
         color: "#336791",
@@ -79,11 +82,11 @@ const techs = [
       },
       { icon: <DiMongodb size={24} />, color: "#47A248", title: "MongoDB" },
       { icon: <SiMysql size={24} />, color: "#4479A1", title: "MySQL" },
-      {
-        icon: <DiMsqlServer size={24} />,
-        color: "#CC2927",
-        title: "SQL Server",
-      },
+      // {
+      //   icon: <DiMsqlServer size={24} />,
+      //   color: "#CC2927",
+      //   title: "SQL Server",
+      // },
       {
         icon: <SiPrisma size={24} />,
         color: "#5A67D8",
@@ -143,34 +146,230 @@ const techs = [
 ];
 
 export function SkillsSection() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const headingWrapRef = useRef<HTMLDivElement | null>(null);
+  const gridRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const wrap = headingWrapRef.current;
+    const grid = gridRef.current;
+    if (!wrap) return;
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    const ctx = gsap.context(() => {
+      const mm = gsap.matchMedia();
+      const letters = wrap.querySelectorAll<HTMLElement>(".skills-letter");
+      const accentRule = wrap.querySelector<HTMLElement>(".skills-accent-rule");
+      const cards = grid ? grid.querySelectorAll<HTMLElement>(".skill-card") : [];
+
+      mm.add("(prefers-reduced-motion: reduce)", () => {
+        gsap.set(letters, { yPercent: 0, rotateX: 0, opacity: 1 });
+        if (accentRule) gsap.set(accentRule, { scaleX: 1, opacity: 1 });
+        if (cards.length) {
+          gsap.set(cards, { y: 0, scale: 1, rotateX: 0, opacity: 1 });
+          gsap.set(grid!.querySelectorAll(".skill-tile"), { scale: 1, y: 0, opacity: 1 });
+          gsap.set(grid!.querySelectorAll(".skill-card-divider"), { scaleX: 1 });
+        }
+      });
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: wrap,
+            start: "top 88%",
+            toggleActions: "play none none reverse",
+          },
+        });
+
+        tl.fromTo(
+          letters,
+          { yPercent: 118, rotateX: -72, scale: 0.72, opacity: 0, filter: "blur(8px)" },
+          {
+            yPercent: 0,
+            rotateX: 0,
+            scale: 1,
+            opacity: 1,
+            filter: "blur(0px)",
+            duration: 0.85,
+            stagger: 0.055,
+            ease: "back.out(1.55)",
+          }
+        );
+
+        if (accentRule) {
+          tl.fromTo(
+            accentRule,
+            { scaleX: 0, opacity: 0 },
+            {
+              scaleX: 1,
+              opacity: 1,
+              duration: MOTION.duration.fast,
+              ease: MOTION.ease.out,
+            },
+            "-=0.45"
+          );
+        }
+
+        if (grid && cards.length) {
+          const cardsTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: grid,
+              start: "top 90%",
+              toggleActions: "play none none reverse",
+            },
+          });
+
+          cardsTl.fromTo(
+            cards,
+            { y: 42, scale: 0.94, rotateX: 8, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              rotateX: 0,
+              opacity: 1,
+              duration: 0.7,
+              stagger: 0.08,
+              ease: "power3.out",
+              clearProps: "transform",
+            }
+          );
+
+          cardsTl.fromTo(
+            grid.querySelectorAll<HTMLElement>(".skill-card-divider"),
+            { scaleX: 0 },
+            {
+              scaleX: 1,
+              duration: 0.5,
+              stagger: 0.06,
+              ease: "power2.out",
+            },
+            "-=0.45"
+          );
+
+          cardsTl.fromTo(
+            grid.querySelectorAll<HTMLElement>(".skill-tile"),
+            { scale: 0.65, y: 14, opacity: 0 },
+            {
+              scale: 1,
+              y: 0,
+              opacity: 1,
+              duration: 0.35,
+              stagger: { amount: 0.25, from: "start" },
+              ease: "back.out(1.6)",
+              clearProps: "transform",
+            },
+            0
+          );
+        }
+
+        const cleanups: Array<() => void> = [];
+
+        if (!window.matchMedia("(pointer: coarse)").matches) {
+          const setters = Array.from(letters).map((letter) => ({
+            setScale: gsap.quickTo(letter, "scale", { duration: 0.28, ease: "power3.out" }),
+            setY: gsap.quickTo(letter, "y", { duration: 0.28, ease: "power3.out" }),
+            setRotate: gsap.quickTo(letter, "rotateY", { duration: 0.28, ease: "power3.out" }),
+            setOpacity: gsap.quickTo(letter, "opacity", { duration: 0.28, ease: "power3.out" }),
+          }));
+
+          const handleMouseMove = (event: MouseEvent) => {
+            setters.forEach(({ setScale, setY, setRotate, setOpacity }, index) => {
+              const rect = letters[index].getBoundingClientRect();
+              const distance = Math.hypot(
+                event.clientX - (rect.left + rect.width / 2),
+                event.clientY - (rect.top + rect.height / 2)
+              );
+              const power = Math.max(0, 1 - distance / 150);
+              setScale(1 + power * 0.13);
+              setY(-power * 9);
+              setRotate((event.clientX - (rect.left + rect.width / 2)) * 0.08);
+              setOpacity(1 - power * 0.08);
+            });
+          };
+
+          const handleMouseLeave = () => {
+            setters.forEach(({ setScale, setY, setRotate, setOpacity }) => {
+              setScale(1);
+              setY(0);
+              setRotate(0);
+              setOpacity(1);
+            });
+          };
+
+          wrap.addEventListener("mousemove", handleMouseMove, { passive: true });
+          wrap.addEventListener("mouseleave", handleMouseLeave);
+
+          cleanups.push(() => {
+            wrap.removeEventListener("mousemove", handleMouseMove);
+            wrap.removeEventListener("mouseleave", handleMouseLeave);
+          });
+        }
+
+        return () => {
+          cleanups.forEach((fn) => fn());
+        };
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section id="skills" className="relative min-h-screen px-6 pt-12 pb-24 sm:pb-32 md:px-10 scroll-mt-24">
+    <section
+      ref={sectionRef}
+      id="skills"
+      className="relative px-6 py-10 md:px-10 md:py-12 scroll-mt-24"
+    >
       <div className="mx-auto max-w-7xl">
-        <div className="mb-16 flex w-full select-none flex-col items-center justify-center">
-          <div className="projects-name-container">
+        <div
+          ref={headingWrapRef}
+          className="mb-8 md:mb-10 flex w-full select-none flex-col items-center justify-center"
+        >
+          <div className="projects-name-container flex flex-col items-center">
             <h1
-              className="text-center font-outfit text-[12vw] font-black uppercase leading-none tracking-[-0.05em] text-white sm:text-[13vw] md:text-[14vw]"
+              aria-label="SKILLS"
+              className="flex justify-center overflow-hidden text-center font-outfit text-[clamp(3.25rem,10.5vw,8.5rem)] font-black uppercase leading-none tracking-[-0.05em] text-white"
+              style={{ perspective: "600px" }}
             >
-              SKILLS
+              {"SKILLS".split("").map((char, idx) => (
+                <span key={idx} className="inline-block overflow-hidden">
+                  <span
+                    aria-hidden="true"
+                    className="skills-letter inline-block will-change-transform"
+                  >
+                    {char}
+                  </span>
+                </span>
+              ))}
             </h1>
+            <div
+              aria-hidden="true"
+              className="skills-accent-rule mt-3 h-[2px] w-24 origin-center rounded-full bg-gradient-to-r from-transparent via-[#f4d1a0]/70 to-transparent will-change-transform sm:w-32"
+            />
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div
+          ref={gridRef}
+          className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+          style={{ perspective: "900px" }}
+        >
           {techs.map((category, idx) => (
             <div
               key={idx}
-              className="flex flex-col justify-between rounded-[24px] border border-white/10 bg-white/[0.02] p-6 backdrop-blur-sm hover:border-white/20 transition-all duration-300 shadow-xl overflow-hidden"
+              className="skill-card relative flex flex-col justify-between overflow-hidden rounded-[24px] border border-white/10 bg-white/[0.02] p-6 shadow-xl backdrop-blur-sm transition-colors duration-300 hover:border-white/20 will-change-transform"
             >
               <div>
-                <div className="mb-6 flex items-center justify-between border-b border-white/10 pb-4">
+                <div className="mb-6 pb-4">
                   <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-[#f4d1a0]">
                     {category.heading}
                   </h3>
+                  <div className="skill-card-divider mt-4 h-px w-full origin-left bg-white/10" />
                 </div>
                 <div className="grid grid-cols-3 gap-4 sm:grid-cols-4">
                   {category.items.map((item, itemIdx) => (
-                    <div key={itemIdx} className="flex justify-center">
+                    <div key={itemIdx} className="skill-tile flex justify-center">
                       <GlowBox
                         icon={item.icon}
                         color={item.color}

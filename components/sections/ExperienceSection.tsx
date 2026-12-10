@@ -1,5 +1,8 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   FiCalendar,
   FiMapPin,
@@ -7,7 +10,18 @@ import {
 } from "react-icons/fi";
 import { HiSparkles } from "react-icons/hi2";
 import { experiences, Experience } from "@/lib/data/experience";
-import { useTimelineLaser } from "@/lib/animations";
+import { useTimelineLaser, useScrollWords } from "@/lib/animations";
+
+function renderScrollWords(text: string) {
+  return text.split(" ").map((word, wIdx) => (
+    <span
+      key={wIdx}
+      className="scroll-word inline-block mr-1.5 transition-opacity will-change-transform"
+    >
+      {word}
+    </span>
+  ));
+}
 
 /**
  * Individual Experience Card
@@ -17,6 +31,9 @@ function ExperienceCardItem({
 }: {
   exp: Experience;
 }) {
+  const descriptionRef = useScrollWords<HTMLParagraphElement>();
+  const highlightsRef = useScrollWords<HTMLUListElement>();
+
   // Company avatar abbreviation
   const initials = exp.company
     .split(" ")
@@ -82,9 +99,12 @@ function ExperienceCardItem({
         </div>
       </div>
 
-      {/* Description */}
-      <p className="mb-5 text-sm sm:text-base font-light text-zinc-300 leading-relaxed font-outfit">
-        {exp.description}
+      {/* Description with Scroll-Linked Word Highlight */}
+      <p
+        ref={descriptionRef}
+        className="mb-5 text-sm sm:text-base font-light text-zinc-300 leading-relaxed font-outfit"
+      >
+        {renderScrollWords(exp.description)}
       </p>
 
       {/* Highlights with elegant bullets */}
@@ -92,7 +112,7 @@ function ExperienceCardItem({
         <p className="text-xs font-mono uppercase tracking-wider text-zinc-500 mb-2">
           Key Impact & Engineering Contributions:
         </p>
-        <ul className="space-y-2">
+        <ul ref={highlightsRef} className="space-y-2">
           {exp.highlights.map((highlight, hIdx) => (
             <li
               key={hIdx}
@@ -101,7 +121,7 @@ function ExperienceCardItem({
               <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#f4d1a0]/15 text-[#f4d1a0]">
                 <HiSparkles size={10} />
               </span>
-              <span>{highlight}</span>
+              <span>{renderScrollWords(highlight)}</span>
             </li>
           ))}
         </ul>
@@ -125,19 +145,117 @@ function ExperienceCardItem({
 
 export function ExperienceSection() {
   const containerRef = useTimelineLaser<HTMLElement>();
+  const headingRef = useRef<HTMLHeadingElement | null>(null);
+
+  useEffect(() => {
+    const heading = headingRef.current;
+    if (!heading) return;
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    const ctx = gsap.context(() => {
+      const mm = gsap.matchMedia();
+      const letters = heading.querySelectorAll<HTMLElement>(".experience-heading-letter");
+
+      mm.add("(prefers-reduced-motion: reduce)", () => {
+        gsap.set(letters, { yPercent: 0, rotateX: 0, scale: 1, opacity: 1 });
+      });
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const timeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: heading,
+            start: "top 88%",
+            toggleActions: "play none none reverse",
+          },
+        });
+
+        timeline.fromTo(
+          letters,
+          { yPercent: 118, rotateX: -72, scale: 0.72, opacity: 0, filter: "blur(8px)" },
+          {
+            yPercent: 0,
+            rotateX: 0,
+            scale: 1,
+            opacity: 1,
+            filter: "blur(0px)",
+            duration: 0.85,
+            stagger: 0.055,
+            ease: "back.out(1.55)",
+          }
+        );
+
+        if (!window.matchMedia("(pointer: coarse)").matches) {
+          const setters = Array.from(letters).map((letter) => ({
+            setScale: gsap.quickTo(letter, "scale", { duration: 0.28, ease: "power3.out" }),
+            setY: gsap.quickTo(letter, "y", { duration: 0.28, ease: "power3.out" }),
+            setRotate: gsap.quickTo(letter, "rotateY", { duration: 0.28, ease: "power3.out" }),
+            setOpacity: gsap.quickTo(letter, "opacity", { duration: 0.28, ease: "power3.out" }),
+          }));
+
+          const handleMouseMove = (event: MouseEvent) => {
+            setters.forEach(({ setScale, setY, setRotate, setOpacity }, index) => {
+              const letter = letters[index];
+              const rect = letter.getBoundingClientRect();
+              const distance = Math.hypot(
+                event.clientX - (rect.left + rect.width / 2),
+                event.clientY - (rect.top + rect.height / 2)
+              );
+              const power = Math.max(0, 1 - distance / 150);
+              setScale(1 + power * 0.13);
+              setY(-power * 9);
+              setRotate((event.clientX - (rect.left + rect.width / 2)) * 0.08);
+              setOpacity(1 - power * 0.08);
+            });
+          };
+
+          const handleMouseLeave = () => {
+            setters.forEach(({ setScale, setY, setRotate, setOpacity }) => {
+              setScale(1);
+              setY(0);
+              setRotate(0);
+              setOpacity(1);
+            });
+          };
+
+          heading.addEventListener("mousemove", handleMouseMove, { passive: true });
+          heading.addEventListener("mouseleave", handleMouseLeave);
+
+          return () => {
+            heading.removeEventListener("mousemove", handleMouseMove);
+            heading.removeEventListener("mouseleave", handleMouseLeave);
+          };
+        }
+      });
+    }, heading);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
     <section
       ref={containerRef}
       id="experience"
-      className="relative px-6 py-24 md:px-10 overflow-hidden scroll-mt-24"
+      className="relative px-6 py-10 md:px-10 md:py-12 overflow-hidden scroll-mt-24"
     >
       <div className="relative mx-auto max-w-6xl">
         {/* Section Header */}
-        <div className="mb-16 flex w-full select-none flex-col items-center justify-center">
-          <div className="projects-name-container">
-            <h2 className="text-center font-outfit text-[10.5vw] font-black uppercase leading-none tracking-[-0.05em] text-white sm:text-[11.5vw] md:text-[12vw]">
-              EXPERIENCE
+        <div className="mb-8 md:mb-10 flex w-full select-none flex-col items-center justify-center">
+          <div className="projects-name-container experience-heading-container">
+            <h2
+              ref={headingRef}
+              aria-label="Experience"
+              className="experience-heading relative overflow-hidden text-center font-outfit text-[clamp(3.1rem,10.2vw,8.5rem)] font-black uppercase leading-none tracking-[-0.05em] text-white"
+            >
+              {"EXPERIENCE".split("").map((letter, index) => (
+                <span
+                  key={`${letter}-${index}`}
+                  className="experience-heading-letter"
+                  aria-hidden="true"
+                >
+                  {letter}
+                </span>
+              ))}
             </h2>
           </div>
         </div>

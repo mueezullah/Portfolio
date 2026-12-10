@@ -9,11 +9,10 @@ import {
   FiCopy,
   FiCheck,
 } from "react-icons/fi";
-import { HiSparkles } from "react-icons/hi2";
-import { useDirectionFill, useScramble } from "@/lib/animations";
+import { useDirectionFill } from "@/lib/animations";
 
 /* ─── UPDATE THESE ──────────────────────────────────────────────────────── */
-const CONTACT_EMAIL = "mueezullahip8@gmail.com";
+const CONTACT_EMAIL = "mueezz.ullah@gmail.com";
 const GITHUB_URL = "https://github.com/mueezullah";
 const LINKEDIN_URL = "https://linkedin.com/in/mueezullah";
 /**
@@ -45,7 +44,6 @@ export function ContactSection() {
   const formRef = useRef<HTMLFormElement | null>(null);
   const submitBtnRef = useDirectionFill<HTMLButtonElement>();
   const emailBtnRef = useDirectionFill<HTMLAnchorElement>();
-  const labelRef = useScramble<HTMLSpanElement>("Get in Touch");
 
   /* ── validation ── */
   function validate(): boolean {
@@ -126,31 +124,16 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative w-full px-4 py-8 sm:px-6 sm:py-10 md:px-10 md:py-12 scroll-mt-20"
+      className="relative w-full px-4 py-10 sm:px-6 md:px-10 md:py-12 scroll-mt-20"
     >
       <div className="relative mx-auto max-w-5xl">
         {/* ── Header ── */}
-        <div className="mb-6 sm:mb-8 text-center">
-          <div className="mb-2.5 flex items-center justify-center gap-2">
-            <HiSparkles className="text-[#f4d1a0]" size={15} />
-            <span ref={labelRef} className="section-label">
-              Get in Touch
-            </span>
+        <div className="mb-8 md:mb-10 flex w-full select-none flex-col items-center justify-center">
+          <div className="projects-name-container w-full overflow-hidden">
+            <h2 className="whitespace-nowrap text-center font-outfit text-[clamp(3.1rem,10.2vw,8.5rem)] font-black uppercase leading-none tracking-[-0.05em] text-white">
+              Contact Us
+            </h2>
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-[-0.05em] text-white">
-            Let&apos;s build something{" "}
-            <span
-              className="font-serif-italic font-normal"
-              style={{ color: "#f4d1a0" }}
-            >
-              great
-            </span>
-            .
-          </h2>
-          <p className="mx-auto mt-2.5 max-w-lg text-sm sm:text-base leading-relaxed text-zinc-400">
-            Whether you have a project in mind, want to collaborate, or just
-            want to say hi — my inbox is always open.
-          </p>
         </div>
 
         {/* ── Content Grid ── */}

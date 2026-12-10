@@ -5,6 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Flip } from "gsap/Flip";
+import { MOTION } from "@/lib/animations/tokens";
 import {
   FiGithub,
   FiArrowUpRight,
@@ -75,30 +76,58 @@ const projectsData: Project[] = [
     projectType: "Full-Stack Platform",
     role: "Full-Stack Engineer & DevOps",
     description:
-      "A full-stack crowdfunding platform built with React, TypeScript, Tailwind CSS, shadcn/ui, Node.js, Express.js, and PostgreSQL (NeonDB), featuring KYC-verified fundraisers, campaigns, donation tracking, comments, notifications, and a social feed with infinite scroll.",
+      "FundMe is a full-stack crowdfunding platform developed using the PERN stack. It allows users to create fundraising campaigns, interact through a social feed, follow creators and donate securely through Stripe. The platform includes JWT authentication, role-based access control, PostgreSQL database management with Prisma and raw SQL, AWS S3 media uploads, Didit KYC verification and administrator and creator dashboards. It was designed as a modular, scalable application and deployed using Docker, AWS Lambda, Netlify and GitHub Actions.",
     highlights: [
-      "Designed secure RESTful APIs with JWT authentication, RBAC (User, Fundraiser, Admin), input validation, and rate limiting, backed by a normalized PostgreSQL schema and Prisma ORM",
-      "Integrated Stripe payments and AWS S3 presigned URLs for secure media and KYC document uploads, plus Admin and Fundraiser analytics dashboards with Recharts",
-      "Deployed a serverless backend on AWS Lambda and frontend on Netlify, with Docker for local development and CI/CD automation via GitHub Actions",
+      "Designed and implemented a 14-module REST API covering 50 endpoint definitions.",
+      "Designed a 9-model PostgreSQL schema with relationships, indexes, unique constraints and cascading deletion.",
+      "Built a financial transaction layer that synchronizes donation records and campaign totals atomically.",
+      "Implemented access and refresh-token authentication with automatic frontend token renewal.",
+      "Created a role-based authorization system across 4 user roles.",
+      "Added Stripe webhook reconciliation to reduce payment failure and browser-disconnect risks.",
+      "Implemented an AWS S3 media workflow with signed upload and viewing URLs.",
+      "Developed a social system supporting campaigns and posts through shared likes and comment relationships.",
+      "Containerized and deployed the frontend and backend independently using Docker, AWS, Nginx and Netlify.",
+      "Configured GitHub Actions CI/CD for frontend validation, Docker builds and production deployment.",
     ],
     specs: [
       { label: "Database", value: "PostgreSQL (NeonDB) + Prisma ORM", icon: "🐘" },
       { label: "Payments", value: "Stripe API + AWS S3 Presigned URLs", icon: "💳" },
-      { label: "Security", value: "JWT RBAC + Rate Limiting", icon: "🛡️" },
+      { label: "Security", value: "JWT Authentication + Role-Based Access Control", icon: "🛡️" },
       { label: "DevOps", value: "AWS Lambda + Docker + GitHub Actions", icon: "🐳" },
     ],
     techStack: [
-      "React",
+      "React.js",
       "TypeScript",
+      "JavaScript",
+      "Tailwind CSS",
+      "Vite",
+      "Axios",
       "Node.js",
-      "Express",
+      "Express.js",
       "PostgreSQL",
       "Prisma ORM",
-      "Stripe API",
+      "REST APIs",
+      "JWT authentication",
+      "bcrypt",
+      "Role-Based Access Control",
+      "Stripe Payments",
+      "Didit KYC",
+      "AWS S3",
       "Docker",
+      "Nginx",
+      "AWS Lambda (Serverless Framework)",
+      "GitHub Actions",
+      "Netlify",
+      "Git",
+      "ESLint",
     ],
-    image: "/projects/funding_webapp.jpg",
-    screenshots: ["/projects/funding_webapp.jpg"],
+    image: "/projects/funding-App-Images/Initial.png",
+    screenshots: [
+      "/projects/funding-App-Images/Screenshot 2026-12-10 233838.png",
+      "/projects/funding-App-Images/Screenshot 2026-12-10 234417.png",
+      "/projects/funding-App-Images/Screenshot 2026-12-10 234530.png",
+      "/projects/funding-App-Images/Screenshot 2026-12-10 234345.png",
+    ],
     githubUrl: "https://github.com/mueezullah",
     liveUrl: "https://github.com/mueezullah",
     systemDesignUrl: "https://github.com/mueezullah",
@@ -301,6 +330,7 @@ const projectsData: Project[] = [
 function renderTechIcon(tech: string) {
   switch (tech) {
     case "React":
+    case "React.js":
     case "React Router":
       return <SiReact className="text-[#61DAFB] text-xs" />;
     case "TypeScript":
@@ -322,6 +352,7 @@ function renderTechIcon(tech: string) {
     case "Socket.io":
       return <SiSocketdotio className="text-white text-xs" />;
     case "Stripe API":
+    case "Stripe Payments":
       return <SiStripe className="text-[#635BFF] text-xs" />;
     case "Fastify":
       return <SiFastify className="text-white text-xs" />;
@@ -330,6 +361,7 @@ function renderTechIcon(tech: string) {
     case "Framer Motion":
       return <SiFramer className="text-[#0055FF] text-xs" />;
     case "Express":
+    case "Express.js":
       return <SiExpress className="text-white text-xs" />;
     case "Prisma ORM":
       return <SiPrisma className="text-[#5A67D8] text-xs" />;
@@ -338,6 +370,7 @@ function renderTechIcon(tech: string) {
     case "Puter.js":
       return <FiCloud className="text-[#60a5fa] text-xs" />;
     case "AWS S3":
+    case "AWS Lambda (Serverless Framework)":
       return <FiCloud className="text-[#FF9900] text-xs" />;
     case "D3.js":
       return <FiBarChart2 className="text-[#F9A03C] text-xs" />;
@@ -436,6 +469,7 @@ export function ProjectsSection() {
     if (!section || !stage || !listTrack) return;
 
     let handleResize: (() => void) | null = null;
+    let cleanupHeadingListeners: (() => void) | null = null;
 
     const ctx = gsap.context(() => {
       const workEl = workSectionRef.current;
@@ -454,36 +488,114 @@ export function ProjectsSection() {
           radius > 0.1 ? `inset(0 round ${radius.toFixed(2)}px)` : "none";
       };
 
-      const applyHeadingState = (t: number) => {
-        if (!headingEl) return;
-        const clamped = Math.min(1, Math.max(0, t));
-        headingEl.style.transform = `translateY(${(56 * (1 - clamped)).toFixed(2)}px)`;
-        headingEl.style.opacity = `${clamped}`;
-      };
+      if (headingEl) {
+        const letters = headingEl.querySelectorAll<HTMLElement>(".projects-letter");
+        const accentRule = headingEl.querySelector<HTMLElement>(".projects-accent-rule");
+
+        if (prefersReducedMotion) {
+          gsap.set(letters, { yPercent: 0, rotateX: 0, opacity: 1 });
+          if (accentRule) gsap.set(accentRule, { scaleX: 1, opacity: 1 });
+        } else {
+          const headingTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: headingEl,
+              start: "top 82%",
+              toggleActions: "play none none reverse",
+            },
+          });
+
+          headingTl.fromTo(
+            letters,
+            { yPercent: 118, rotateX: -72, scale: 0.72, opacity: 0, filter: "blur(8px)" },
+            {
+              yPercent: 0,
+              rotateX: 0,
+              scale: 1,
+              opacity: 1,
+              filter: "blur(0px)",
+              duration: 0.85,
+              stagger: 0.055,
+              ease: "back.out(1.55)",
+            }
+          );
+
+          if (accentRule) {
+            headingTl.fromTo(
+              accentRule,
+              { scaleX: 0, opacity: 0 },
+              {
+                scaleX: 1,
+                opacity: 1,
+                duration: MOTION.duration.fast,
+                ease: MOTION.ease.out,
+              },
+              "-=0.45"
+            );
+          }
+
+          if (!window.matchMedia("(pointer: coarse)").matches) {
+            const setters = Array.from(letters).map((letter) => ({
+              setScale: gsap.quickTo(letter, "scale", { duration: 0.28, ease: "power3.out" }),
+              setY: gsap.quickTo(letter, "y", { duration: 0.28, ease: "power3.out" }),
+              setRotate: gsap.quickTo(letter, "rotateY", { duration: 0.28, ease: "power3.out" }),
+              setOpacity: gsap.quickTo(letter, "opacity", { duration: 0.28, ease: "power3.out" }),
+            }));
+
+            const handleMouseMove = (event: MouseEvent) => {
+              setters.forEach(({ setScale, setY, setRotate, setOpacity }, index) => {
+                const rect = letters[index].getBoundingClientRect();
+                const distance = Math.hypot(
+                  event.clientX - (rect.left + rect.width / 2),
+                  event.clientY - (rect.top + rect.height / 2)
+                );
+                const power = Math.max(0, 1 - distance / 150);
+                setScale(1 + power * 0.13);
+                setY(-power * 9);
+                setRotate((event.clientX - (rect.left + rect.width / 2)) * 0.08);
+                setOpacity(1 - power * 0.08);
+              });
+            };
+
+            const handleMouseLeave = () => {
+              setters.forEach(({ setScale, setY, setRotate, setOpacity }) => {
+                setScale(1);
+                setY(0);
+                setRotate(0);
+                setOpacity(1);
+              });
+            };
+
+            headingEl.addEventListener("mousemove", handleMouseMove, { passive: true });
+            headingEl.addEventListener("mouseleave", handleMouseLeave);
+
+            cleanupHeadingListeners = () => {
+              headingEl.removeEventListener("mousemove", handleMouseMove);
+              headingEl.removeEventListener("mouseleave", handleMouseLeave);
+            };
+          }
+        }
+      }
 
       if (workEl && prefersReducedMotion) {
         applyWidthState(1);
-        applyHeadingState(1);
       } else if (workEl && !prefersReducedMotion) {
         applyWidthState(0);
-        applyHeadingState(0);
 
         let exitTrigger: ScrollTrigger | null = null;
 
         const enterTrigger = ScrollTrigger.create({
           trigger: workEl,
           start: "top bottom",
-          end: "top 15%",
+          endTrigger: section,
+          end: "top top",
           scrub: true,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
-            applyHeadingState(self.progress);
             if (!exitTrigger || exitTrigger.progress === 0) {
               applyWidthState(self.progress);
             }
           },
           onRefresh: (self) => {
-            applyHeadingState(self.progress);
             if (!exitTrigger || exitTrigger.progress === 0) {
               applyWidthState(self.progress);
             }
@@ -590,6 +702,7 @@ export function ProjectsSection() {
       if (handleResize) {
         window.removeEventListener("resize", handleResize);
       }
+      cleanupHeadingListeners?.();
       ctx.revert();
     };
   }, [activeCategory, filteredProjects.length]);
@@ -925,7 +1038,7 @@ export function ProjectsSection() {
       <section
         id="work"
         ref={workSectionRef}
-        className="relative z-20 mx-auto w-[80%] overflow-clip rounded-[36px] bg-[#F4F4F4] text-[#1D1D1D] selection:bg-black/15 selection:text-[#1D1D1D]"
+        className="relative z-20 mx-auto my-10 md:my-12 w-[80%] overflow-clip rounded-[36px] bg-[#F4F4F4] text-[#1D1D1D] selection:bg-black/15 selection:text-[#1D1D1D]"
         style={{ backgroundColor: "#F4F4F4", isolation: "isolate" }}
         aria-label="Featured Projects Showcase"
       >
@@ -939,12 +1052,27 @@ export function ProjectsSection() {
         >
           <div className="mx-auto max-w-7xl px-6 md:px-10">
             <div className="flex w-full select-none flex-col items-center justify-center">
-              <div ref={headingRef} className="projects-name-container">
+              <div ref={headingRef} className="projects-name-container flex flex-col items-center">
                 <h2
-                  className="text-center font-outfit text-[12vw] font-black uppercase leading-none tracking-[-0.05em] text-[#1D1D1D] sm:text-[13vw] md:text-[14vw]"
+                  aria-label="Projects"
+                  className="flex justify-center overflow-hidden text-center font-outfit text-[clamp(3rem,9.5vw,8rem)] font-black uppercase leading-none tracking-[-0.05em] text-[#1D1D1D]"
+                  style={{ perspective: "600px" }}
                 >
-                  Projects
+                  {"Projects".split("").map((char, idx) => (
+                    <span key={idx} className="inline-block overflow-hidden">
+                      <span
+                        aria-hidden="true"
+                        className="projects-letter inline-block will-change-transform"
+                      >
+                        {char}
+                      </span>
+                    </span>
+                  ))}
                 </h2>
+                <div
+                  aria-hidden="true"
+                  className="projects-accent-rule mt-3 h-[2px] w-24 origin-center rounded-full bg-gradient-to-r from-transparent via-[#1D1D1D]/45 to-transparent will-change-transform sm:w-32"
+                />
               </div>
             </div>
           </div>
@@ -969,7 +1097,11 @@ export function ProjectsSection() {
             {/* 2-Part Category Switcher (Full Stack | Frontend) */}
             <div className="absolute top-16 sm:top-20 left-0 right-0 z-20 flex justify-center">
               <div
-                className="inline-flex items-center gap-1 rounded-full border border-[#1D1D1D]/15 bg-white/80 p-1 backdrop-blur-md shadow-sm"
+                className="inline-flex items-center gap-1 rounded-xl border px-2 py-1.5 backdrop-blur-md transition-all duration-300"
+                style={{
+                  borderColor: "rgba(255,255,255,0.1)",
+                  backgroundColor: "rgba(15,15,15,0.75)",
+                }}
                 role="tablist"
                 aria-label="Project categories"
               >
@@ -987,10 +1119,10 @@ export function ProjectsSection() {
                       role="tab"
                       aria-selected={isSelected}
                       onClick={() => handleCategoryChange(tab.id)}
-                      className={`rounded-full px-4 py-1.5 text-xs sm:text-[13px] font-bold tracking-tight transition-all duration-300 cursor-pointer ${
+                      className={`rounded-full px-3.5 py-1.5 text-[14px] font-bold tracking-[-0.01em] transition-all duration-300 cursor-pointer ${
                         isSelected
-                          ? "bg-[#1D1D1D] text-[#f4d1a0] shadow-sm"
-                          : "text-[#1D1D1D]/60 hover:text-[#1D1D1D]"
+                          ? "bg-[#f4d1a0] text-[#1D1D1D]"
+                          : "text-zinc-300 hover:bg-white/8 hover:text-white"
                       }`}
                     >
                       {tab.label}
@@ -1294,9 +1426,6 @@ export function ProjectsSection() {
                       }}
                     >
                       {selectedProject.badgeText}
-                    </span>
-                    <span className="text-zinc-400 font-mono text-xs">
-                      • {selectedProject.period}
                     </span>
                   </div>
 

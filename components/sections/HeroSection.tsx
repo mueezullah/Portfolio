@@ -7,8 +7,7 @@ import { FiGithub, FiLinkedin } from "react-icons/fi";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const portraitImage =
-  "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1200&q=80";
+const portraitImage = "/Mueez.jpeg";
 
 export function HeroSection() {
   const heroRef = useRef<HTMLElement | null>(null);
@@ -144,12 +143,12 @@ export function HeroSection() {
       >
         <img
           src={portraitImage}
-          alt="piv"
+          alt="Mueez Ullah"
         
           className="h-full w-full scale-[1.05] object-cover object-top"
         />
 
-        <div className="pointer-events-none mt-10 mb-10 absolute inset-0 z-20 m-auto max-w-7xl py-3 text-white sm:py-5 md:py-5">
+        <div className="pointer-events-none mt-8 mb-8 absolute inset-0 z-20 m-auto max-w-7xl py-3 text-white sm:py-5 md:py-5">
           <div className="hero-corner absolute left-[3%] top-[10%] max-w-[160px] opacity-0 sm:top-[3%] sm:max-w-[220px] md:max-w-[260px]">
             <h3 className="text-[1.1rem] font-semibold leading-none tracking-[-0.04em] text-white sm:text-[1.5rem] md:text-[2rem]">
               About Me
@@ -177,7 +176,6 @@ export function HeroSection() {
             <div className="mt-2 space-y-1 text-right text-[0.68rem] leading-5 text-zinc-200 sm:mt-3 sm:space-y-2 sm:text-sm sm:leading-6 md:mt-4 md:text-base md:leading-7">
               <p>mueezz.ullah@gmail.com</p>
               <p>+92 319 215 8819</p>
-              <p>Open to Full-Stack Roles</p>
             </div>
           </div>
 

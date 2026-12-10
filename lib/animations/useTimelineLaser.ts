@@ -37,20 +37,26 @@ export function useTimelineLaser<T extends HTMLElement = HTMLElement>() {
         const nodes = container.querySelectorAll<HTMLElement>(".timeline-ignite-node");
 
         if (path) {
-          const pathLength = path.getTotalLength() || 1000;
+          const spineTrigger = path.parentElement || container;
+          const getLength = () => path.getTotalLength() || 1000;
+
           gsap.set(path, {
-            strokeDasharray: pathLength,
-            strokeDashoffset: pathLength,
+            strokeDasharray: () => getLength(),
+            strokeDashoffset: () => getLength(),
           });
 
           gsap.to(path, {
             strokeDashoffset: 0,
             ease: MOTION.ease.linear,
             scrollTrigger: {
-              trigger: container,
-              start: "top 70%",
-              end: "bottom 75%",
+              trigger: spineTrigger,
+              start: "top 60%",
+              end: "bottom 55%",
               scrub: 0.6,
+              invalidateOnRefresh: true,
+              onRefresh: () => {
+                gsap.set(path, { strokeDasharray: getLength() });
+              },
             },
           });
         }
