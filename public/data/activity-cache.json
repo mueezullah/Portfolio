@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-10T18:12:43.112Z",
+  "syncedAt": "2026-12-12T09:46:47.827Z",
   "source": "live",
   "github": {
     "username": "mueezullah",
@@ -4218,8 +4218,8 @@
       "last": {
         "year": "last",
         "label": "Last 12m",
-        "total": 728,
-        "streak": 0,
+        "total": 743,
+        "streak": 3,
         "longestStreak": 21,
         "days": [
           {
@@ -6064,15 +6064,25 @@
           },
           {
             "date": "2026-12-10",
-            "count": 0,
-            "level": 0
+            "count": 4,
+            "level": 2
+          },
+          {
+            "date": "2026-12-11",
+            "count": 7,
+            "level": 3
+          },
+          {
+            "date": "2026-12-12",
+            "count": 4,
+            "level": 2
           }
         ],
         "monthTopRepos": {
           "2025-12": [
             {
               "repo": "SaaS-Analytics-Dashboard",
-              "commits": 26,
+              "commits": 25,
               "language": "TypeScript"
             },
             {
@@ -6319,24 +6329,8 @@
           ],
           "2026-12": [
             {
-              "repo": "Cloud-Task-Orchestrator",
-              "commits": 7,
-              "language": "Node.js"
-            },
-            {
-              "repo": "Final-Portfolio-Nextjs",
-              "commits": 7,
-              "language": "TypeScript"
-            },
-            {
-              "repo": "FinTech-API-Gateway",
-              "commits": 5,
-              "language": "Python"
-            },
-            {
-              "repo": "DSA-Problem-Vault",
-              "commits": 4,
-              "language": "C++"
+              "repo": "mueezullah",
+              "commits": 1
             }
           ]
         }
@@ -6412,15 +6406,15 @@
   "leetcode": {
     "username": "MueezX",
     "profileUrl": "https://leetcode.com/u/MueezX/",
-    "totalSolved": 348,
-    "easy": 142,
+    "totalSolved": 349,
+    "easy": 143,
     "medium": 182,
     "hard": 24,
     "streak": 208,
     "longestStreak": 208,
-    "totalActiveDays": 339,
+    "totalActiveDays": 341,
     "contestRating": 1318,
-    "ranking": "#421,487",
+    "ranking": "#419,733",
     "badges": [
       {
         "name": "Annual Badge 2026"
@@ -6436,16 +6430,6 @@
       }
     ],
     "days": [
-      {
-        "date": "2025-12-05",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-06",
-        "count": 0,
-        "level": 0
-      },
       {
         "date": "2025-12-07",
         "count": 0,
@@ -8239,15 +8223,7 @@
       {
         "date": "2026-11-30",
         "count": 1,
-        "level": 1,
-        "problems": [
-          {
-            "title": "Evaluate Boolean Binary Tree",
-            "slug": "evaluate-boolean-binary-tree",
-            "difficulty": "Medium",
-            "time": "22:45"
-          }
-        ]
+        "level": 1
       },
       {
         "date": "2026-12-01",
@@ -8257,15 +8233,7 @@
       {
         "date": "2026-12-02",
         "count": 1,
-        "level": 1,
-        "problems": [
-          {
-            "title": "Find Center of Star Graph",
-            "slug": "find-center-of-star-graph",
-            "difficulty": "Medium",
-            "time": "22:43"
-          }
-        ]
+        "level": 1
       },
       {
         "date": "2026-12-03",
@@ -8352,11 +8320,49 @@
       },
       {
         "date": "2026-12-10",
+        "count": 1,
+        "level": 1,
+        "problems": [
+          {
+            "title": "Find Numbers with Even Number of Digits",
+            "slug": "find-numbers-with-even-number-of-digits",
+            "difficulty": "Medium",
+            "time": "20:27"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-11",
+        "count": 1,
+        "level": 1,
+        "problems": [
+          {
+            "title": "Evaluate the Bracket Pairs of a String",
+            "slug": "evaluate-the-bracket-pairs-of-a-string",
+            "difficulty": "Medium",
+            "time": "23:04"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-12",
         "count": 0,
         "level": 0
       }
     ],
     "recentSolved": [
+      {
+        "title": "Evaluate the Bracket Pairs of a String",
+        "slug": "evaluate-the-bracket-pairs-of-a-string",
+        "difficulty": "Medium",
+        "time": "2026-12-11"
+      },
+      {
+        "title": "Find Numbers with Even Number of Digits",
+        "slug": "find-numbers-with-even-number-of-digits",
+        "difficulty": "Medium",
+        "time": "2026-12-10"
+      },
       {
         "title": "Special Array I",
         "slug": "special-array-i",
@@ -8392,18 +8398,6 @@
         "slug": "check-if-all-as-appears-before-all-bs",
         "difficulty": "Medium",
         "time": "2026-12-03"
-      },
-      {
-        "title": "Find Center of Star Graph",
-        "slug": "find-center-of-star-graph",
-        "difficulty": "Medium",
-        "time": "2026-12-02"
-      },
-      {
-        "title": "Evaluate Boolean Binary Tree",
-        "slug": "evaluate-boolean-binary-tree",
-        "difficulty": "Medium",
-        "time": "2026-11-30"
       }
     ]
   }
