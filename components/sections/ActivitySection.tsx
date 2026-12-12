@@ -11,6 +11,7 @@ import {
 } from "react-icons/fi";
 import { SiLeetcode } from "react-icons/si";
 import { RollingNumber } from "@/lib/animations";
+import { HoverHeading } from "@/components/sections/HoverHeading";
 import { generateFallbackActivity } from "@/lib/activity/fallback";
 import type { ActivityPayload } from "@/lib/activity/types";
 import { HeatmapGrid } from "@/components/activity/HeatmapGrid";
@@ -142,11 +143,10 @@ export function ActivitySection() {
         {/* Section Header */}
         <div className="mb-8 md:mb-10 flex w-full select-none flex-col items-center justify-center">
           <div className="projects-name-container w-full overflow-hidden">
-            <h2
-              className="whitespace-nowrap text-center font-outfit text-[7.4vw] font-black uppercase leading-none tracking-[-0.05em] text-white lg:text-[clamp(3.5rem,7.2vw,6.8rem)]"
-            >
-              Developer Console
-            </h2>
+            <HoverHeading
+              text="Developer Console"
+              className="text-center font-outfit font-black uppercase leading-none tracking-[-0.05em] text-white"
+            />
           </div>
         </div>
 

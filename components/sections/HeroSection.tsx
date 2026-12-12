@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { FiGithub, FiLinkedin } from "react-icons/fi";
+import { attachHeadingHoverEffect } from "@/lib/animations";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -14,6 +15,16 @@ export function HeroSection() {
   const titleRef = useRef<HTMLHeadingElement | null>(null);
   const subtitleRef = useRef<HTMLHeadingElement | null>(null);
   const imageWrapRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const title = titleRef.current;
+    if (!title) return;
+
+    const letters = Array.from(
+      title.querySelectorAll<HTMLElement>(".hero-name-letter")
+    );
+    return attachHeadingHoverEffect(title, letters);
+  }, []);
 
   useEffect(() => {
     const heroEl = heroRef.current;
@@ -122,11 +133,26 @@ export function HeroSection() {
         <div className="hero-content pb-[10vh] text-center sm:pb-[12vh]">
           <h1
             ref={titleRef}
-            className="text-[3rem] font-bold leading-[0.95] tracking-[-0.08em] text-white sm:text-[4.5rem] md:text-[7rem] lg:text-[11vw]"
+            aria-label="Mueez Ullah"
+            className="pointer-events-auto text-[3rem] font-bold leading-[0.95] tracking-[-0.08em] text-white sm:text-[4.5rem] md:text-[7rem] lg:text-[11vw]"
           >
-            Mueez Ullah
+            {"Mueez Ullah".split(" ").map((word, wordIndex) => (
+              <Fragment key={`${word}-${wordIndex}`}>
+                {wordIndex > 0 && " "}
+                <span className="inline-block">
+                  {Array.from(word).map((letter, letterIndex) => (
+                    <span
+                      key={letterIndex}
+                      aria-hidden="true"
+                      className="hero-name-letter inline-block"
+                    >
+                      {letter}
+                    </span>
+                  ))}
+                </span>
+              </Fragment>
+            ))}
           </h1>
-
           <h2
             ref={subtitleRef}
             className="mt-2 text-[1.15rem] font-normal leading-[1.1] text-[#f4d1a0] sm:text-[1.8rem] md:text-[2.5rem] lg:text-[3.5rem]"

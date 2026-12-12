@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { attachInteractiveHeadingEffects } from "@/lib/animations";
 import { MOTION } from "@/lib/animations/tokens";
 import { BiLogoTypescript, BiLogoPostgresql } from "react-icons/bi";
 import { DiMongodb } from "react-icons/di";
@@ -155,16 +156,25 @@ export function SkillsSection() {
     const grid = gridRef.current;
     if (!wrap) return;
 
+    const heading = wrap.querySelector<HTMLElement>("h1");
+    if (!heading) return;
+
+    const headingLetters = Array.from(
+      heading.querySelectorAll<HTMLElement>(".skills-letter")
+    );
+    const cleanupHeadingEffects = attachInteractiveHeadingEffects(
+      heading,
+      headingLetters
+    );
+
     gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
-      const letters = wrap.querySelectorAll<HTMLElement>(".skills-letter");
       const accentRule = wrap.querySelector<HTMLElement>(".skills-accent-rule");
       const cards = grid ? grid.querySelectorAll<HTMLElement>(".skill-card") : [];
 
       mm.add("(prefers-reduced-motion: reduce)", () => {
-        gsap.set(letters, { yPercent: 0, rotateX: 0, opacity: 1 });
         if (accentRule) gsap.set(accentRule, { scaleX: 1, opacity: 1 });
         if (cards.length) {
           gsap.set(cards, { y: 0, scale: 1, rotateX: 0, opacity: 1 });
@@ -181,21 +191,6 @@ export function SkillsSection() {
             toggleActions: "play none none reverse",
           },
         });
-
-        tl.fromTo(
-          letters,
-          { yPercent: 118, rotateX: -72, scale: 0.72, opacity: 0, filter: "blur(8px)" },
-          {
-            yPercent: 0,
-            rotateX: 0,
-            scale: 1,
-            opacity: 1,
-            filter: "blur(0px)",
-            duration: 0.85,
-            stagger: 0.055,
-            ease: "back.out(1.55)",
-          }
-        );
 
         if (accentRule) {
           tl.fromTo(
@@ -263,56 +258,13 @@ export function SkillsSection() {
           );
         }
 
-        const cleanups: Array<() => void> = [];
-
-        if (!window.matchMedia("(pointer: coarse)").matches) {
-          const setters = Array.from(letters).map((letter) => ({
-            setScale: gsap.quickTo(letter, "scale", { duration: 0.28, ease: "power3.out" }),
-            setY: gsap.quickTo(letter, "y", { duration: 0.28, ease: "power3.out" }),
-            setRotate: gsap.quickTo(letter, "rotateY", { duration: 0.28, ease: "power3.out" }),
-            setOpacity: gsap.quickTo(letter, "opacity", { duration: 0.28, ease: "power3.out" }),
-          }));
-
-          const handleMouseMove = (event: MouseEvent) => {
-            setters.forEach(({ setScale, setY, setRotate, setOpacity }, index) => {
-              const rect = letters[index].getBoundingClientRect();
-              const distance = Math.hypot(
-                event.clientX - (rect.left + rect.width / 2),
-                event.clientY - (rect.top + rect.height / 2)
-              );
-              const power = Math.max(0, 1 - distance / 150);
-              setScale(1 + power * 0.13);
-              setY(-power * 9);
-              setRotate((event.clientX - (rect.left + rect.width / 2)) * 0.08);
-              setOpacity(1 - power * 0.08);
-            });
-          };
-
-          const handleMouseLeave = () => {
-            setters.forEach(({ setScale, setY, setRotate, setOpacity }) => {
-              setScale(1);
-              setY(0);
-              setRotate(0);
-              setOpacity(1);
-            });
-          };
-
-          wrap.addEventListener("mousemove", handleMouseMove, { passive: true });
-          wrap.addEventListener("mouseleave", handleMouseLeave);
-
-          cleanups.push(() => {
-            wrap.removeEventListener("mousemove", handleMouseMove);
-            wrap.removeEventListener("mouseleave", handleMouseLeave);
-          });
-        }
-
-        return () => {
-          cleanups.forEach((fn) => fn());
-        };
       });
     }, sectionRef);
 
-    return () => ctx.revert();
+    return () => {
+      cleanupHeadingEffects();
+      ctx.revert();
+    };
   }, []);
 
   return (
@@ -329,7 +281,7 @@ export function SkillsSection() {
           <div className="projects-name-container flex flex-col items-center">
             <h1
               aria-label="SKILLS"
-              className="flex justify-center overflow-hidden text-center font-outfit text-[clamp(3.25rem,10.5vw,8.5rem)] font-black uppercase leading-none tracking-[-0.05em] text-white"
+              className="section-heading-size flex justify-center overflow-hidden text-center font-outfit font-black uppercase leading-none tracking-[-0.05em] text-white"
               style={{ perspective: "600px" }}
             >
               {"SKILLS".split("").map((char, idx) => (

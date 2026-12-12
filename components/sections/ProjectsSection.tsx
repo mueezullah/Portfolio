@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Flip } from "gsap/Flip";
 import { MOTION } from "@/lib/animations/tokens";
+import { attachInteractiveHeadingEffects } from "@/lib/animations";
 import {
   FiGithub,
   FiArrowUpRight,
@@ -123,6 +124,7 @@ const projectsData: Project[] = [
     ],
     image: "/projects/funding-App-Images/Initial.png",
     screenshots: [
+      "/projects/funding-App-Images/Initial.png",
       "/projects/funding-App-Images/Screenshot 2026-12-10 233838.png",
       "/projects/funding-App-Images/Screenshot 2026-12-10 234417.png",
       "/projects/funding-App-Images/Screenshot 2026-12-10 234530.png",
@@ -163,8 +165,10 @@ const projectsData: Project[] = [
       { label: "Scoring Model", value: "Multi-Template Heuristic ATS", icon: "🎯" },
     ],
     techStack: ["React", "React Router", "Tailwind CSS", "Puter.js", "Zustand"],
-    image: "/projects/ai_resume_analyzer.jpg",
-    screenshots: ["/projects/ai_resume_analyzer.jpg"],
+    image: "/projects/AI-Resume-Analyzer/resumind-portfolio.png",
+    screenshots: [
+      "/projects/AI-Resume-Analyzer/Screenshot 2026-12-12 145529.png",
+    ],
     githubUrl: "https://github.com/mueezullah",
     liveUrl: "https://github.com/mueezullah",
     systemDesignUrl: "https://github.com/mueezullah",
@@ -187,29 +191,48 @@ const projectsData: Project[] = [
     projectType: "Full-Stack SaaS Platform",
     role: "Full-Stack & Queue Architect",
     description:
-      "A bulk email outreach app built with React, TypeScript, Node.js, Express, and PostgreSQL allowing users to send personalized campaigns with PDF resume attachments directly via their own Gmail accounts.",
+      "A full-stack outreach web application built to streamline targeted email campaigns, including job and HR outreach and bulk cold emailing, directly through a user's connected Gmail account. SendFlow uses a Redis-backed BullMQ worker architecture with rate limiting, daily quota enforcement and Socket.IO live progress updates instead of blocking HTTP delivery requests.",
     highlights: [
-      "Designed a BullMQ and Redis job queue that sends emails with random delays, retries, and pause/resume/cancel controls",
-      "Real-time campaign progress tracking streamed to the client through Socket.io",
-      "Implemented open tracking, unsubscribe handling, automatic bounce blacklisting, and per-plan send limits to protect Gmail reputation",
+      "Built a React 19 and TypeScript full-stack architecture with Express 5, PostgreSQL and Redis, decoupling web traffic from background email workers",
+      "Powered BullMQ workers with 3 automatic retries, 5-second exponential backoff and 3 priority tiers for scheduled, paused, resumed and cancelled campaigns",
+      "Streamed live campaign progress, ETA and per-recipient delivery status to the UI through Redis Pub/Sub and Socket.IO with no client polling",
+      "Enforced 3-tier monthly, daily and hourly quotas, a 400-email daily personal Gmail cap and randomized 8-20 second inter-email delays",
+      "Integrated Google OAuth2, JWT and AES token encryption with server-side HTML sanitization, plain-text fallback, open tracking and unsubscribe filtering",
+      "Designed an 11-table PostgreSQL schema with Recharts analytics, CSV import/export and a scored HR contact database",
+      "Delivered 9 frontend pages and 11 reusable components with 62 passing unit tests across 11 Vitest suites",
     ],
     specs: [
-      { label: "Job Queue", value: "BullMQ + Redis Workers", icon: "⚡" },
-      { label: "Realtime", value: "Socket.io Live Progress", icon: "🔴" },
-      { label: "Database", value: "PostgreSQL Campaign Store", icon: "🐘" },
-      { label: "Deliverability", value: "Bounce Blacklist + Rate Limits", icon: "🛡️" },
+      { label: "Job Queue", value: "BullMQ + 3 Retries + Priority Tiers", icon: "⚡" },
+      { label: "Realtime", value: "Redis Pub/Sub + Socket.IO", icon: "🔴" },
+      { label: "Database", value: "11-Table PostgreSQL Schema", icon: "🐘" },
+      { label: "Deliverability", value: "3-Tier Quotas + Gmail Safety Caps", icon: "🛡️" },
     ],
     techStack: [
-      "React",
+      "React 19",
       "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Recharts",
+      "Axios",
+      "Socket.IO",
       "Node.js",
-      "Express",
+      "Express 5",
       "PostgreSQL",
       "Redis",
-      "Socket.io",
+      "BullMQ",
+      "Google OAuth2",
+      "JWT",
+      "Nodemailer",
+      "bcryptjs",
+      "Multer",
+      "Docker Compose",
+      "Vitest",
+      "ESLint",
     ],
-    image: "/projects/syncspace_saas.jpg",
-    screenshots: ["/projects/syncspace_saas.jpg"],
+    image: "/projects/SendFlow/sendflow-portfolio.png",
+    screenshots: [
+      "/projects/SendFlow/Screenshot 2026-12-11 191341.png",
+    ],
     githubUrl: "https://github.com/mueezullah",
     liveUrl: "https://github.com/mueezullah",
     systemDesignUrl: "https://github.com/mueezullah",
@@ -226,25 +249,25 @@ const projectsData: Project[] = [
   {
     id: "lumina-shop",
     number: "04",
-    title: "LUMINA COMMERCE",
-    subtitle: "3D Visualizer & Immersive Storefront (Coming Soon)",
-    period: "Upcoming",
-    projectType: "Frontend Showcase (Placeholder)",
+    title: "PERSONAL PORTFOLIO",
+    subtitle: "Developer Portfolio & Interactive Showcase",
+    period: "2026",
+    projectType: "Frontend Portfolio",
     role: "Frontend Developer",
     description:
-      "Placeholder frontend project — an interactive boutique storefront with smooth view transitions, faceted filtering, and micro-interactions.",
+      "A polished personal portfolio showcasing projects, experience, skills, certifications, and activity through immersive motion and responsive layouts.",
     highlights: [
-      "Smooth 60fps view transitions and micro-interactions optimized for high refresh rates",
-      "Instant faceted filtering and search with optimistic UI updates",
-      "Responsive layout and gesture-friendly navigation",
+      "Built immersive project presentations with smooth view transitions and GSAP motion",
+      "Designed responsive portfolio sections for projects, experience, skills, and certifications",
+      "Added interactive UI details optimized for desktop and mobile navigation",
     ],
     specs: [
       { label: "Rendering", value: "Next.js App Router", icon: "🚀" },
       { label: "Transitions", value: "60 FPS Micro-Interactions", icon: "✨" },
     ],
     techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-    image: "/projects/lumina_shop.jpg",
-    screenshots: ["/projects/lumina_shop.jpg"],
+    image: "/projects/Mueez-Portfolio.png",
+    screenshots: ["/projects/Mueez-Portfolio.png"],
     githubUrl: "https://github.com/mueezullah",
     liveUrl: "https://github.com/mueezullah",
     category: "frontend",
@@ -253,32 +276,32 @@ const projectsData: Project[] = [
       "linear-gradient(135deg, rgb(131, 24, 67) 0%, rgb(190, 24, 93) 40%, rgb(236, 72, 153) 80%, rgb(251, 207, 232) 100%)",
     badgeText: "Frontend",
     telemetry: [
-      { label: "Status", stat: "Upcoming" },
+      { label: "Status", stat: "Live" },
       { label: "Track", stat: "Frontend" },
     ],
   },
   {
     id: "nexus-ui",
     number: "05",
-    title: "NEXUS UI STUDIO",
-    subtitle: "Design System & Accessible Component Kit (Coming Soon)",
-    period: "Upcoming",
-    projectType: "Frontend Showcase (Placeholder)",
+    title: "WIZARD'S AGENCY",
+    subtitle: "Creative Agency Website",
+    period: "2026",
+    projectType: "Frontend Agency Showcase",
     role: "Frontend Developer",
     description:
-      "Placeholder frontend project — an accessible component kit and live interactive playground with fluid design tokens and real-time theme customization.",
+      "A modern agency website designed to present services, brand identity, and creative work through a polished visual experience.",
     highlights: [
-      "Accessible UI primitives with keyboard navigation and focus management",
-      "Dynamic theme builder with exportable CSS custom properties",
-      "Zero-runtime styling with Tailwind CSS",
+      "Created a bold, responsive agency presentation with strong visual hierarchy",
+      "Designed reusable sections for services, content, and client showcases",
+      "Focused on polished typography, layout consistency, and mobile responsiveness",
     ],
     specs: [
       { label: "Accessibility", value: "Keyboard & ARIA Ready", icon: "♿" },
       { label: "Tokens", value: "Dynamic Theme Exporter", icon: "🎨" },
     ],
     techStack: ["Next.js", "TypeScript", "React", "Tailwind CSS", "Storybook"],
-    image: "/projects/nexus_ui.jpg",
-    screenshots: ["/projects/nexus_ui.jpg"],
+    image: "/projects/Wizards-Agency.png",
+    screenshots: ["/projects/Wizards-Agency.png"],
     githubUrl: "https://github.com/mueezullah",
     liveUrl: "https://github.com/mueezullah",
     category: "frontend",
@@ -287,41 +310,7 @@ const projectsData: Project[] = [
       "linear-gradient(135deg, rgb(49, 46, 129) 0%, rgb(67, 56, 202) 40%, rgb(99, 102, 241) 80%, rgb(199, 210, 254) 100%)",
     badgeText: "Frontend",
     telemetry: [
-      { label: "Status", stat: "Upcoming" },
-      { label: "Track", stat: "Frontend" },
-    ],
-  },
-  {
-    id: "aether-motion",
-    number: "06",
-    title: "AETHER MOTION",
-    subtitle: "Interactive Editorial & Scroll Experience (Coming Soon)",
-    period: "Upcoming",
-    projectType: "Frontend Showcase (Placeholder)",
-    role: "Frontend Developer",
-    description:
-      "Placeholder frontend project — an editorial showcase focused on smooth scroll choreography, kinetic typography, and interactive canvas effects.",
-    highlights: [
-      "Scroll-driven GSAP timelines paired with Lenis smooth scrolling",
-      "Kinetic typography and fluid layout transitions",
-      "Lightweight 60fps canvas background interactions",
-    ],
-    specs: [
-      { label: "Motion", value: "GSAP + Lenis Choreography", icon: "⚡" },
-      { label: "Performance", value: "60 FPS GPU-Accelerated", icon: "🚀" },
-    ],
-    techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion"],
-    image: "/projects/devpulse_telemetry.jpg",
-    screenshots: ["/projects/devpulse_telemetry.jpg"],
-    githubUrl: "https://github.com/mueezullah",
-    liveUrl: "https://github.com/mueezullah",
-    category: "frontend",
-    accentColor: "#10b981",
-    gradient:
-      "linear-gradient(135deg, rgb(6, 78, 59) 0%, rgb(4, 120, 87) 40%, rgb(16, 185, 129) 80%, rgb(167, 243, 208) 100%)",
-    badgeText: "Frontend",
-    telemetry: [
-      { label: "Status", stat: "Upcoming" },
+      { label: "Status", stat: "Live" },
       { label: "Track", stat: "Frontend" },
     ],
   },
@@ -380,7 +369,7 @@ function renderTechIcon(tech: string) {
 }
 
 export function ProjectsSection() {
-  const [activeCategory, setActiveCategory] = useState<"fullstack" | "frontend">("fullstack");
+  const activeCategory = "fullstack";
   const [activeIndex, setActiveIndex] = useState(0);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [isDetailOpen, setIsDetailOpen] = useState(false);
@@ -469,7 +458,7 @@ export function ProjectsSection() {
     if (!section || !stage || !listTrack) return;
 
     let handleResize: (() => void) | null = null;
-    let cleanupHeadingListeners: (() => void) | null = null;
+    let cleanupHeadingEffects: (() => void) | null = null;
 
     const ctx = gsap.context(() => {
       const workEl = workSectionRef.current;
@@ -489,90 +478,34 @@ export function ProjectsSection() {
       };
 
       if (headingEl) {
-        const letters = headingEl.querySelectorAll<HTMLElement>(".projects-letter");
+        const heading = headingEl.querySelector<HTMLElement>("h2");
+        const letters = heading
+          ? Array.from(heading.querySelectorAll<HTMLElement>(".projects-letter"))
+          : [];
         const accentRule = headingEl.querySelector<HTMLElement>(".projects-accent-rule");
 
-        if (prefersReducedMotion) {
-          gsap.set(letters, { yPercent: 0, rotateX: 0, opacity: 1 });
-          if (accentRule) gsap.set(accentRule, { scaleX: 1, opacity: 1 });
-        } else {
-          const headingTl = gsap.timeline({
-            scrollTrigger: {
-              trigger: headingEl,
-              start: "top 82%",
-              toggleActions: "play none none reverse",
-            },
-          });
+        if (heading) {
+          cleanupHeadingEffects = attachInteractiveHeadingEffects(heading, letters);
+        }
 
-          headingTl.fromTo(
-            letters,
-            { yPercent: 118, rotateX: -72, scale: 0.72, opacity: 0, filter: "blur(8px)" },
+        if (prefersReducedMotion) {
+          if (accentRule) gsap.set(accentRule, { scaleX: 1, opacity: 1 });
+        } else if (accentRule && heading) {
+          gsap.fromTo(
+            accentRule,
+            { scaleX: 0, opacity: 0 },
             {
-              yPercent: 0,
-              rotateX: 0,
-              scale: 1,
+              scaleX: 1,
               opacity: 1,
-              filter: "blur(0px)",
-              duration: 0.85,
-              stagger: 0.055,
-              ease: "back.out(1.55)",
+              duration: MOTION.duration.fast,
+              ease: MOTION.ease.out,
+              scrollTrigger: {
+                trigger: heading,
+                start: "top 88%",
+                toggleActions: "play none none reverse",
+              },
             }
           );
-
-          if (accentRule) {
-            headingTl.fromTo(
-              accentRule,
-              { scaleX: 0, opacity: 0 },
-              {
-                scaleX: 1,
-                opacity: 1,
-                duration: MOTION.duration.fast,
-                ease: MOTION.ease.out,
-              },
-              "-=0.45"
-            );
-          }
-
-          if (!window.matchMedia("(pointer: coarse)").matches) {
-            const setters = Array.from(letters).map((letter) => ({
-              setScale: gsap.quickTo(letter, "scale", { duration: 0.28, ease: "power3.out" }),
-              setY: gsap.quickTo(letter, "y", { duration: 0.28, ease: "power3.out" }),
-              setRotate: gsap.quickTo(letter, "rotateY", { duration: 0.28, ease: "power3.out" }),
-              setOpacity: gsap.quickTo(letter, "opacity", { duration: 0.28, ease: "power3.out" }),
-            }));
-
-            const handleMouseMove = (event: MouseEvent) => {
-              setters.forEach(({ setScale, setY, setRotate, setOpacity }, index) => {
-                const rect = letters[index].getBoundingClientRect();
-                const distance = Math.hypot(
-                  event.clientX - (rect.left + rect.width / 2),
-                  event.clientY - (rect.top + rect.height / 2)
-                );
-                const power = Math.max(0, 1 - distance / 150);
-                setScale(1 + power * 0.13);
-                setY(-power * 9);
-                setRotate((event.clientX - (rect.left + rect.width / 2)) * 0.08);
-                setOpacity(1 - power * 0.08);
-              });
-            };
-
-            const handleMouseLeave = () => {
-              setters.forEach(({ setScale, setY, setRotate, setOpacity }) => {
-                setScale(1);
-                setY(0);
-                setRotate(0);
-                setOpacity(1);
-              });
-            };
-
-            headingEl.addEventListener("mousemove", handleMouseMove, { passive: true });
-            headingEl.addEventListener("mouseleave", handleMouseLeave);
-
-            cleanupHeadingListeners = () => {
-              headingEl.removeEventListener("mousemove", handleMouseMove);
-              headingEl.removeEventListener("mouseleave", handleMouseLeave);
-            };
-          }
         }
       }
 
@@ -702,7 +635,7 @@ export function ProjectsSection() {
       if (handleResize) {
         window.removeEventListener("resize", handleResize);
       }
-      cleanupHeadingListeners?.();
+      cleanupHeadingEffects?.();
       ctx.revert();
     };
   }, [activeCategory, filteredProjects.length]);
@@ -1023,13 +956,6 @@ export function ProjectsSection() {
 
   const activeProject = filteredProjects[activeIndex] ?? filteredProjects[0];
 
-  const handleCategoryChange = (category: "fullstack" | "frontend") => {
-    if (category === activeCategory) return;
-    itemButtonsRef.current = [];
-    setActiveIndex(0);
-    setActiveCategory(category);
-  };
-
   return (
     <>
       {/* ============================================================ */}
@@ -1055,7 +981,7 @@ export function ProjectsSection() {
               <div ref={headingRef} className="projects-name-container flex flex-col items-center">
                 <h2
                   aria-label="Projects"
-                  className="flex justify-center overflow-hidden text-center font-outfit text-[clamp(3rem,9.5vw,8rem)] font-black uppercase leading-none tracking-[-0.05em] text-[#1D1D1D]"
+                  className="section-heading-size flex justify-center overflow-hidden text-center font-outfit font-black uppercase leading-none tracking-[-0.05em] text-[#1D1D1D]"
                   style={{ perspective: "600px" }}
                 >
                   {"Projects".split("").map((char, idx) => (
@@ -1094,7 +1020,7 @@ export function ProjectsSection() {
             style={{ backgroundColor: "#F4F4F4" }}
           >
           <div className="relative mx-auto w-full max-w-7xl h-full flex flex-col justify-center">
-            {/* 2-Part Category Switcher (Full Stack | Frontend) */}
+            {/* Project category tabs are temporarily hidden; restore them when ready.
             <div className="absolute top-16 sm:top-20 left-0 right-0 z-20 flex justify-center">
               <div
                 className="inline-flex items-center gap-1 rounded-xl border px-2 py-1.5 backdrop-blur-md transition-all duration-300"
@@ -1131,6 +1057,7 @@ export function ProjectsSection() {
                 })}
               </div>
             </div>
+            */}
 
             {/* Main Two-Side Layout */}
             <div className="w-full h-full pt-14 pb-10 lg:py-0 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-12 xl:gap-16 items-center">
@@ -1239,7 +1166,7 @@ export function ProjectsSection() {
                   aria-label={`Open details for active project: ${activeProject.title}`}
                 >
                   {/* Images Layer with Soft Crossfade */}
-                  {projectsData.map((project, idx) => (
+                  {filteredProjects.map((project, idx) => (
                     <div
                       key={project.id}
                       className="absolute inset-0 transition-all duration-500 ease-out"
@@ -1263,18 +1190,7 @@ export function ProjectsSection() {
 
                   {/* Top Badge Overlay */}
                   <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 pointer-events-none z-10">
-                    <span
-                      className="rounded-full px-3 py-1 text-[10px] font-mono font-semibold tracking-wider uppercase backdrop-blur-md"
-                      style={{
-                        backgroundColor: `#f4d1a025`,
-                        border: `1px solid #f4d1a055`,
-                        color: "#f4d1a0",
-                      }}
-                    >
-                      {activeProject.badgeText}
-                    </span>
-
-                    <span className="font-mono text-[10px] text-zinc-300 bg-black/55 border border-white/10 px-2.5 py-0.5 rounded-full backdrop-blur-md">
+                    <span className="ml-auto font-mono text-[10px] text-zinc-300 bg-black/55 border border-white/10 px-2.5 py-0.5 rounded-full backdrop-blur-md">
                       {activeProject.period}
                     </span>
                   </div>
@@ -1416,19 +1332,6 @@ export function ProjectsSection() {
             >
               <div className="w-full max-w-7xl mx-auto px-6 md:px-10">
                 <div className="max-w-4xl">
-                  <div className="flex items-center gap-2 mb-2 sm:mb-3">
-                    <span
-                      className="rounded-full px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest backdrop-blur-md"
-                      style={{
-                        backgroundColor: `#f4d1a025`,
-                        border: `1px solid ${selectedProject.accentColor}50`,
-                        color: "#f4d1a0",
-                      }}
-                    >
-                      {selectedProject.badgeText}
-                    </span>
-                  </div>
-
                   <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black font-outfit uppercase tracking-tight text-white leading-none">
                     {selectedProject.title}
                   </h1>

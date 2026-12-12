@@ -6,3 +6,4 @@ export * from "./useVelocityMarquee";
 export * from "./useAtmosphere";
 export * from "./useTimelineLaser";
 export * from "./RollingNumber";
+export * from "./headingEffects";

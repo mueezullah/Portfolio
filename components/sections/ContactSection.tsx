@@ -10,6 +10,7 @@ import {
   FiCheck,
 } from "react-icons/fi";
 import { useDirectionFill } from "@/lib/animations";
+import { HoverHeading } from "@/components/sections/HoverHeading";
 
 /* ─── UPDATE THESE ──────────────────────────────────────────────────────── */
 const CONTACT_EMAIL = "mueezz.ullah@gmail.com";
@@ -130,9 +131,10 @@ export function ContactSection() {
         {/* ── Header ── */}
         <div className="mb-8 md:mb-10 flex w-full select-none flex-col items-center justify-center">
           <div className="projects-name-container w-full overflow-hidden">
-            <h2 className="whitespace-nowrap text-center font-outfit text-[clamp(3.1rem,10.2vw,8.5rem)] font-black uppercase leading-none tracking-[-0.05em] text-white">
-              Contact Us
-            </h2>
+            <HoverHeading
+              text="Contact Us"
+              className="text-center font-outfit font-black uppercase leading-none tracking-[-0.05em] text-white"
+            />
           </div>
         </div>
 

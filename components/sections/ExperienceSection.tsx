@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Image from "next/image";
 import {
   FiCalendar,
   FiMapPin,
@@ -10,7 +9,11 @@ import {
 } from "react-icons/fi";
 import { HiSparkles } from "react-icons/hi2";
 import { experiences, Experience } from "@/lib/data/experience";
-import { useTimelineLaser, useScrollWords } from "@/lib/animations";
+import {
+  attachInteractiveHeadingEffects,
+  useTimelineLaser,
+  useScrollWords,
+} from "@/lib/animations";
 
 function renderScrollWords(text: string) {
   return text.split(" ").map((word, wIdx) => (
@@ -49,9 +52,19 @@ function ExperienceCardItem({
       {/* Top Header Row */}
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-5 border-b border-white/5 pb-5">
         <div className="flex items-start gap-4">
-          {/* Company Monogram Badge */}
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.06] text-sm font-mono font-bold text-[#f4d1a0] shadow-inner ring-1 ring-white/5 transition-transform duration-300 group-hover:scale-105 group-hover:border-[#f4d1a0]/40">
-            {initials}
+          {/* Company Logo or Monogram Badge */}
+          <div className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] text-sm font-mono font-bold text-[#f4d1a0] shadow-inner ring-1 ring-white/5 transition-transform duration-300 group-hover:scale-105 group-hover:border-[#f4d1a0]/40">
+            {exp.logo ? (
+              <Image
+                src={exp.logo}
+                alt={`${exp.company} logo`}
+                fill
+                sizes="48px"
+                className="object-cover"
+              />
+            ) : (
+              initials
+            )}
           </div>
 
           <div>
@@ -110,7 +123,7 @@ function ExperienceCardItem({
       {/* Highlights with elegant bullets */}
       <div className="mb-6 space-y-2.5">
         <p className="text-xs font-mono uppercase tracking-wider text-zinc-500 mb-2">
-          Key Impact & Engineering Contributions:
+          KEY IMPACT & ENGINEERING CONTRIBUTIONS
         </p>
         <ul ref={highlightsRef} className="space-y-2">
           {exp.highlights.map((highlight, hIdx) => (
@@ -151,85 +164,10 @@ export function ExperienceSection() {
     const heading = headingRef.current;
     if (!heading) return;
 
-    gsap.registerPlugin(ScrollTrigger);
-
-    const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia();
-      const letters = heading.querySelectorAll<HTMLElement>(".experience-heading-letter");
-
-      mm.add("(prefers-reduced-motion: reduce)", () => {
-        gsap.set(letters, { yPercent: 0, rotateX: 0, scale: 1, opacity: 1 });
-      });
-
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const timeline = gsap.timeline({
-          scrollTrigger: {
-            trigger: heading,
-            start: "top 88%",
-            toggleActions: "play none none reverse",
-          },
-        });
-
-        timeline.fromTo(
-          letters,
-          { yPercent: 118, rotateX: -72, scale: 0.72, opacity: 0, filter: "blur(8px)" },
-          {
-            yPercent: 0,
-            rotateX: 0,
-            scale: 1,
-            opacity: 1,
-            filter: "blur(0px)",
-            duration: 0.85,
-            stagger: 0.055,
-            ease: "back.out(1.55)",
-          }
-        );
-
-        if (!window.matchMedia("(pointer: coarse)").matches) {
-          const setters = Array.from(letters).map((letter) => ({
-            setScale: gsap.quickTo(letter, "scale", { duration: 0.28, ease: "power3.out" }),
-            setY: gsap.quickTo(letter, "y", { duration: 0.28, ease: "power3.out" }),
-            setRotate: gsap.quickTo(letter, "rotateY", { duration: 0.28, ease: "power3.out" }),
-            setOpacity: gsap.quickTo(letter, "opacity", { duration: 0.28, ease: "power3.out" }),
-          }));
-
-          const handleMouseMove = (event: MouseEvent) => {
-            setters.forEach(({ setScale, setY, setRotate, setOpacity }, index) => {
-              const letter = letters[index];
-              const rect = letter.getBoundingClientRect();
-              const distance = Math.hypot(
-                event.clientX - (rect.left + rect.width / 2),
-                event.clientY - (rect.top + rect.height / 2)
-              );
-              const power = Math.max(0, 1 - distance / 150);
-              setScale(1 + power * 0.13);
-              setY(-power * 9);
-              setRotate((event.clientX - (rect.left + rect.width / 2)) * 0.08);
-              setOpacity(1 - power * 0.08);
-            });
-          };
-
-          const handleMouseLeave = () => {
-            setters.forEach(({ setScale, setY, setRotate, setOpacity }) => {
-              setScale(1);
-              setY(0);
-              setRotate(0);
-              setOpacity(1);
-            });
-          };
-
-          heading.addEventListener("mousemove", handleMouseMove, { passive: true });
-          heading.addEventListener("mouseleave", handleMouseLeave);
-
-          return () => {
-            heading.removeEventListener("mousemove", handleMouseMove);
-            heading.removeEventListener("mouseleave", handleMouseLeave);
-          };
-        }
-      });
-    }, heading);
-
-    return () => ctx.revert();
+    const letters = Array.from(
+      heading.querySelectorAll<HTMLElement>(".experience-heading-letter")
+    );
+    return attachInteractiveHeadingEffects(heading, letters);
   }, []);
 
   return (
@@ -245,7 +183,7 @@ export function ExperienceSection() {
             <h2
               ref={headingRef}
               aria-label="Experience"
-              className="experience-heading relative overflow-hidden text-center font-outfit text-[clamp(3.1rem,10.2vw,8.5rem)] font-black uppercase leading-none tracking-[-0.05em] text-white"
+              className="experience-heading section-heading-size relative overflow-hidden text-center font-outfit font-black uppercase leading-none tracking-[-0.05em] text-white"
             >
               {"EXPERIENCE".split("").map((letter, index) => (
                 <span
@@ -257,6 +195,10 @@ export function ExperienceSection() {
                 </span>
               ))}
             </h2>
+            <div
+              aria-hidden="true"
+              className="mx-auto mt-3 h-[2px] w-24 origin-center rounded-full bg-gradient-to-r from-transparent via-[#f4d1a0]/70 to-transparent sm:w-32"
+            />
           </div>
         </div>
 

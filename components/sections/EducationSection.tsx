@@ -1,5 +1,6 @@
 import { FiCalendar, FiAward } from "react-icons/fi";
 import { HiOutlineAcademicCap } from "react-icons/hi";
+import { HoverHeading } from "@/components/sections/HoverHeading";
 
 const educationItems = [
   {
@@ -55,29 +56,10 @@ export function EducationSection() {
         {/* Header */}
         <div className="mb-8 md:mb-10 flex w-full select-none flex-col items-center justify-center">
           <div className="projects-name-container w-full overflow-hidden">
-            <h2
-              aria-label="Education & Achievements"
-              className="whitespace-nowrap text-center font-outfit text-[5.2vw] font-black uppercase leading-none tracking-[-0.05em] text-white lg:text-[clamp(2.6rem,5.2vw,5rem)]"
-            >
-              <span
-                aria-hidden="true"
-                className="inline-block"
-              >
-                Education
-              </span>{" "}
-              <span
-                aria-hidden="true"
-                className="inline-block"
-              >
-                &amp;
-              </span>{" "}
-              <span
-                aria-hidden="true"
-                className="inline-block"
-              >
-                Achievements
-              </span>
-            </h2>
+            <HoverHeading
+              text="Education & Achievements"
+              className="text-center font-outfit font-black uppercase leading-none tracking-[-0.05em] text-white"
+            />
           </div>
         </div>
 
