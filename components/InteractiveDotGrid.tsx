@@ -167,7 +167,7 @@ export function InteractiveDotGrid({ className = "fixed inset-0" }: InteractiveD
       const pointerTarget = document.elementFromPoint(e.clientX, e.clientY);
       const isOverComponent = Boolean(
         pointerTarget?.closest(
-          "[data-site-navbar], nav, button, input, textarea, select, [role='button'], [class*='card'], [class*='box'], [class*='rounded'], #contact form, #education",
+          "[data-site-navbar], nav, button, input, textarea, select, [role='button'], [class*='card'], [class*='box'], [class*='rounded'], #contact form",
         ),
       );
 
