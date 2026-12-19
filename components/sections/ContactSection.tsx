@@ -236,7 +236,7 @@ export function ContactSection() {
 
           {/* RIGHT: form */}
           <div className="flex h-full flex-col rounded-[20px] border border-white/10 bg-[#1e1e20] p-5 sm:p-6 transition-all duration-300 hover:border-white/20">
-            <p className="mb-3 text-xs font-medium uppercase tracking-[0.25em] text-zinc-500">
+            <p className="mb-3 text-center text-xs font-medium uppercase tracking-[0.25em] text-zinc-500">
               Send a message
             </p>
             <form
