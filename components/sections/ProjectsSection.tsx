@@ -146,7 +146,7 @@ const projectsData: Project[] = [
   {
     id: "resume-analyzer",
     number: "02",
-    title: "AI RESUME ANALYZER",
+    title: "RESUME AI",
     subtitle: "ATS-Optimised Resume Intelligence Engine",
     period: "Aug 2025",
     projectType: "Full-Stack AI Web Application",
@@ -405,7 +405,7 @@ export function ProjectsSection() {
     isDetailOpenRef.current = isDetailOpen;
   }, [isDetailOpen]);
 
-  // Cursor-reactive 3D tilt on portrait card (zero React re-renders)
+  // Cursor-reactive 3D tilt & specular sheen on portrait card (zero React re-renders)
   const handleCardMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
     const card = portraitCardRef.current;
     if (!card) return;
@@ -416,16 +416,20 @@ export function ProjectsSection() {
     const y = e.clientY - rect.top;
     const cx = rect.width / 2;
     const cy = rect.height / 2;
-    const rotX = ((y - cy) / cy) * -5;
-    const rotY = ((x - cx) / cx) * 5;
+    const rotX = ((y - cy) / cy) * -4.5;
+    const rotY = ((x - cx) / cx) * 4.5;
 
-    card.style.transform = `perspective(1100px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale3d(1.018, 1.018, 1.018)`;
+    card.style.setProperty("--glare-x", `${((x / rect.width) * 100).toFixed(1)}%`);
+    card.style.setProperty("--glare-y", `${((y / rect.height) * 100).toFixed(1)}%`);
+    card.style.setProperty("--glare-opacity", "1");
+    card.style.transform = `perspective(1200px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale3d(1.015, 1.015, 1.015)`;
   }, []);
 
   const handleCardMouseLeave = useCallback(() => {
     const card = portraitCardRef.current;
     if (!card) return;
-    card.style.transform = "perspective(1100px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)";
+    card.style.setProperty("--glare-opacity", "0");
+    card.style.transform = "perspective(1200px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)";
   }, []);
 
   // Lock body scroll & hide navbar when detail view is open
@@ -558,7 +562,12 @@ export function ProjectsSection() {
         });
       }
 
-      const updatePosition = (progress: number) => {
+      const yTo = gsap.quickTo(listTrack, "y", {
+        duration: prefersReducedMotion ? 0 : 0.65,
+        ease: "power3.out",
+      });
+
+      const updatePosition = (progress: number, immediate = false) => {
         if (!stageRef.current || !listContainerRef.current || !listTrackRef.current) return;
         const totalProjects = filteredProjects.length;
         const rawIndex = progress * (totalProjects - 1);
@@ -591,7 +600,11 @@ export function ProjectsSection() {
         }
 
         const targetY = containerCenter - currentCenter;
-        gsap.set(track, { y: targetY });
+        if (immediate) {
+          gsap.set(track, { y: targetY });
+        } else {
+          yTo(targetY);
+        }
 
         if (progressBarRef.current) {
           progressBarRef.current.style.transform = `scaleX(${Math.max(0.06, progress)})`;
@@ -603,7 +616,7 @@ export function ProjectsSection() {
         trigger: section,
         start: "top top",
         end: "bottom bottom",
-        scrub: 0.15,
+        scrub: 0.45,
         invalidateOnRefresh: true,
         onUpdate: (self) => {
           if (isAnimating.current || isDetailOpenRef.current) return;
@@ -611,7 +624,7 @@ export function ProjectsSection() {
         },
         onRefresh: (self) => {
           if (isAnimating.current || isDetailOpenRef.current) return;
-          updatePosition(self.progress);
+          updatePosition(self.progress, true);
         },
       });
 
@@ -619,13 +632,13 @@ export function ProjectsSection() {
       requestAnimationFrame(() => {
         ScrollTrigger.refresh();
         if (scrollTriggerInstance.current) {
-          updatePosition(scrollTriggerInstance.current.progress || 0);
+          updatePosition(scrollTriggerInstance.current.progress || 0, true);
         }
       });
 
       handleResize = () => {
         if (scrollTriggerInstance.current) {
-          updatePosition(scrollTriggerInstance.current.progress || 0);
+          updatePosition(scrollTriggerInstance.current.progress || 0, true);
         }
       };
       window.addEventListener("resize", handleResize);
@@ -733,7 +746,7 @@ export function ProjectsSection() {
         left: cardRect.left,
         width: cardRect.width,
         height: cardRect.height,
-        borderRadius: "24px",
+        borderRadius: "28px",
         zIndex: 100,
       });
 
@@ -874,7 +887,7 @@ export function ProjectsSection() {
         left: targetRect.left,
         width: targetRect.width,
         height: targetRect.height,
-        borderRadius: "24px",
+        borderRadius: "28px",
         duration: 0.8,
         ease: "power3.inOut",
         onComplete: () => {
@@ -1016,10 +1029,10 @@ export function ProjectsSection() {
           {/* Sticky Stage Viewport Container */}
           <div
             ref={stageRef}
-            className="sticky top-0 z-10 h-screen w-full bg-[#F4F4F4] flex items-center justify-center overflow-hidden px-5 sm:px-6 md:px-10"
+            className="sticky top-0 z-10 h-screen w-full bg-[#F4F4F4] flex items-center justify-center overflow-hidden px-5 sm:px-8 lg:px-14"
             style={{ backgroundColor: "#F4F4F4" }}
           >
-          <div className="relative mx-auto w-full max-w-7xl h-full flex flex-col justify-center">
+          <div className="relative mx-auto w-full max-w-[96rem] h-full flex flex-col justify-center">
             {/* Project category tabs are temporarily hidden; restore them when ready.
             <div className="absolute top-16 sm:top-20 left-0 right-0 z-20 flex justify-center">
               <div
@@ -1059,35 +1072,43 @@ export function ProjectsSection() {
             </div>
             */}
 
-            {/* Main Two-Side Layout */}
-            <div className="w-full h-full pt-14 pb-10 lg:py-0 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-12 xl:gap-16 items-center">
+            {/* Main Two-Layer Editorial Stage */}
+            <div className="relative w-full h-full py-10 lg:py-0 flex flex-col lg:block justify-center gap-6">
             {/* ──────────────────────────────────────────────────────────
-                LEFT SIDE: Vertical List of Project Names
-                Only active item is full color & opacity; others are faded
+                FULL-WIDTH LAYER: Monumental Border-Only Project Titles
             ────────────────────────────────────────────────────────── */}
             <div
               ref={listContainerRef}
-              className="lg:col-span-7 h-[36vh] sm:h-[40vh] lg:h-full relative overflow-hidden select-none"
+              className="relative z-10 w-full h-[38vh] sm:h-[42vh] lg:h-[74vh] lg:top-1/2 lg:-translate-y-1/2 overflow-hidden select-none"
               style={{
                 maskImage:
-                  "linear-gradient(to bottom, transparent 0%, black 22%, black 78%, transparent 100%)",
+                  "linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%)",
                 WebkitMaskImage:
-                  "linear-gradient(to bottom, transparent 0%, black 22%, black 78%, transparent 100%)",
+                  "linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%)",
               }}
             >
               <div
                 ref={listTrackRef}
-                className="absolute top-0 left-0 w-full flex flex-col items-start transition-opacity duration-300 will-change-transform"
+                className="absolute top-0 left-0 w-full flex flex-col items-start transition-opacity duration-500 will-change-transform"
               >
                 {filteredProjects.map((project, idx) => {
                   const isActive = idx === activeIndex;
                   const distance = Math.abs(idx - activeIndex);
-                  const titleToneClass =
+                  const strokeStyle =
                     distance === 0
-                      ? "text-[#1D1D1D] opacity-100 translate-x-1"
+                      ? {
+                          color: "transparent",
+                          WebkitTextStroke: "2.2px #1D1D1D",
+                        }
                       : distance === 1
-                        ? "text-[#1D1D1D] opacity-40 group-hover:opacity-70"
-                        : "text-[#1D1D1D] opacity-15 group-hover:opacity-50";
+                        ? {
+                            color: "transparent",
+                            WebkitTextStroke: "1.4px rgba(29, 29, 29, 0.32)",
+                          }
+                        : {
+                            color: "transparent",
+                            WebkitTextStroke: "1.2px rgba(29, 29, 29, 0.16)",
+                          };
                   return (
                     <button
                       key={project.id}
@@ -1096,14 +1117,14 @@ export function ProjectsSection() {
                       }}
                       type="button"
                       onClick={() => handleItemClick(idx)}
-                      className="group relative flex items-start gap-3 sm:gap-5 lg:gap-6 py-3.5 sm:py-4 lg:py-5 pl-3 sm:pl-4 text-left w-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black rounded-xl transition-all duration-300"
+                      className="group relative flex items-start gap-4 sm:gap-7 py-5 sm:py-7 lg:py-9 pl-4 sm:pl-6 text-left w-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black rounded-2xl transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
                       aria-label={`${project.title} - Click to ${isActive ? "open details" : "scroll into view"}`}
                       aria-current={isActive ? "true" : undefined}
                     >
                       {/* Active Vertical Accent Hairline */}
                       <span
                         aria-hidden="true"
-                        className={`absolute left-0 top-4 bottom-4 w-[2px] rounded-full transition-all duration-500 ${
+                        className={`absolute left-0 top-6 bottom-6 w-[3px] rounded-full transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                           isActive ? "opacity-100 scale-y-100" : "opacity-0 scale-y-50"
                         }`}
                         style={{
@@ -1111,25 +1132,42 @@ export function ProjectsSection() {
                         }}
                       />
 
-                      {/* Project Name + Active Subtitle & Stack */}
+                      {/* Editorial Index Number */}
+                      <span
+                        aria-hidden="true"
+                        className={`pt-2 sm:pt-4 lg:pt-6 font-mono text-xs sm:text-sm font-medium tracking-[0.2em] tabular-nums transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                          isActive
+                            ? "text-[#1D1D1D] opacity-85 translate-x-2"
+                            : "text-[#1D1D1D] opacity-25 group-hover:opacity-55"
+                        }`}
+                      >
+                        {project.number}
+                      </span>
+
+                      {/* Project Name (Oversized Border-Only Text) + Active Subtitle */}
                       <div className="min-w-0 flex-1">
                         <span
-                          className={`block font-outfit font-black uppercase tracking-tight text-2xl sm:text-3xl md:text-4xl lg:text-[clamp(2rem,3.3vw,3.4rem)] leading-[1.04] transition-all duration-400 whitespace-nowrap overflow-hidden text-ellipsis ${titleToneClass}`}
+                          className={`block font-outfit font-black uppercase tracking-[-0.04em] text-[13vw] sm:text-[9.5vw] lg:text-[clamp(4.75rem,8.4vw,9.25rem)] leading-[0.9] whitespace-nowrap transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                            isActive
+                              ? "translate-x-3"
+                              : "group-hover:translate-x-1.5"
+                          }`}
+                          style={strokeStyle}
                         >
                           {project.title}
                         </span>
 
-                        {/* Active Project Micro-Context */}
+                        {/* Active Project Subtitle */}
                         <div
-                          className={`hidden sm:flex flex-wrap items-center gap-2 overflow-hidden transition-all duration-400 ${
+                          className={`hidden sm:block overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                             isActive
-                              ? "mt-2 max-h-14 opacity-100 translate-x-1"
+                              ? "mt-3.5 max-h-16 opacity-100 translate-x-3"
                               : "max-h-0 opacity-0"
                           }`}
                         >
-                          <span className="text-xs font-outfit text-[#1D1D1D]/70 truncate max-w-[320px]">
+                          <p className="text-sm sm:text-base lg:text-lg font-medium text-[#1D1D1D]/75 tracking-[-0.01em] max-w-xl leading-snug">
                             {project.subtitle}
-                          </span>
+                          </p>
                         </div>
                       </div>
                     </button>
@@ -1139,136 +1177,86 @@ export function ProjectsSection() {
             </div>
 
             {/* ──────────────────────────────────────────────────────────
-                RIGHT SIDE: 3:4 Portrait Image Card for Active Project
-                3D cursor tilt, specular glare, telemetry & dot rail
+                RIGHT-ALIGNED FLOATING GALLERY FRAME
+                3D cursor tilt & subtle specular sheen, zero overlay clutter
             ────────────────────────────────────────────────────────── */}
-            <div className="lg:col-span-5 flex flex-col items-center lg:items-end justify-center relative">
-              <div className="relative flex items-center gap-4 xl:gap-5">
-                {/* Portrait Card Frame */}
+            <div className="relative z-20 flex items-center justify-center lg:absolute lg:right-0 lg:top-1/2 lg:-translate-y-1/2">
+              <div
+                ref={portraitCardRef}
+                onClick={() => handleOpenProject(activeProject)}
+                onMouseMove={handleCardMouseMove}
+                onMouseLeave={handleCardMouseLeave}
+                className="group relative aspect-[4/5] w-[240px] sm:w-[300px] md:w-[340px] lg:w-[360px] xl:w-[430px] max-h-[38vh] sm:max-h-[42vh] lg:max-h-[68vh] rounded-[28px] overflow-hidden border border-black/[0.09] bg-[#121315] cursor-pointer transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.99] select-none will-change-transform"
+                style={{
+                  transformStyle: "preserve-3d",
+                  boxShadow:
+                    "0 32px 70px -18px rgba(0,0,0,0.26), 0 12px 28px -12px rgba(0,0,0,0.14), inset 0 1px 0 rgba(255,255,255,0.18)",
+                }}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    handleOpenProject(activeProject);
+                  }
+                }}
+                aria-label={`Open details for active project: ${activeProject.title}`}
+              >
+                {/* Images Layer with Soft Crossfade */}
+                {filteredProjects.map((project, idx) => (
+                  <div
+                    key={project.id}
+                    className="absolute inset-0 transition-all duration-600 ease-out"
+                    style={{
+                      opacity: idx === activeIndex ? 1 : 0,
+                      transform: idx === activeIndex ? "scale(1)" : "scale(1.04)",
+                      pointerEvents: idx === activeIndex ? "auto" : "none",
+                    }}
+                  >
+                    <Image
+                      src={project.image}
+                      alt={project.title}
+                      fill
+                      priority={idx === 0}
+                      sizes="(max-width: 1024px) 90vw, 560px"
+                      className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+                    />
+                    {/* Subtle gallery vignette for crisp edge contrast */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-black/5 pointer-events-none" />
+                  </div>
+                ))}
+
+                {/* Cursor-reactive specular light sheen */}
                 <div
-                  ref={portraitCardRef}
-                  onClick={() => handleOpenProject(activeProject)}
-                  onMouseMove={handleCardMouseMove}
-                  onMouseLeave={handleCardMouseLeave}
-                  className="group relative aspect-[3/4] w-[220px] sm:w-[270px] md:w-[300px] lg:w-[360px] xl:w-[400px] max-h-[45vh] lg:max-h-[64vh] rounded-[26px] overflow-hidden border border-black/10 bg-[#121315] shadow-[0_24px_60px_rgba(0,0,0,0.22)] cursor-pointer transition-transform duration-300 ease-out active:scale-[0.99] select-none will-change-transform"
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-300"
                   style={{
-                    transformStyle: "preserve-3d",
-                    boxShadow: "0 24px 60px -15px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.16)",
+                    opacity: "var(--glare-opacity, 0)",
+                    background:
+                      "radial-gradient(420px circle at var(--glare-x, 50%) var(--glare-y, 50%), rgba(255,255,255,0.14), transparent 65%)",
                   }}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      handleOpenProject(activeProject);
-                    }
-                  }}
-                  aria-label={`Open details for active project: ${activeProject.title}`}
-                >
-                  {/* Images Layer with Soft Crossfade */}
-                  {filteredProjects.map((project, idx) => (
-                    <div
-                      key={project.id}
-                      className="absolute inset-0 transition-all duration-500 ease-out"
-                      style={{
-                        opacity: idx === activeIndex ? 1 : 0,
-                        transform: idx === activeIndex ? "scale(1)" : "scale(1.05)",
-                        pointerEvents: idx === activeIndex ? "auto" : "none",
-                      }}
-                    >
-                      <Image
-                        src={project.image}
-                        alt={project.title}
-                        fill
-                        priority={idx === 0}
-                        sizes="(max-width: 1024px) 100vw, 500px"
-                        className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-black/45 pointer-events-none" />
-                    </div>
-                  ))}
+                />
 
-                  {/* Top Badge Overlay */}
-                  <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 pointer-events-none z-10">
-                    <span className="ml-auto font-mono text-[10px] text-zinc-300 bg-black/55 border border-white/10 px-2.5 py-0.5 rounded-full backdrop-blur-md">
-                      {activeProject.period}
-                    </span>
-                  </div>
-
-                  {/* Bottom Info + Telemetry + Explore CTA */}
-                  <div className="absolute bottom-3.5 inset-x-3.5 z-10 pointer-events-none flex flex-col gap-2.5">
-                    {activeProject.telemetry && activeProject.telemetry.length > 0 && (
-                      <div className="hidden sm:grid grid-cols-2 gap-2">
-                        {activeProject.telemetry.map((t) => (
-                          <div
-                            key={t.label}
-                            className="rounded-xl border border-white/10 bg-black/55 px-2.5 py-1.5 backdrop-blur-md"
-                          >
-                            <p className="font-mono text-[9px] uppercase tracking-wider text-zinc-400">
-                              {t.label}
-                            </p>
-                            <p className="font-mono text-xs font-bold text-white">
-                              {t.stat}
-                            </p>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-
-                    <div className="flex items-center justify-between gap-2 rounded-2xl border border-white/10 bg-black/50 px-3 py-2.5 backdrop-blur-md">
-                      <div className="min-w-0">
-                        <p className="font-mono text-[9px] uppercase tracking-wider text-zinc-400 truncate">
-                          {activeProject.role}
-                        </p>
-                        <p className="text-xs sm:text-sm font-bold text-white font-outfit truncate">
-                          {activeProject.title}
-                        </p>
-                      </div>
-
-                      <div className="flex shrink-0 items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 border border-white/20 transition-all duration-300 group-hover:bg-white group-hover:text-[#1D1D1D] text-white text-[11px] font-mono font-semibold">
-                        <span>VIEW</span>
-                        <FiArrowUpRight className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Vertical Project Jump Rail (Desktop) */}
+                {/* Crisp inner hairline rim */}
                 <div
-                  className="hidden lg:flex flex-col items-center gap-2.5 py-2"
-                  aria-label="Project quick navigation"
-                >
-                  {filteredProjects.map((project, idx) => {
-                    const isActive = idx === activeIndex;
-                    return (
-                      <button
-                        key={project.id}
-                        type="button"
-                        onClick={() => scrollToProjectIndex(idx)}
-                        aria-label={`Jump to ${project.title}`}
-                        className="group/dot relative flex h-5 w-5 items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black rounded-full"
-                      >
-                        <span
-                          className={`block rounded-full transition-all duration-300 ${
-                            isActive
-                              ? "h-5 w-1.5"
-                              : "h-1.5 w-1.5 bg-black/25 group-hover/dot:bg-black/60"
-                          }`}
-                          style={
-                            isActive
-                              ? {
-                                  backgroundColor: "#1D1D1D",
-                                  boxShadow:
-                                    "0 0 10px rgba(29, 29, 29, 0.45), 0 0 20px rgba(29, 29, 29, 0.25)",
-                                }
-                              : undefined
-                          }
-                        />
-                      </button>
-                    );
-                  })}
-                </div>
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 z-10 rounded-[28px] ring-1 ring-inset ring-white/15"
+                />
               </div>
+            </div>
+          </div>
+
+          {/* Minimalist Scroll Progress Hairline */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-6 sm:bottom-8 inset-x-0 flex justify-center"
+          >
+            <div className="h-[2px] w-36 sm:w-48 overflow-hidden rounded-full bg-[#1D1D1D]/12">
+              <div
+                ref={progressBarRef}
+                className="h-full w-full origin-left rounded-full bg-[#1D1D1D]/80 will-change-transform"
+                style={{ transform: "scaleX(0.06)" }}
+              />
             </div>
           </div>
         </div>
