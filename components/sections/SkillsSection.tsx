@@ -231,6 +231,19 @@ export function SkillsSection() {
           );
 
           cardsTl.fromTo(
+            grid.querySelectorAll<HTMLElement>(".skill-card-heading"),
+            { x: -16, opacity: 0 },
+            {
+              x: 0,
+              opacity: 1,
+              duration: 0.45,
+              stagger: 0.08,
+              ease: "power2.out",
+            },
+            0.1
+          );
+
+          cardsTl.fromTo(
             grid.querySelectorAll<HTMLElement>(".skill-card-divider"),
             { scaleX: 0 },
             {
@@ -244,18 +257,34 @@ export function SkillsSection() {
 
           cardsTl.fromTo(
             grid.querySelectorAll<HTMLElement>(".skill-tile"),
-            { scale: 0.65, y: 14, opacity: 0 },
+            { scale: 0.65, y: 16, opacity: 0 },
             {
               scale: 1,
               y: 0,
               opacity: 1,
-              duration: 0.35,
-              stagger: { amount: 0.25, from: "start" },
+              duration: 0.4,
+              stagger: { amount: 0.35, from: "start" },
               ease: "back.out(1.6)",
               clearProps: "transform",
             },
-            0
+            0.08
           );
+
+          // Gentle staggered ambient float on skill tiles
+          const floatNodes = grid.querySelectorAll<HTMLElement>(".skill-tile-float");
+          if (floatNodes.length) {
+            gsap.to(floatNodes, {
+              y: -4,
+              duration: 2.4,
+              ease: "sine.inOut",
+              repeat: -1,
+              yoyo: true,
+              stagger: {
+                each: 0.14,
+                from: "start",
+              },
+            });
+          }
         }
 
       });
@@ -266,6 +295,27 @@ export function SkillsSection() {
       ctx.revert();
     };
   }, []);
+
+  const handleCardMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const card = e.currentTarget;
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const rotX = ((y - rect.height / 2) / (rect.height / 2)) * -3.5;
+    const rotY = ((x - rect.width / 2) / (rect.width / 2)) * 3.5;
+
+    card.style.setProperty("--mx", `${x.toFixed(0)}px`);
+    card.style.setProperty("--my", `${y.toFixed(0)}px`);
+    card.style.setProperty("--spot-opacity", "1");
+    card.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+  };
+
+  const handleCardMouseLeave = (e: React.MouseEvent<HTMLDivElement>) => {
+    const card = e.currentTarget;
+    card.style.setProperty("--spot-opacity", "0");
+    card.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg)";
+  };
 
   return (
     <section
@@ -310,11 +360,24 @@ export function SkillsSection() {
           {techs.map((category, idx) => (
             <div
               key={idx}
-              className="skill-card relative flex flex-col justify-between overflow-hidden rounded-[24px] border border-white/10 bg-white/[0.02] p-6 shadow-xl backdrop-blur-sm transition-colors duration-300 hover:border-white/20 will-change-transform"
+              onMouseMove={handleCardMouseMove}
+              onMouseLeave={handleCardMouseLeave}
+              className="skill-card relative flex flex-col justify-between overflow-hidden rounded-[24px] border border-white/10 bg-white/[0.02] p-6 shadow-xl backdrop-blur-sm transition-[border-color,transform] duration-300 ease-out hover:border-white/25 will-change-transform"
             >
-              <div>
+              {/* Cursor-reactive radial spotlight */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+                style={{
+                  opacity: "var(--spot-opacity, 0)",
+                  background:
+                    "radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(244, 209, 160, 0.1), transparent 70%)",
+                }}
+              />
+
+              <div className="relative z-10">
                 <div className="mb-6 pb-4">
-                  <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-[#f4d1a0]">
+                  <h3 className="skill-card-heading text-sm font-semibold uppercase tracking-[0.2em] text-[#f4d1a0]">
                     {category.heading}
                   </h3>
                   <div className="skill-card-divider mt-4 h-px w-full origin-left bg-white/10" />
@@ -322,11 +385,13 @@ export function SkillsSection() {
                 <div className="grid grid-cols-3 gap-4 sm:grid-cols-4">
                   {category.items.map((item, itemIdx) => (
                     <div key={itemIdx} className="skill-tile flex justify-center">
-                      <GlowBox
-                        icon={item.icon}
-                        color={item.color}
-                        title={item.title}
-                      />
+                      <div className="skill-tile-float will-change-transform">
+                        <GlowBox
+                          icon={item.icon}
+                          color={item.color}
+                          title={item.title}
+                        />
+                      </div>
                     </div>
                   ))}
                 </div>
