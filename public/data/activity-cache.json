@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-12T09:46:47.827Z",
+  "syncedAt": "2026-12-19T22:15:44.406Z",
   "source": "live",
   "github": {
     "username": "mueezullah",
@@ -4218,45 +4218,10 @@
       "last": {
         "year": "last",
         "label": "Last 12m",
-        "total": 743,
-        "streak": 3,
+        "total": 759,
+        "streak": 0,
         "longestStreak": 21,
         "days": [
-          {
-            "date": "2025-12-07",
-            "count": 0,
-            "level": 0
-          },
-          {
-            "date": "2025-12-08",
-            "count": 0,
-            "level": 0
-          },
-          {
-            "date": "2025-12-09",
-            "count": 0,
-            "level": 0
-          },
-          {
-            "date": "2025-12-10",
-            "count": 0,
-            "level": 0
-          },
-          {
-            "date": "2025-12-11",
-            "count": 0,
-            "level": 0
-          },
-          {
-            "date": "2025-12-12",
-            "count": 2,
-            "level": 1
-          },
-          {
-            "date": "2025-12-13",
-            "count": 0,
-            "level": 0
-          },
           {
             "date": "2025-12-14",
             "count": 0,
@@ -6074,20 +6039,50 @@
           },
           {
             "date": "2026-12-12",
-            "count": 4,
+            "count": 8,
+            "level": 4
+          },
+          {
+            "date": "2026-12-13",
+            "count": 7,
+            "level": 3
+          },
+          {
+            "date": "2026-12-14",
+            "count": 2,
+            "level": 1
+          },
+          {
+            "date": "2026-12-15",
+            "count": 5,
             "level": 2
+          },
+          {
+            "date": "2026-12-16",
+            "count": 0,
+            "level": 0
+          },
+          {
+            "date": "2026-12-17",
+            "count": 0,
+            "level": 0
+          },
+          {
+            "date": "2026-12-18",
+            "count": 0,
+            "level": 0
+          },
+          {
+            "date": "2026-12-19",
+            "count": 0,
+            "level": 0
           }
         ],
         "monthTopRepos": {
           "2025-12": [
             {
               "repo": "SaaS-Analytics-Dashboard",
-              "commits": 25,
-              "language": "TypeScript"
-            },
-            {
-              "repo": "Final-Portfolio-Nextjs",
-              "commits": 11,
+              "commits": 15,
               "language": "TypeScript"
             },
             {
@@ -6099,6 +6094,11 @@
               "repo": "DSA-Problem-Vault",
               "commits": 9,
               "language": "C++"
+            },
+            {
+              "repo": "Final-Portfolio-Nextjs",
+              "commits": 5,
+              "language": "TypeScript"
             }
           ],
           "2026-01": [
@@ -6323,8 +6323,24 @@
           ],
           "2026-11": [
             {
-              "repo": "Problem-Solving",
-              "commits": 5
+              "repo": "Cloud-Task-Orchestrator",
+              "commits": 21,
+              "language": "Node.js"
+            },
+            {
+              "repo": "FinTech-API-Gateway",
+              "commits": 19,
+              "language": "Python"
+            },
+            {
+              "repo": "SaaS-Analytics-Dashboard",
+              "commits": 12,
+              "language": "TypeScript"
+            },
+            {
+              "repo": "DSA-Problem-Vault",
+              "commits": 11,
+              "language": "C++"
             }
           ],
           "2026-12": [
@@ -6338,42 +6354,51 @@
     },
     "languages": [
       {
-        "name": "TypeScript",
-        "percentage": 41.62,
-        "color": "#3178C6"
-      },
-      {
         "name": "JavaScript",
-        "percentage": 27.65,
+        "percentage": 58.56,
         "color": "#F7DF1E"
       },
       {
+        "name": "TypeScript",
+        "percentage": 25.78,
+        "color": "#3178C6"
+      },
+      {
         "name": "C++",
-        "percentage": 24.84,
+        "percentage": 12.5,
         "color": "#F34B7D"
       },
       {
         "name": "CSS",
-        "percentage": 2.87,
+        "percentage": 1.62,
         "color": "#563d7c"
       },
       {
         "name": "Python",
-        "percentage": 1.65,
+        "percentage": 0.83,
         "color": "#3572A5"
       },
       {
         "name": "HTML",
-        "percentage": 1.25,
+        "percentage": 0.63,
         "color": "#e34c26"
       },
       {
         "name": "Dockerfile",
-        "percentage": 0.12,
+        "percentage": 0.09,
         "color": "#384d54"
       }
     ],
     "pinnedRepos": [
+      {
+        "name": "Ai-Resume-analyzer",
+        "description": "Full-stack engineering repository.",
+        "language": "JavaScript",
+        "languageColor": "#F7DF1E",
+        "stars": 0,
+        "forks": 0,
+        "url": "https://github.com/mueezullah/Ai-Resume-analyzer"
+      },
       {
         "name": "PERN-Funding-App",
         "description": "Full-stack engineering repository.",
@@ -6391,30 +6416,21 @@
         "stars": 0,
         "forks": 0,
         "url": "https://github.com/mueezullah/Problem-Solving"
-      },
-      {
-        "name": "mueezullah",
-        "description": "Config files for my GitHub profile.",
-        "language": "TypeScript",
-        "languageColor": "#3178C6",
-        "stars": 0,
-        "forks": 0,
-        "url": "https://github.com/mueezullah/mueezullah"
       }
     ]
   },
   "leetcode": {
     "username": "MueezX",
     "profileUrl": "https://leetcode.com/u/MueezX/",
-    "totalSolved": 349,
-    "easy": 143,
+    "totalSolved": 352,
+    "easy": 146,
     "medium": 182,
     "hard": 24,
     "streak": 208,
     "longestStreak": 208,
-    "totalActiveDays": 341,
+    "totalActiveDays": 348,
     "contestRating": 1318,
-    "ranking": "#419,733",
+    "ranking": "#415,488",
     "badges": [
       {
         "name": "Annual Badge 2026"
@@ -6430,41 +6446,6 @@
       }
     ],
     "days": [
-      {
-        "date": "2025-12-07",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-08",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-09",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-10",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-11",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-12",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-13",
-        "count": 0,
-        "level": 0
-      },
       {
         "date": "2025-12-14",
         "count": 0,
@@ -8238,67 +8219,27 @@
       {
         "date": "2026-12-03",
         "count": 1,
-        "level": 1,
-        "problems": [
-          {
-            "title": "Check if All A's Appears Before All B's",
-            "slug": "check-if-all-as-appears-before-all-bs",
-            "difficulty": "Medium",
-            "time": "17:41"
-          }
-        ]
+        "level": 1
       },
       {
         "date": "2026-12-04",
         "count": 2,
-        "level": 2,
-        "problems": [
-          {
-            "title": "Lemonade Change",
-            "slug": "lemonade-change",
-            "difficulty": "Medium",
-            "time": "22:38"
-          }
-        ]
+        "level": 2
       },
       {
         "date": "2026-12-05",
         "count": 1,
-        "level": 1,
-        "problems": [
-          {
-            "title": "Find the Original Typed String I",
-            "slug": "find-the-original-typed-string-i",
-            "difficulty": "Medium",
-            "time": "21:15"
-          }
-        ]
+        "level": 1
       },
       {
         "date": "2026-12-06",
         "count": 1,
-        "level": 1,
-        "problems": [
-          {
-            "title": "Delete Characters to Make Fancy String",
-            "slug": "delete-characters-to-make-fancy-string",
-            "difficulty": "Medium",
-            "time": "20:08"
-          }
-        ]
+        "level": 1
       },
       {
         "date": "2026-12-07",
         "count": 3,
-        "level": 3,
-        "problems": [
-          {
-            "title": "Count Good Triplets",
-            "slug": "count-good-triplets",
-            "difficulty": "Medium",
-            "time": "22:04"
-          }
-        ]
+        "level": 3
       },
       {
         "date": "2026-12-08",
@@ -8346,11 +8287,116 @@
       },
       {
         "date": "2026-12-12",
+        "count": 2,
+        "level": 2,
+        "problems": [
+          {
+            "title": "Count Subarrays of Length Three With a Condition",
+            "slug": "count-subarrays-of-length-three-with-a-condition",
+            "difficulty": "Medium",
+            "time": "21:49"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-13",
+        "count": 1,
+        "level": 1,
+        "problems": [
+          {
+            "title": "Evaluate the Bracket Pairs of a String",
+            "slug": "evaluate-the-bracket-pairs-of-a-string",
+            "difficulty": "Medium",
+            "time": "23:53"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-14",
+        "count": 1,
+        "level": 1,
+        "problems": [
+          {
+            "title": "Make Two Arrays Equal by Reversing Subarrays",
+            "slug": "make-two-arrays-equal-by-reversing-subarrays",
+            "difficulty": "Medium",
+            "time": "21:49"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-15",
+        "count": 1,
+        "level": 1
+      },
+      {
+        "date": "2026-12-16",
+        "count": 1,
+        "level": 1
+      },
+      {
+        "date": "2026-12-17",
         "count": 0,
         "level": 0
+      },
+      {
+        "date": "2026-12-18",
+        "count": 2,
+        "level": 2,
+        "problems": [
+          {
+            "title": "Check If N and Its Double Exist",
+            "slug": "check-if-n-and-its-double-exist",
+            "difficulty": "Medium",
+            "time": "22:38"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-19",
+        "count": 1,
+        "level": 1,
+        "problems": [
+          {
+            "title": "Make Two Arrays Equal by Reversing Subarrays",
+            "slug": "make-two-arrays-equal-by-reversing-subarrays",
+            "difficulty": "Medium",
+            "time": "12:03"
+          }
+        ]
       }
     ],
     "recentSolved": [
+      {
+        "title": "Make Two Arrays Equal by Reversing Subarrays",
+        "slug": "make-two-arrays-equal-by-reversing-subarrays",
+        "difficulty": "Medium",
+        "time": "2026-12-19"
+      },
+      {
+        "title": "Check If N and Its Double Exist",
+        "slug": "check-if-n-and-its-double-exist",
+        "difficulty": "Medium",
+        "time": "2026-12-18"
+      },
+      {
+        "title": "Make Two Arrays Equal by Reversing Subarrays",
+        "slug": "make-two-arrays-equal-by-reversing-subarrays",
+        "difficulty": "Medium",
+        "time": "2026-12-14"
+      },
+      {
+        "title": "Evaluate the Bracket Pairs of a String",
+        "slug": "evaluate-the-bracket-pairs-of-a-string",
+        "difficulty": "Medium",
+        "time": "2026-12-13"
+      },
+      {
+        "title": "Count Subarrays of Length Three With a Condition",
+        "slug": "count-subarrays-of-length-three-with-a-condition",
+        "difficulty": "Medium",
+        "time": "2026-12-12"
+      },
       {
         "title": "Evaluate the Bracket Pairs of a String",
         "slug": "evaluate-the-bracket-pairs-of-a-string",
@@ -8368,36 +8414,6 @@
         "slug": "special-array-i",
         "difficulty": "Medium",
         "time": "2026-12-09"
-      },
-      {
-        "title": "Count Good Triplets",
-        "slug": "count-good-triplets",
-        "difficulty": "Medium",
-        "time": "2026-12-07"
-      },
-      {
-        "title": "Delete Characters to Make Fancy String",
-        "slug": "delete-characters-to-make-fancy-string",
-        "difficulty": "Medium",
-        "time": "2026-12-06"
-      },
-      {
-        "title": "Find the Original Typed String I",
-        "slug": "find-the-original-typed-string-i",
-        "difficulty": "Medium",
-        "time": "2026-12-05"
-      },
-      {
-        "title": "Lemonade Change",
-        "slug": "lemonade-change",
-        "difficulty": "Medium",
-        "time": "2026-12-04"
-      },
-      {
-        "title": "Check if All A's Appears Before All B's",
-        "slug": "check-if-all-as-appears-before-all-bs",
-        "difficulty": "Medium",
-        "time": "2026-12-03"
       }
     ]
   }
